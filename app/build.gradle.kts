@@ -10,12 +10,12 @@ if (file("google-services.json").exists()) {
 
 android {
     namespace = "com.cynorra.luxurycasino"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.cynorra.luxurycasino"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionName = "1.3.0"
 
