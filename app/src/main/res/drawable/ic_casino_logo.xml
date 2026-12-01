@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Dış Altın Halka -->
+    <path
+        android:strokeColor="#D6B46A"
+        android:strokeWidth="4"
+        android:pathData="M 60,10 A 50,50 0 1,1 59.9,10 Z" />
+
+    <!-- İç Çelenk Deseni -->
+    <path
+        android:strokeColor="#E8CF8C"
+        android:strokeWidth="1.5"
+        android:pathData="M 60,18 A 42,42 0 1,1 59.9,18 Z" />
+
+    <!-- Merkezdeki Maça (Spade) İkonu -->
+    <path
+        android:fillColor="#D6B46A"
+        android:pathData="M 60,32 C 55,44 42,50 42,62 C 42,70 48,76 56,76 C 58,76 60,74 60,74 C 60,74 62,76 64,76 C 72,76 78,70 78,62 C 78,50 65,44 60,32 Z" />
+
+    <!-- Maça Gövdesi / Ayak -->
+    <path
+        android:fillColor="#D6B46A"
+        android:pathData="M 58,72 L 62,72 L 66,86 L 54,86 Z" />
+</vector>

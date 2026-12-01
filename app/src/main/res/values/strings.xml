@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Luxury Casino VIP</string>
+    <string name="lobby_title">LUXURY CASINO</string>
+    <string name="lobby_subtitle">VIP OYUN SALONU</string>
+    <string name="balance_label">KASA BAKİYENİZ</string>
+    <string name="coins_suffix">JETON</string>
+    <string name="claim_bonus">+5K AL</string>
+    <string name="tables_header">OYUN MASALARI & MAKİNELER</string>
+
+    <!-- Oyun Başlıkları -->
+    <string name="game_blackjack_title">BLACKJACK CLASSIC</string>
+    <string name="game_blackjack_sub">3:2 Ödeme • Çift El Split</string>
+    <string name="game_roulette_title">AVRUPA RULETİ</string>
+    <string name="game_roulette_sub">Tek Sıfır Masası • Klasik Çark</string>
+    <string name="game_poker_title">TEXAS HOLD\'EM</string>
+    <string name="game_poker_sub">Heads-Up vs VIP AI • Masalar</string>
+    <string name="game_slot_title">VIP 777 SLOTS</string>
+    <string name="game_slot_sub">3x3 Makaralar • 250x Jackpot</string>
+    <string name="game_solitaire_title">VEGAS SOLITAIRE</string>
+    <string name="game_solitaire_sub">Vegas Kurallı • Kart Başına 100 Jeton</string>
+    <string name="badge_open">MASA AÇIK</string>
+
+    <!-- Genel Butonlar -->
+    <string name="btn_back">‹ LOBİ</string>
+    <string name="btn_close">KAPAT</string>
+    <string name="btn_save">KAYDET VE DÖN</string>
+</resources>

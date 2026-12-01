@@ -1,0 +1,229 @@
+package com.cynorra.luxurycasino.core.store
+
+import android.app.Activity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.cynorra.luxurycasino.core.ads.AdMobManager
+import com.cynorra.luxurycasino.ui.theme.CardRed
+import com.cynorra.luxurycasino.ui.theme.CasinoGold
+import com.cynorra.luxurycasino.ui.theme.CasinoGreen
+import com.cynorra.luxurycasino.ui.theme.CasinoMuted
+import com.cynorra.luxurycasino.ui.theme.CasinoSurface
+import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
+
+@Composable
+fun CoinStoreDialog(
+    adMobManager: AdMobManager,
+    onWatchAdReward: (Int) -> Unit,
+    onPurchasePackage: (CoinPackage) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val activity = context as? Activity
+
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(540.dp)
+                .background(CasinoSurface, RoundedCornerShape(22.dp))
+                .border(2.dp, CasinoGold, RoundedCornerShape(22.dp))
+                .padding(18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "VIP JETON MAĞAZASI",
+                color = CasinoGold,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 2.sp
+            )
+
+            Text(
+                text = "KASANIZI ANINDA KATLAYIN",
+                color = CasinoMuted,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Gerçek Ödüllü Video Reklam Bölümü
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(CasinoGreen.copy(alpha = 0.25f), RoundedCornerShape(14.dp))
+                    .border(1.5.dp, CasinoGreen, RoundedCornerShape(14.dp))
+                    .clickable {
+                        if (activity != null) {
+                            adMobManager.showRewardedAd(
+                                activity = activity,
+                                onUserEarnedReward = { coins ->
+                                    onWatchAdReward(coins)
+                                },
+                                onAdClosed = {}
+                            )
+                        } else {
+                            onWatchAdReward(10_000)
+                        }
+                    }
+                    .padding(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("📺", fontSize = 24.sp)
+                        Spacer(modifier = Modifier.size(10.dp))
+                        Column {
+                            Text(
+                                "ÜCRETSİZ JETON AL",
+                                color = Color.White,
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 12.sp
+                            )
+                            Text(
+                                "Kısa bir sponsorlu video izle",
+                                color = CasinoMuted,
+                                fontSize = 10.sp
+                            )
+                        }
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .background(CasinoGreen, RoundedCornerShape(8.dp))
+                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            "+10.000",
+                            color = Color.White,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 11.sp
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Text(
+                text = "JETON PAKETLERİ",
+                color = Color.White,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.sp,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Satın Alma Paketleri Listesi
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(StoreCatalog, key = { it.id }) { pack ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(CasinoSurfaceVariant, RoundedCornerShape(12.dp))
+                            .border(
+                                width = if (pack.isBestValue || pack.isPopular) 1.5.dp else 1.dp,
+                                color = if (pack.isBestValue) CasinoGold else if (pack.isPopular) CardRed else Color.White.copy(alpha = 0.1f),
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            .clickable { onPurchasePackage(pack) }
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(pack.icon, fontSize = 24.sp)
+                            Spacer(modifier = Modifier.size(10.dp))
+                            Column {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        pack.title,
+                                        color = Color.White,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 11.sp
+                                    )
+                                    if (pack.isBestValue) {
+                                        Spacer(modifier = Modifier.size(6.dp))
+                                        Box(
+                                            modifier = Modifier
+                                                .background(CasinoGold, RoundedCornerShape(4.dp))
+                                                .padding(horizontal = 4.dp, vertical = 1.dp)
+                                        ) {
+                                            Text("EN İYİ", color = Color.Black, fontSize = 8.sp, fontWeight = FontWeight.ExtraBold)
+                                        }
+                                    }
+                                }
+
+                                val subText = if (pack.bonusCoins > 0) {
+                                    "${pack.coins} + ${pack.bonusCoins} BONUS"
+                                } else {
+                                    "${pack.coins} Jeton"
+                                }
+                                Text(subText, color = CasinoGold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+
+                        Button(
+                            onClick = { onPurchasePackage(pack) },
+                            shape = RoundedCornerShape(8.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = CasinoGold,
+                                contentColor = Color.Black
+                            ),
+                            modifier = Modifier.height(34.dp)
+                        ) {
+                            Text(pack.formattedPrice, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Button(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(38.dp),
+                shape = RoundedCornerShape(8.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = CasinoMuted)
+            ) {
+                Text("KAPAT", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}

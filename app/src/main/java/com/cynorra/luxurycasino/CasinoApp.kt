@@ -1,0 +1,121 @@
+package com.cynorra.luxurycasino
+
+import android.app.Activity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.cynorra.luxurycasino.core.ads.AdMobManager
+import com.cynorra.luxurycasino.core.ads.CasinoBannerAd
+import com.cynorra.luxurycasino.core.ui.HudToastNotification
+import com.cynorra.luxurycasino.core.ui.ToastNotification
+import com.cynorra.luxurycasino.games.blackjack.BlackjackScreen
+import com.cynorra.luxurycasino.games.blackjack.BlackjackViewModel
+import com.cynorra.luxurycasino.games.lobby.LobbyScreen
+import com.cynorra.luxurycasino.games.lobby.LobbyViewModel
+import com.cynorra.luxurycasino.games.poker.PokerScreen
+import com.cynorra.luxurycasino.games.poker.PokerViewModel
+import com.cynorra.luxurycasino.games.roulette.RouletteScreen
+import com.cynorra.luxurycasino.games.roulette.RouletteViewModel
+import com.cynorra.luxurycasino.games.slot.SlotScreen
+import com.cynorra.luxurycasino.games.slot.SlotViewModel
+import com.cynorra.luxurycasino.games.solitaire.SolitaireScreen
+import com.cynorra.luxurycasino.games.solitaire.SolitaireViewModel
+
+enum class CasinoScreen {
+    LOBBY,
+    BLACKJACK,
+    ROULETTE,
+    POKER,
+    SLOT,
+    SOLITAIRE
+}
+
+@Composable
+fun CasinoApp() {
+    val context = LocalContext.current
+    val activity = context as? Activity
+    val adMobManager = remember { AdMobManager(context.applicationContext) }
+
+    var currentScreen by remember { mutableStateOf(CasinoScreen.LOBBY) }
+    var activeNotification by remember { mutableStateOf<ToastNotification?>(null) }
+
+    fun navigateBackToLobby() {
+        if (activity != null) {
+            adMobManager.showInterstitialAd(activity) {
+                currentScreen = CasinoScreen.LOBBY
+            }
+        } else {
+            currentScreen = CasinoScreen.LOBBY
+        }
+    }
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier.weight(1f)) {
+            when (currentScreen) {
+                CasinoScreen.LOBBY -> {
+                    val lobbyViewModel: LobbyViewModel = viewModel()
+                    LobbyScreen(
+                        viewModel = lobbyViewModel,
+                        adMobManager = adMobManager,
+                        onNavigateToBlackjack = { currentScreen = CasinoScreen.BLACKJACK },
+                        onNavigateToRoulette = { currentScreen = CasinoScreen.ROULETTE },
+                        onNavigateToPoker = { currentScreen = CasinoScreen.POKER },
+                        onNavigateToSlot = { currentScreen = CasinoScreen.SLOT },
+                        onNavigateToSolitaire = { currentScreen = CasinoScreen.SOLITAIRE }
+                    )
+                }
+                CasinoScreen.BLACKJACK -> {
+                    val blackjackViewModel: BlackjackViewModel = viewModel()
+                    BlackjackScreen(
+                        viewModel = blackjackViewModel,
+                        onBack = { navigateBackToLobby() }
+                    )
+                }
+                CasinoScreen.ROULETTE -> {
+                    val rouletteViewModel: RouletteViewModel = viewModel()
+                    RouletteScreen(
+                        viewModel = rouletteViewModel,
+                        onBack = { navigateBackToLobby() }
+                    )
+                }
+                CasinoScreen.POKER -> {
+                    val pokerViewModel: PokerViewModel = viewModel()
+                    PokerScreen(
+                        viewModel = pokerViewModel,
+                        onBack = { navigateBackToLobby() }
+                    )
+                }
+                CasinoScreen.SLOT -> {
+                    val slotViewModel: SlotViewModel = viewModel()
+                    SlotScreen(
+                        viewModel = slotViewModel,
+                        onBack = { navigateBackToLobby() }
+                    )
+                }
+                CasinoScreen.SOLITAIRE -> {
+                    val solitaireViewModel: SolitaireViewModel = viewModel()
+                    SolitaireScreen(
+                        viewModel = solitaireViewModel,
+                        onBack = { navigateBackToLobby() }
+                    )
+                }
+            }
+
+            HudToastNotification(
+                notification = activeNotification,
+                onDismiss = { activeNotification = null }
+            )
+        }
+
+        // Alt Sabit Banner Reklamı
+        CasinoBannerAd()
+    }
+}

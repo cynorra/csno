@@ -1,0 +1,277 @@
+package com.cynorra.luxurycasino.core.fortune
+
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.cynorra.luxurycasino.ui.theme.CardWhite
+import com.cynorra.luxurycasino.ui.theme.CasinoGold
+import com.cynorra.luxurycasino.ui.theme.CasinoMuted
+import com.cynorra.luxurycasino.ui.theme.CasinoSurface
+import kotlinx.coroutines.delay
+import java.security.SecureRandom
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+
+@Composable
+fun FortuneWheelDialog(
+    isFree: Boolean,
+    cooldownMs: Long,
+    balance: Int,
+    cost: Int,
+    onSpinComplete: (WheelSector) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var isSpinning by remember { mutableStateOf(false) }
+    var rotationAngle by remember { mutableFloatStateOf(0f) }
+    var wonSector by remember { mutableStateOf<WheelSector?>(null) }
+
+    val random = remember { SecureRandom() }
+
+    val animatedRotation by animateFloatAsState(
+        targetValue = rotationAngle,
+        animationSpec = tween(durationMillis = 3800, easing = FastOutSlowInEasing),
+        label = "WheelSpinAnim"
+    )
+
+    fun triggerSpin() {
+        if (isSpinning) return
+        val targetIdx = random.nextInt(WheelSectors.size)
+        val selected = WheelSectors[targetIdx]
+
+        // 8 dilim, her biri 45 derece. İbre en üstte (270 derece) durur.
+        val sectorAngle = 360f / WheelSectors.size
+        val targetStopAngle = 270f - (targetIdx * sectorAngle + (sectorAngle / 2f))
+        val fullRotations = 360f * 6
+
+        rotationAngle += fullRotations + (targetStopAngle - (rotationAngle % 360f))
+        isSpinning = true
+        wonSector = null
+
+        // 3.8 saniye sonra sonucu bildir
+        // Bu akış Composable içinde LaunchedEffect ile yakalanır
+    }
+
+    LaunchedEffect(isSpinning) {
+        if (isSpinning) {
+            delay(3900)
+            isSpinning = false
+            val normalized = ((270f - (rotationAngle % 360f) + 360f) % 360f)
+            val sectorIndex = (normalized / (360f / WheelSectors.size)).toInt() % WheelSectors.size
+            val result = WheelSectors[sectorIndex]
+            wonSector = result
+            onSpinComplete(result)
+        }
+    }
+
+    Dialog(onDismissRequest = { if (!isSpinning) onDismiss() }) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(CasinoSurface, RoundedCornerShape(22.dp))
+                .border(2.dp, CasinoGold, RoundedCornerShape(22.dp))
+                .padding(18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "GÜNLÜK ŞANS ÇARKI",
+                color = CasinoGold,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 2.sp
+            )
+
+            Text(
+                text = if (isFree) "ÜCRETSİZ GÜNLÜK ÇEVİRME HAKKI" else "BEKLEME SÜRESİ: ${formatDuration(cooldownMs)}",
+                color = if (isFree) Color.Green else CasinoMuted,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            // Çark Alanı
+            Box(
+                modifier = Modifier.size(240.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                // Dönen Çark
+                Canvas(
+                    modifier = Modifier
+                        .size(230.dp)
+                        .rotate(animatedRotation)
+                ) {
+                    val radius = size.minDimension / 2
+                    val sweepAngle = 360f / WheelSectors.size
+
+                    WheelSectors.forEachIndexed { i, sector ->
+                        val startAngle = i * sweepAngle
+                        drawArc(
+                            color = sector.color,
+                            startAngle = startAngle,
+                            sweepAngle = sweepAngle,
+                            useCenter = true,
+                            size = Size(size.width, size.height)
+                        )
+
+                        // Sektör Etiketleri (Native Canvas Text)
+                        val angleRad = (startAngle + sweepAngle / 2) * (PI / 180f)
+                        val textRadius = radius * 0.68f
+                        val x = (center.x + textRadius * cos(angleRad)).toFloat()
+                        val y = (center.y + textRadius * sin(angleRad)).toFloat()
+
+                        drawContext.canvas.nativeCanvas.apply {
+                            val paint = android.graphics.Paint().apply {
+                                color = android.graphics.Color.WHITE
+                                textAlign = android.graphics.Paint.Align.CENTER
+                                textSize = 26f
+                                isFakeBoldText = true
+                            }
+                            drawText(sector.label, x, y + 8f, paint)
+                        }
+                    }
+
+                    // Altın Dış Çerçeve
+                    drawCircle(
+                        color = CasinoGold,
+                        radius = radius,
+                        style = Stroke(width = 8f)
+                    )
+                }
+
+                // Merkez Rozet
+                Box(
+                    modifier = Modifier
+                        .size(46.dp)
+                        .background(CasinoGold, CircleShape)
+                        .border(2.dp, Color.Black, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("VIP", color = Color.Black, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+                }
+
+                // Üst Sabit İbre (Pointer)
+                Canvas(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .align(Alignment.TopCenter)
+                ) {
+                    val path = Path().apply {
+                        moveTo(size.width / 2, size.height)
+                        lineTo(0f, 0f)
+                        lineTo(size.width, 0f)
+                        close()
+                    }
+                    drawPath(path, color = Color.White)
+                    drawPath(path, color = Color.Black, style = Stroke(width = 2f))
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Sonuç Bildirimi
+            if (wonSector != null) {
+                Text(
+                    text = "TEBRİKLER! +${wonSector!!.rewardCoins} JETON & +${wonSector!!.rewardXp} XP",
+                    color = CasinoGold,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            } else {
+                Text(
+                    text = if (isSpinning) "ÇARK DÖNÜYOR..." else "BÜYÜK ÖDÜL: 25.000 JETON",
+                    color = CardWhite,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Butonlar
+            val canSpinPaid = !isFree && balance >= cost
+            val btnEnabled = !isSpinning && (isFree || canSpinPaid)
+            val btnText = when {
+                isSpinning -> "ŞANSINI BEKLE..."
+                isFree -> "ÜCRETSİZ ÇEVİR"
+                else -> "ÇEVİR (${cost} JETON)"
+            }
+
+            Button(
+                onClick = { triggerSpin() },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(46.dp),
+                enabled = btnEnabled,
+                shape = RoundedCornerShape(10.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = CasinoGold,
+                    contentColor = Color.Black
+                )
+            ) {
+                Text(btnText, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+            }
+
+            if (!isSpinning) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Button(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(38.dp),
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = CasinoMuted
+                    )
+                ) {
+                    Text("KAPAT", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}
+
+private fun formatDuration(millis: Long): String {
+    if (millis <= 0) return "00:00:00"
+    val hours = millis / (1000 * 60 * 60)
+    val minutes = (millis % (1000 * 60 * 60)) / (1000 * 60)
+    val seconds = (millis % (1000 * 60)) / 1000
+    return String.format("%02d:%02d:%02d", hours, minutes, seconds)
+}
