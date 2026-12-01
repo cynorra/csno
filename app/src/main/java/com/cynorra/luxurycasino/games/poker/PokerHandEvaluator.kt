@@ -68,7 +68,7 @@ object PokerHandEvaluator {
 
         val counts = values.groupingBy { it }.eachCount()
         val countPairs = counts.entries.sortedWith(
-            compareByDescending> { it.value }.thenByDescending { it.key }
+            compareByDescending<Map.Entry<Int, Int>> { it.value }.thenByDescending { it.key }
         )
 
         return when {
