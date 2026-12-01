@@ -5,27 +5,27 @@
 
 ## 1. Uygulama Adı (App Title — Maks. 30 Karakter)
 ```text
-Cynorra Casino: Poker & Slot
+Blackjack, Poker, Rulet & Slot
 ```
-*(28/30 karakter — Marka + en yüksek arama hacimli 3 çekirdek terim: Casino, Poker, Slot)*
+*(30/30 karakter — Sıfır karakter israfı: Türkiye'de en yüksek arama hacmine sahip 4 casino anahtar kelimesinin tamamı başlıkta. Geliştirici adı olarak `Cynorra` zaten başlığın hemen altında görünür.)*
 
-**Cihaz Ana Ekran Adı (`app_name`):** `Cynorra Casino`
+**Cihaz Ana Ekran Adı (`app_name`):** `Luxury Casino`
 
 ---
 
 ## 2. Kısa Açıklama (Short Description — Maks. 80 Karakter)
 ```text
-Blackjack, Avrupa Ruleti, Texas Hold'em Poker, 777 Slot ve Solitaire tek masada!
+Ücretsiz VIP Casino: 21 Blackjack, Texas Hold'em, 777 Slot, Rulet & Solitaire!
 ```
-*(80/80 karakter — 5 oyunun tamamı doğrudan ilk görünümde yer alır)*
+*(78/80 karakter — `Casino`, `21`, `Texas Hold'em`, `777`, `Solitaire` ve `Ücretsiz` anahtar kelimelerini tamamlar)*
 
 ---
 
 ## 3. Uzun Açıklama (Full Description — ASO + AEO + SEO + GEO Optimize)
 ```text
-Cynorra Casino, beş klasik masa ve kart oyununu — Blackjack, Avrupa Ruleti, Texas Hold'em Poker, VIP 777 Slot ve Vegas Solitaire — gerçek para riski olmadan tek bir ücretsiz Android uygulamasında birleştiren lüks bir casino oyun salonudur.
+Luxury Casino, beş klasik masa ve kart oyununu — Blackjack (21), Avrupa Ruleti, Texas Hold'em Poker, VIP 777 Slot ve Vegas Solitaire — gerçek para riski olmadan tek bir ücretsiz Android uygulamasında birleştiren VIP casino oyun salonudur.
 
-Gerçek kumarhane atmosferini, hızlı ve akıcı Jetpack Compose arayüzü, gerçekçi çip animasyonları ve kalıcı VIP ilerleme sistemiyle cebinize taşıyın.
+Gerçek kumarhane atmosferini, hızlı ve akıcı arayüzü, gerçekçi çip animasyonları ve kalıcı VIP ilerleme sistemiyle cebinize taşıyın.
 
 ---
 
@@ -51,11 +51,11 @@ VIP ÖDÜLLER VE KALICI İLERLEME
 
 SIK SORULAN SORULAR (SSS)
 
-Cynorra Casino'da hangi oyunlar var?
-Cynorra Casino; Blackjack (21), Avrupa Ruleti, Texas Hold'em Poker, VIP 777 Slot ve Vegas Solitaire olmak üzere 5 tam casino oyununu tek uygulamada sunar.
+Bu uygulamada hangi casino oyunları var?
+Tek uygulamada 5 tam oyun bulunur: Blackjack (21), Avrupa Ruleti, Texas Hold'em Poker, VIP 777 Slot ve Vegas Solitaire.
 
-Cynorra Casino gerçek para ile mi oynanır?
-Hayır. Cynorra Casino yalnızca eğlence amaçlı sanal jetonlarla oynanır; gerçek para yatırılmaz ve gerçek para kazanılmaz.
+Gerçek para ile mi oynanır?
+Hayır. Uygulama yalnızca eğlence amaçlı sanal jetonlarla oynanır; gerçek para yatırılmaz ve gerçek para kazanılmaz.
 
 Oyun ilerlemem ve jetonlarım kaybolur mu?
 Hayır. Cüzdan bakiyeniz, VIP seviyeniz, başarımlarınız ve kasa defteriniz cihazınızda kalıcı olarak saklanır.

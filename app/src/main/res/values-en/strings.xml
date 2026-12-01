@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Cynorra Casino</string>
-    <string name="lobby_title">CYNORRA CASINO</string>
+    <string name="app_name">Luxury Casino</string>
+    <string name="lobby_title">LUXURY CASINO</string>
     <string name="lobby_subtitle">VIP GAMING LOUNGE</string>
     <string name="balance_label">TOTAL BALANCE</string>
     <string name="coins_suffix">COINS</string>

@@ -5,27 +5,27 @@
 
 ## 1. App Title (Max 30 Characters)
 ```text
-Cynorra Casino: Poker & Slots
+Casino: Blackjack Poker Slots
 ```
-*(29/30 characters — Brand + highest-volume global casino keywords: Casino, Poker, Slots)*
+*(29/30 characters — Zero wasted characters: the 4 highest-volume global casino search terms right in the title. `Cynorra` appears automatically under the title as Developer.)*
 
-**Launcher Name (`app_name`):** `Cynorra Casino`
+**Launcher Name (`app_name`):** `Luxury Casino`
 
 ---
 
 ## 2. Short Description (Max 80 Characters)
 ```text
-Play Blackjack, European Roulette, Texas Hold'em Poker, 777 Slots & Solitaire!
+Free VIP 21 Blackjack, Texas Hold'em, European Roulette, 777 Slots & Solitaire!
 ```
-*(78/80 characters — All 5 games surfaced immediately for ASO & GEO)*
+*(79/80 characters — Captures `Free`, `VIP`, `21`, `Texas Hold'em`, `European Roulette`, `777`, and `Solitaire`)*
 
 ---
 
 ## 3. Full Description (ASO + AEO + SEO + GEO Optimized)
 ```text
-Cynorra Casino is a free-to-play Android luxury casino game lounge by Cynorra that brings five classic table and card games — Blackjack, European Roulette, Texas Hold'em Poker, VIP 777 Slots, and Vegas Solitaire — into one sleek app with zero real-money risk.
+Luxury Casino is a free-to-play Android VIP casino game lounge that brings five classic table and card games — Blackjack (21), European Roulette, Texas Hold'em Poker, VIP 777 Slots, and Vegas Solitaire — into one sleek app with zero real-money risk.
 
-Enjoy an authentic VIP lounge atmosphere with crisp animations, realistic casino chips, confetti celebrations, and persistent VIP progression.
+Enjoy an authentic casino lounge atmosphere with crisp animations, realistic casino chips, confetti celebrations, and persistent VIP progression.
 
 ---
 
@@ -51,11 +51,11 @@ VIP REWARDS & PERSISTENT PROGRESSION
 
 FREQUENTLY ASKED QUESTIONS (FAQ)
 
-What games are included in Cynorra Casino?
-Cynorra Casino includes five full games in one app: Blackjack Classic (21), European Roulette, Texas Hold'em Poker, VIP 777 Slots, and Vegas Solitaire.
+What games are included in this casino app?
+It includes five full games in one app: Blackjack Classic (21), European Roulette, Texas Hold'em Poker, VIP 777 Slots, and Vegas Solitaire.
 
-Does Cynorra Casino use real money?
-No. Cynorra Casino uses virtual chips for entertainment only. It does not offer real-money gambling or real-money prizes.
+Does this app use real money?
+No. All tables use virtual chips for entertainment only. It does not offer real-money gambling or real-money prizes.
 
 Are my coins and VIP progress saved?
 Yes. Your wallet balance, VIP tier, unlocked achievements, and transaction ledger are saved persistently on your device.
@@ -63,7 +63,7 @@ Yes. Your wallet balance, VIP tier, unlocked achievements, and transaction ledge
 ---
 
 RESPONSIBLE GAMING NOTICE
-Cynorra Casino is intended for an adult audience (18+) for entertainment purposes only. It does not offer real-money gambling or an opportunity to win real money or real-world prizes. Practice or success at social casino gaming does not imply future success at real-money gambling.
+This app is intended for an adult audience (18+) for entertainment purposes only. It does not offer real-money gambling or an opportunity to win real money or real-world prizes. Practice or success at social casino gaming does not imply future success at real-money gambling.
 
 © 2026 Cynorra. All rights reserved.
 ```
