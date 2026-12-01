@@ -47,6 +47,8 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGreen
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun RouletteScreen(
@@ -83,11 +85,11 @@ fun RouletteScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     TextButton(onClick = onBack, enabled = !isSpinning) {
-                        Text("‹ LOBİ", color = CasinoGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        Text(stringResource(R.string.btn_back), color = CasinoGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     }
 
                     Text(
-                        text = "AVRUPA RULETİ",
+                        text = stringResource(R.string.game_roulette_title),
                         color = CasinoGold,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -109,12 +111,12 @@ fun RouletteScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("BAKİYE", color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                        Text("${state.balance} JETON", color = CasinoGold, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold)
+                        Text(stringResource(R.string.balance_short), color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.coins_amount_format, state.balance), color = CasinoGold, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold)
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("MASADAKİ BAHİS", color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                        Text("${state.totalBet} JETON", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.roulette_table_bet), color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.coins_amount_format, state.totalBet), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     }
                 }
 
@@ -184,7 +186,7 @@ fun RouletteScreen(
 
                 // Çip Seçimi
                 if (state.phase == RoulettePhase.BETTING) {
-                    Text("BAHİS ÇİPİNİ SEÇİN", color = CasinoMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.roulette_select_chip), color = CasinoMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
 
                     Row(
@@ -204,7 +206,7 @@ fun RouletteScreen(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     // 0-36 Sayı Izgarası (Straight Up - 35:1)
-                    Text("TEK SAYI BAHİSLERİ (35:1)", color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.roulette_straight_bets), color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
 
                     RouletteNumbersGrid(
@@ -216,18 +218,18 @@ fun RouletteScreen(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     // Dış Bahisler (Renk, Tek/Çift, Düzineler)
-                    Text("DIŞ BAHİSLER", color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.roulette_outside_bets), color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
 
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            TableBetButton("KIRMIZI (1:1)", CardRed, Modifier.weight(1f)) { viewModel.placeBet(BetType.RED) }
-                            TableBetButton("SİYAH (1:1)", Color(0xFF222624), Modifier.weight(1f)) { viewModel.placeBet(BetType.BLACK) }
+                            TableBetButton(stringResource(R.string.roulette_red), CardRed, Modifier.weight(1f)) { viewModel.placeBet(BetType.RED) }
+                            TableBetButton(stringResource(R.string.roulette_black), Color(0xFF222624), Modifier.weight(1f)) { viewModel.placeBet(BetType.BLACK) }
                         }
 
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            TableBetButton("ÇİFT (EVEN)", CasinoSurfaceVariant, Modifier.weight(1f)) { viewModel.placeBet(BetType.EVEN) }
-                            TableBetButton("TEK (ODD)", CasinoSurfaceVariant, Modifier.weight(1f)) { viewModel.placeBet(BetType.ODD) }
+                            TableBetButton(stringResource(R.string.roulette_even), CasinoSurfaceVariant, Modifier.weight(1f)) { viewModel.placeBet(BetType.EVEN) }
+                            TableBetButton(stringResource(R.string.roulette_odd), CasinoSurfaceVariant, Modifier.weight(1f)) { viewModel.placeBet(BetType.ODD) }
                         }
 
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -255,7 +257,7 @@ fun RouletteScreen(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CasinoSurfaceVariant)
                         ) {
-                            Text("TEMİZLE", color = CardWhite, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                            Text(stringResource(R.string.roulette_clear), color = CardWhite, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                         }
 
                         Button(
@@ -268,7 +270,7 @@ fun RouletteScreen(
                                 contentColor = Color.Black
                             )
                         ) {
-                            Text("ÇEVİR (${state.totalBet} JETON)", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                            Text(stringResource(R.string.roulette_spin_format, state.totalBet), fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
                         }
                     }
                 }
@@ -284,7 +286,7 @@ fun RouletteScreen(
                             contentColor = Color.Black
                         )
                     ) {
-                        Text("YENİ BAHİS KOY", fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                        Text(stringResource(R.string.roulette_new_bet), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                     }
                 }
             }

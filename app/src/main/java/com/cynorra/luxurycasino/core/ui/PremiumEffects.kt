@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,11 +54,13 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.cynorra.luxurycasino.R
 import com.cynorra.luxurycasino.ui.theme.CasinoBackground
 import com.cynorra.luxurycasino.ui.theme.CasinoBackgroundDeep
 import com.cynorra.luxurycasino.ui.theme.CasinoEmeraldGlow
@@ -340,9 +343,11 @@ fun LuxuryModalSurface(
             )
         ) + fadeIn(animationSpec = tween(220))
     ) {
+        val metrics = rememberResponsiveMetrics()
         val shape = RoundedCornerShape(24.dp)
         Box(
             modifier = modifier
+                .widthIn(max = metrics.dialogMaxWidth)
                 .clip(shape)
                 .background(
                     Brush.verticalGradient(
@@ -417,14 +422,17 @@ fun BankrollSparklineChart(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "KASA PERFORMANS GRAFİĞİ",
+                text = stringResource(R.string.chart_bankroll_title),
                 color = CasinoMuted,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp
             )
             Text(
-                text = "Zirve: ${String.format("%,d", maxVal).replace(',', '.')}",
+                text = stringResource(
+                    R.string.chart_peak_format,
+                    String.format("%,d", maxVal).replace(',', '.')
+                ),
                 color = CasinoGoldLight,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.ExtraBold

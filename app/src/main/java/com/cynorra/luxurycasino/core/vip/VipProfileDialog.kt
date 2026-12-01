@@ -32,6 +32,8 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGold
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun VipProfileDialog(
@@ -69,7 +71,7 @@ fun VipProfileDialog(
             )
 
             Text(
-                text = "${profile.xp} TOPLAM TECRÜBE (XP)",
+                text = stringResource(R.string.vip_total_xp_format, profile.xp.toInt()),
                 color = CasinoMuted,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold
@@ -83,7 +85,7 @@ fun VipProfileDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("Seviye İlerlemesi", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.vip_level_progress), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Text("${(profile.nextTierProgress * 100).toInt()}%", color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
 
@@ -102,7 +104,7 @@ fun VipProfileDialog(
             Spacer(modifier = Modifier.height(18.dp))
 
             Text(
-                text = "KAZANILAN BAŞARIMLAR",
+                text = stringResource(R.string.vip_achievements_header),
                 color = Color.White,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
@@ -152,7 +154,7 @@ fun VipProfileDialog(
                         }
 
                         Text(
-                            text = if (isUnlocked) "AÇILDI" else "+${achievement.xpReward} XP",
+                            text = if (isUnlocked) stringResource(R.string.vip_unlocked) else stringResource(R.string.vip_xp_reward, achievement.xpReward.toInt()),
                             color = if (isUnlocked) CasinoGold else Color.DarkGray,
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 10.sp
@@ -174,7 +176,7 @@ fun VipProfileDialog(
                     contentColor = Color.Black
                 )
             ) {
-                Text("KAPAT", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                Text(stringResource(R.string.btn_close), fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
             }
             }
         }

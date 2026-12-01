@@ -1,27 +1,168 @@
 <resources>
+    <!-- Uygulama & Lobi -->
     <string name="app_name">Luxury Casino</string>
     <string name="lobby_title">LUXURY CASINO</string>
     <string name="lobby_subtitle">VIP OYUN SALONU</string>
     <string name="balance_label">KASA BAKİYENİZ</string>
+    <string name="balance_short">BAKİYE</string>
+    <string name="total_balance">TOPLAM BAKİYE</string>
     <string name="coins_suffix">JETON</string>
+    <string name="coins_unit">Jeton</string>
+    <string name="coins_amount_format">%1$d JETON</string>
+    <string name="coins_unit_format">%1$d Jeton</string>
     <string name="claim_bonus">+5K AL</string>
+    <string name="claim_bonus_dynamic">+%1$dK AL</string>
+    <string name="vip_tier_label">%1$s %2$s VIP</string>
+    <string name="xp_arrow_format">%1$d XP  ›</string>
     <string name="tables_header">OYUN MASALARI &amp; MAKİNELER</string>
+    <string name="tables_active_count">5 MASA AKTİF</string>
 
     <!-- Oyun Başlıkları -->
     <string name="game_blackjack_title">BLACKJACK CLASSIC</string>
-    <string name="game_blackjack_sub">3:2 Ödeme • Çift El Split</string>
+    <string name="game_blackjack_short">BLACKJACK</string>
+    <string name="game_blackjack_sub">3:2 Ödeme • Çift El Split • Sigorta</string>
     <string name="game_roulette_title">AVRUPA RULETİ</string>
-    <string name="game_roulette_sub">Tek Sıfır Masası • Klasik Çark</string>
+    <string name="game_roulette_sub">Tek Sıfır Masası • İnteraktif Çark</string>
     <string name="game_poker_title">TEXAS HOLD\'EM</string>
-    <string name="game_poker_sub">Heads-Up vs VIP AI • Masalar</string>
+    <string name="game_poker_sub">Heads-Up vs VIP AI • Tam El Motoru</string>
     <string name="game_slot_title">VIP 777 SLOTS</string>
     <string name="game_slot_sub">3x3 Makaralar • 250x Jackpot</string>
     <string name="game_solitaire_title">VEGAS SOLITAIRE</string>
     <string name="game_solitaire_sub">Vegas Kurallı • Kart Başına 100 Jeton</string>
     <string name="badge_open">MASA AÇIK</string>
+    <string name="badge_jackpot">JACKPOT</string>
 
     <!-- Genel Butonlar -->
     <string name="btn_back">‹ LOBİ</string>
     <string name="btn_close">KAPAT</string>
     <string name="btn_save">KAYDET VE DÖN</string>
+    <string name="btn_skip">ATLA</string>
+    <string name="btn_continue">DEVAM ET</string>
+    <string name="btn_enter_lounge">SALONA GİR</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_page1_badge">5 KLASİK MASA</string>
+    <string name="onboarding_page1_title">Lüks Casino Salonu</string>
+    <string name="onboarding_page1_sub">Blackjack 21, Avrupa Ruleti, Texas Hold\'em Poker, 777 Slot ve Vegas Solitaire tek bir VIP salonda.</string>
+    <string name="onboarding_page2_badge">VIP &amp; ŞANS ÇARKI</string>
+    <string name="onboarding_page2_title">Günlük Ödüller &amp; Seri</string>
+    <string name="onboarding_page2_sub">Her gün Şans Çarkı çevirin, giriş serinizi büyütün, XP kazanarak yeni VIP kademelerinin kilidini açın.</string>
+    <string name="onboarding_page3_badge">100% SANAL JETON</string>
+    <string name="onboarding_page3_title">Sıfır Risk, Saf Keyif</string>
+    <string name="onboarding_page3_sub">Tüm masalar yalnızca eğlence amaçlı sanal jetonlarla oynanır. Cüzdanınız ve kasa defteriniz cihazınızda güvenle saklanır.</string>
+
+    <!-- Grafik & Kasa Defteri -->
+    <string name="chart_bankroll_title">KASA PERFORMANS GRAFİĞİ</string>
+    <string name="chart_peak_format">Zirve: %1$s</string>
+    <string name="history_title">KASA HESAP DÖKÜMÜ</string>
+    <string name="history_subtitle">SON İŞLEM VE PERFORMANS GRAFİĞİ</string>
+    <string name="history_empty">Henüz işlem kaydı bulunmuyor.</string>
+
+    <!-- Şans Çarkı -->
+    <string name="wheel_title">GÜNLÜK ŞANS ÇARKI</string>
+    <string name="wheel_free_badge">ÜCRETSİZ GÜNLÜK ÇEVİRME HAKKI</string>
+    <string name="wheel_cooldown_format">BEKLEME SÜRESİ: %1$s</string>
+    <string name="wheel_vip_center">VIP</string>
+    <string name="wheel_won_format">TEBRİKLER! +%1$d JETON &amp; +%2$d XP</string>
+    <string name="wheel_spinning">ÇARK DÖNÜYOR...</string>
+    <string name="wheel_grand_prize">BÜYÜK ÖDÜL: 25.000 JETON</string>
+    <string name="wheel_wait_luck">ŞANSINI BEKLE...</string>
+    <string name="wheel_spin_free">ÜCRETSİZ ÇEVİR</string>
+    <string name="wheel_spin_paid">ÇEVİR (%1$d JETON)</string>
+
+    <!-- Günlük Seri -->
+    <string name="streak_title">7 GÜNLÜK GİRİŞ SERİSİ</string>
+    <string name="streak_ready">BUGÜNKÜ GİRİŞ ÖDÜLÜNÜZ HAZIR!</string>
+    <string name="streak_come_tomorrow">YARIN TEKRAR GELİN</string>
+    <string name="streak_claim_format">%1$d JETON AL (GÜN %2$d)</string>
+    <string name="streak_claimed_today">BUGÜN ALINDI</string>
+    <string name="streak_day_format">GÜN %1$d</string>
+    <string name="streak_day7_jackpot">GÜN 7 - GRAND JACKPOT</string>
+    <string name="streak_xp_reward">+%1$d VIP XP ÖDÜLÜ</string>
+
+    <!-- Jeton Mağazası -->
+    <string name="store_title">VIP JETON MAĞAZASI</string>
+    <string name="store_subtitle">KASANIZI ANINDA KATLAYIN</string>
+    <string name="store_free_coins">ÜCRETSİZ JETON AL</string>
+    <string name="store_watch_video">Kısa bir sponsorlu video izle</string>
+    <string name="store_packages_header">JETON PAKETLERİ</string>
+    <string name="store_best_badge">EN İYİ</string>
+    <string name="store_bonus_format">%1$d + %2$d BONUS</string>
+
+    <!-- VIP Profil -->
+    <string name="vip_total_xp_format">%1$d TOPLAM TECRÜBE (XP)</string>
+    <string name="vip_level_progress">Seviye İlerlemesi</string>
+    <string name="vip_achievements_header">KAZANILAN BAŞARIMLAR</string>
+    <string name="vip_unlocked">AÇILDI</string>
+    <string name="vip_xp_reward">+%1$d XP</string>
+
+    <!-- Ayarlar & Sorumlu Oyun -->
+    <string name="settings_title">OYUN AYARLARI</string>
+    <string name="settings_sound_title">Ses Efektleri</string>
+    <string name="settings_sound_sub">Kart, çark ve buton sesleri</string>
+    <string name="settings_haptics_title">Titreşim Geri Bildirimi</string>
+    <string name="settings_haptics_sub">Kazanç ve buton haptikleri</string>
+    <string name="settings_responsible_gaming">Sorumlu Oyun &amp; Yasal Uyarı</string>
+    <string name="settings_reset_wallet">Bakiyeyi 25.000\'e Sıfırla</string>
+    <string name="responsible_title">SORUMLU OYUN BİLGİLENDİRMESİ</string>
+    <string name="responsible_body">• Luxury Casino yalnızca eğlence ve simülasyon amaçlı geliştirilmiş sanal bir oyundur.\n\n• Oyundaki jetonların ve ödüllerin hiçbir maddi veya gerçek para karşılığı bulunmamaktadır. Jetonlar nakde çevrilemez veya satılamaz.\n\n• Bu oyunda elde edilen başarılar veya deneyimler, gerçek paralı kumar veya bahis ortamlarında gelecekteki bir başarıyı temsil etmez.\n\n• 18 yaş ve üzeri yetişkin kullanıcı kitlesi hedeflenmiştir.</string>
+    <string name="responsible_accept">ANLADIM VE ONAYLIYORUM</string>
+
+    <!-- Blackjack -->
+    <string name="bj_dealer">KURPİYER</string>
+    <string name="bj_dealer_score">KASA SKOR: %1$d</string>
+    <string name="bj_player">OYUNCU</string>
+    <string name="bj_start_prompt">BAŞLAMAK İÇİN ÇİP SEÇİP DAĞITIN</string>
+    <string name="bj_hand_format">EL %1$d</string>
+    <string name="bj_score_format">SKOR: %1$d</string>
+    <string name="bj_select_chip">BAHİS ÇİPİNİ BELİRLEYİN</string>
+    <string name="bj_deal_format">KARTLARI DAĞIT (%1$d JETON)</string>
+    <string name="bj_hit">KART ÇEK (HIT)</string>
+    <string name="bj_stand">DUR (STAND)</string>
+    <string name="bj_double">İKİYE KATLA</string>
+    <string name="bj_split">BÖL (SPLIT)</string>
+    <string name="bj_play_again">YENİDEN OYNA</string>
+    <string name="bj_hand_result_format">EL %1$d: %2$s</string>
+
+    <!-- Poker -->
+    <string name="poker_table_pot">MASA POTU</string>
+    <string name="poker_ai_opponent">VIP AI / RAKİP</string>
+    <string name="poker_pot_format">POT: %1$d</string>
+    <string name="poker_community_cards">ORTAK KARTLAR</string>
+    <string name="poker_your_hand">ELİNİZ</string>
+    <string name="poker_sit_table">MASAYA OTUR (BLIND: %1$d)</string>
+    <string name="poker_fold">FOLD</string>
+    <string name="poker_call_format">CALL (%1$d)</string>
+    <string name="poker_check">CHECK</string>
+    <string name="poker_raise_format">RAISE (+%1$d)</string>
+    <string name="poker_new_hand">YENİ EL BAŞLAT</string>
+
+    <!-- Rulet -->
+    <string name="roulette_table_bet">MASADAKİ BAHİS</string>
+    <string name="roulette_select_chip">BAHİS ÇİPİNİ SEÇİN</string>
+    <string name="roulette_straight_bets">TEK SAYI BAHİSLERİ (35:1)</string>
+    <string name="roulette_outside_bets">DIŞ BAHİSLER</string>
+    <string name="roulette_red">KIRMIZI (1:1)</string>
+    <string name="roulette_black">SİYAH (1:1)</string>
+    <string name="roulette_even">ÇİFT (EVEN)</string>
+    <string name="roulette_odd">TEK (ODD)</string>
+    <string name="roulette_clear">TEMİZLE</string>
+    <string name="roulette_spin_format">ÇEVİR (%1$d JETON)</string>
+    <string name="roulette_new_bet">YENİ BAHİS KOY</string>
+
+    <!-- Slot -->
+    <string name="slot_total_bet">TOPLAM BAHİS (5 ÇİZGİ)</string>
+    <string name="slot_grand_jackpot">★ GRAND JACKPOT 250X ★</string>
+    <string name="slot_spinning">ÇEVRİLİYOR...</string>
+    <string name="slot_spin">ÇEVİR (SPIN)</string>
+    <string name="slot_payout_header">KAZANÇ ÇARPANLARI (3\'LÜ EŞLEŞME)</string>
+    <string name="slot_payout_col1">💎 Elmas: 250x\n7️⃣ 777: 100x\n🍫 BAR: 40x\n🔔 Çan: 20x</string>
+    <string name="slot_payout_col2">🍇 Erik: 12x\n🍊 Portakal: 8x\n🍋 Limon: 5x\n🍒 Kiraz: 3x</string>
+
+    <!-- Solitaire -->
+    <string name="solitaire_foundation">TEMEL KARTLARI</string>
+    <string name="solitaire_round_win">TUR KAZANCI</string>
+    <string name="solitaire_round_win_format">+%1$d JETON</string>
+    <string name="solitaire_buy_deck">DESTE SATIN AL (%1$d JETON)</string>
+    <string name="solitaire_end_round">TURU BİTİR / PES ET</string>
 </resources>

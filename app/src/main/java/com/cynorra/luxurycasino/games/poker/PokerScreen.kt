@@ -48,6 +48,8 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGreen
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun PokerScreen(
@@ -79,11 +81,11 @@ fun PokerScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     TextButton(onClick = onBack, enabled = !isHandActive) {
-                        Text("‹ LOBİ", color = CasinoGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        Text(stringResource(R.string.btn_back), color = CasinoGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     }
 
                     Text(
-                        text = "TEXAS HOLD'EM",
+                        text = stringResource(R.string.game_poker_title),
                         color = CasinoGold,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -105,12 +107,12 @@ fun PokerScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("BAKİYE", color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                        Text("${state.balance} JETON", color = CasinoGold, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold)
+                        Text(stringResource(R.string.balance_short), color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.coins_amount_format, state.balance), color = CasinoGold, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold)
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("MASA POTU", color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                        Text("${state.pot} JETON", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.poker_table_pot), color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.coins_amount_format, state.pot), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     }
                 }
 
@@ -127,7 +129,7 @@ fun PokerScreen(
                 ) {
                     // AI / Rakip Eli
                     Text(
-                        "VIP AI / RAKİP",
+                        stringResource(R.string.poker_ai_opponent),
                         color = Color.White.copy(alpha = 0.8f),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold
@@ -157,7 +159,7 @@ fun PokerScreen(
                         ) {
                             Text("🪙", fontSize = 13.sp)
                             Text(
-                                "POT: ${state.pot}",
+                                stringResource(R.string.poker_pot_format, state.pot),
                                 color = CasinoGold,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontSize = 11.sp
@@ -168,7 +170,7 @@ fun PokerScreen(
 
                     // Ortak Kartlar (Community Cards)
                     Text(
-                        "ORTAK KARTLAR",
+                        stringResource(R.string.poker_community_cards),
                         color = CasinoGold,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -190,7 +192,7 @@ fun PokerScreen(
 
                     // Oyuncu Eli
                     Text(
-                        "ELİNİZ",
+                        stringResource(R.string.poker_your_hand),
                         color = Color.White.copy(alpha = 0.8f),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold
@@ -256,7 +258,7 @@ fun PokerScreen(
                         )
                     ) {
                         Text(
-                            "MASAYA OTUR (BLIND: ${state.bigBlind})",
+                            stringResource(R.string.poker_sit_table, state.bigBlind),
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 13.sp
                         )
@@ -295,10 +297,10 @@ fun PokerScreen(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CasinoSurfaceVariant)
                         ) {
-                            Text("FOLD", color = CardRed, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.poker_fold), color = CardRed, fontWeight = FontWeight.Bold)
                         }
 
-                        val callText = if (state.currentCallAmount > 0) "CALL (${state.currentCallAmount})" else "CHECK"
+                        val callText = if (state.currentCallAmount > 0) stringResource(R.string.poker_call_format, state.currentCallAmount) else stringResource(R.string.poker_check)
                         Button(
                             onClick = { viewModel.checkOrCall() },
                             modifier = Modifier
@@ -325,7 +327,7 @@ fun PokerScreen(
                                 contentColor = Color.Black
                             )
                         ) {
-                            Text("RAISE (+$selectedRaiseChip)", fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
+                            Text(stringResource(R.string.poker_raise_format, selectedRaiseChip), fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
                         }
                     }
                 }
@@ -342,7 +344,7 @@ fun PokerScreen(
                             contentColor = Color.Black
                         )
                     ) {
-                        Text("YENİ EL BAŞLAT", fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                        Text(stringResource(R.string.poker_new_hand), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                     }
                 }
             }

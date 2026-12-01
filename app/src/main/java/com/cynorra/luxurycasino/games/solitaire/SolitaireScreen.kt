@@ -46,6 +46,8 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGreen
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun SolitaireScreen(
@@ -73,11 +75,11 @@ fun SolitaireScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     TextButton(onClick = onBack, enabled = !state.isGameActive) {
-                        Text("‹ LOBİ", color = CasinoGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        Text(stringResource(R.string.btn_back), color = CasinoGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     }
 
                     Text(
-                        text = "VEGAS SOLITAIRE",
+                        text = stringResource(R.string.game_solitaire_title),
                         color = CasinoGold,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -99,16 +101,16 @@ fun SolitaireScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("BAKİYE", color = CasinoMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                        Text("${state.balance} JETON", color = CasinoGold, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                        Text(stringResource(R.string.balance_short), color = CasinoMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.coins_amount_format, state.balance), color = CasinoGold, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("TEMEL KARTLARI", color = CasinoMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.solitaire_foundation), color = CasinoMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                         Text("${state.foundationCardsCount} / 52", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("TUR KAZANCI", color = CasinoMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                        Text("+${state.totalWonInRound} JETON", color = Color.Green, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.solitaire_round_win), color = CasinoMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.solitaire_round_win_format, state.totalWonInRound), color = Color.Green, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     }
                 }
 
@@ -243,7 +245,7 @@ fun SolitaireScreen(
                             contentColor = Color.Black
                         )
                     ) {
-                        Text("DESTE SATIN AL (${state.deckPrice} JETON)", fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                        Text(stringResource(R.string.solitaire_buy_deck, state.deckPrice), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                     }
                 } else {
                     Button(
@@ -254,7 +256,7 @@ fun SolitaireScreen(
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = CasinoSurfaceVariant)
                     ) {
-                        Text("TURU BİTİR / PES ET", color = CardRed, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        Text(stringResource(R.string.solitaire_end_round), color = CardRed, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     }
                 }
             }

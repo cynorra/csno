@@ -22,10 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.cynorra.luxurycasino.R
 import com.cynorra.luxurycasino.core.ui.BankrollSparklineChart
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.core.ui.bouncyClickable
@@ -65,7 +67,7 @@ fun TransactionHistoryDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "KASA HESAP DÖKÜMÜ",
+                    text = stringResource(R.string.history_title),
                     color = CasinoGoldLight,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Black,
@@ -73,7 +75,7 @@ fun TransactionHistoryDialog(
                 )
 
                 Text(
-                    text = "SON İŞLEM VE PERFORMANS GRAFİĞİ",
+                    text = stringResource(R.string.history_subtitle),
                     color = CasinoMuted,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
@@ -95,7 +97,7 @@ fun TransactionHistoryDialog(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            "Henüz işlem kaydı bulunmuyor.",
+                            stringResource(R.string.history_empty),
                             color = CasinoMuted,
                             fontSize = 12.sp
                         )
@@ -154,7 +156,7 @@ fun TransactionHistoryDialog(
                                         fontSize = 12.sp
                                     )
                                     Text(
-                                        text = "${tx.resultingBalance} Jeton",
+                                        text = stringResource(R.string.coins_unit_format, tx.resultingBalance),
                                         color = CasinoMuted,
                                         fontSize = 9.sp
                                     )
@@ -177,7 +179,7 @@ fun TransactionHistoryDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "KAPAT",
+                        text = stringResource(R.string.btn_close),
                         color = CasinoBackgroundDeep,
                         fontWeight = FontWeight.Black,
                         fontSize = 13.sp,

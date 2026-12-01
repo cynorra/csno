@@ -15,8 +15,13 @@ class MainActivity : ComponentActivity() {
 
         super.onCreate(savedInstanceState)
 
-        // Kumarhane masalarının ideal dikey görünümü için ekranı dikey kilitle
-        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        // Telefonlarda dikey görünüm, tablet ve katlanabilir cihazlarda tam responsive yönelim
+        val isCompactPhone = resources.configuration.smallestScreenWidthDp < 600
+        requestedOrientation = if (isCompactPhone) {
+            ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        } else {
+            ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+        }
 
         // Status bar ve Navigation bar renklerini arka planla bütünleştir
         WindowCompat.setDecorFitsSystemWindows(window, true)

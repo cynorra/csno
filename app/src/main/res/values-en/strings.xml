@@ -1,27 +1,168 @@
 <resources>
+    <!-- App & Lobby -->
     <string name="app_name">Luxury Casino</string>
     <string name="lobby_title">LUXURY CASINO</string>
     <string name="lobby_subtitle">VIP GAMING LOUNGE</string>
     <string name="balance_label">TOTAL BALANCE</string>
+    <string name="balance_short">BALANCE</string>
+    <string name="total_balance">TOTAL BALANCE</string>
     <string name="coins_suffix">COINS</string>
+    <string name="coins_unit">Coins</string>
+    <string name="coins_amount_format">%1$d COINS</string>
+    <string name="coins_unit_format">%1$d Coins</string>
     <string name="claim_bonus">+5K CLAIM</string>
+    <string name="claim_bonus_dynamic">+%1$dK CLAIM</string>
+    <string name="vip_tier_label">%1$s %2$s VIP</string>
+    <string name="xp_arrow_format">%1$d XP  ›</string>
     <string name="tables_header">TABLE GAMES &amp; SLOTS</string>
+    <string name="tables_active_count">5 TABLES LIVE</string>
 
-    <!-- Games -->
+    <!-- Game Titles -->
     <string name="game_blackjack_title">BLACKJACK CLASSIC</string>
-    <string name="game_blackjack_sub">3:2 Payout • Double &amp; Split</string>
+    <string name="game_blackjack_short">BLACKJACK</string>
+    <string name="game_blackjack_sub">3:2 Payout • Double &amp; Split • Insurance</string>
     <string name="game_roulette_title">EUROPEAN ROULETTE</string>
-    <string name="game_roulette_sub">Single Zero • Classic Wheel</string>
+    <string name="game_roulette_sub">Single Zero • Interactive Wheel</string>
     <string name="game_poker_title">TEXAS HOLD\'EM</string>
-    <string name="game_poker_sub">Heads-Up vs VIP AI</string>
+    <string name="game_poker_sub">Heads-Up vs VIP AI • Full Hand Engine</string>
     <string name="game_slot_title">VIP 777 SLOTS</string>
     <string name="game_slot_sub">3x3 Reels • 250x Jackpot</string>
     <string name="game_solitaire_title">VEGAS SOLITAIRE</string>
-    <string name="game_solitaire_sub">Vegas Rules • 100 Coins/Card</string>
+    <string name="game_solitaire_sub">Vegas Rules • 100 Coins per Card</string>
     <string name="badge_open">OPEN</string>
+    <string name="badge_jackpot">JACKPOT</string>
 
-    <!-- Buttons -->
+    <!-- Common Buttons -->
     <string name="btn_back">‹ LOBBY</string>
     <string name="btn_close">CLOSE</string>
     <string name="btn_save">SAVE &amp; RETURN</string>
+    <string name="btn_skip">SKIP</string>
+    <string name="btn_continue">CONTINUE</string>
+    <string name="btn_enter_lounge">ENTER LOUNGE</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_page1_badge">5 CLASSIC TABLES</string>
+    <string name="onboarding_page1_title">Luxury Casino Lounge</string>
+    <string name="onboarding_page1_sub">Blackjack 21, European Roulette, Texas Hold\'em Poker, 777 Slots, and Vegas Solitaire in one VIP lounge.</string>
+    <string name="onboarding_page2_badge">VIP &amp; FORTUNE WHEEL</string>
+    <string name="onboarding_page2_title">Daily Rewards &amp; Streaks</string>
+    <string name="onboarding_page2_sub">Spin the Fortune Wheel daily, grow your login streak, and earn XP to unlock higher VIP tiers.</string>
+    <string name="onboarding_page3_badge">100% VIRTUAL CHIPS</string>
+    <string name="onboarding_page3_title">Zero Risk, Pure Thrill</string>
+    <string name="onboarding_page3_sub">All tables use virtual chips for entertainment only. Your wallet and ledger are saved safely on your device.</string>
+
+    <!-- Chart & Ledger -->
+    <string name="chart_bankroll_title">BANKROLL PERFORMANCE</string>
+    <string name="chart_peak_format">Peak: %1$s</string>
+    <string name="history_title">VAULT STATEMENT</string>
+    <string name="history_subtitle">RECENT TRANSACTIONS &amp; CHART</string>
+    <string name="history_empty">No transactions recorded yet.</string>
+
+    <!-- Fortune Wheel -->
+    <string name="wheel_title">DAILY FORTUNE WHEEL</string>
+    <string name="wheel_free_badge">FREE DAILY SPIN AVAILABLE</string>
+    <string name="wheel_cooldown_format">COOLDOWN: %1$s</string>
+    <string name="wheel_vip_center">VIP</string>
+    <string name="wheel_won_format">CONGRATS! +%1$d COINS &amp; +%2$d XP</string>
+    <string name="wheel_spinning">SPINNING...</string>
+    <string name="wheel_grand_prize">GRAND PRIZE: 25,000 COINS</string>
+    <string name="wheel_wait_luck">GOOD LUCK...</string>
+    <string name="wheel_spin_free">SPIN FOR FREE</string>
+    <string name="wheel_spin_paid">SPIN (%1$d COINS)</string>
+
+    <!-- Daily Streak -->
+    <string name="streak_title">7-DAY LOGIN STREAK</string>
+    <string name="streak_ready">TODAY\'S REWARD IS READY!</string>
+    <string name="streak_come_tomorrow">COME BACK TOMORROW</string>
+    <string name="streak_claim_format">CLAIM %1$d COINS (DAY %2$d)</string>
+    <string name="streak_claimed_today">CLAIMED TODAY</string>
+    <string name="streak_day_format">DAY %1$d</string>
+    <string name="streak_day7_jackpot">DAY 7 - GRAND JACKPOT</string>
+    <string name="streak_xp_reward">+%1$d VIP XP BONUS</string>
+
+    <!-- Coin Store -->
+    <string name="store_title">VIP COIN STORE</string>
+    <string name="store_subtitle">BOOST YOUR BANKROLL INSTANTLY</string>
+    <string name="store_free_coins">GET FREE COINS</string>
+    <string name="store_watch_video">Watch a short sponsored video</string>
+    <string name="store_packages_header">COIN PACKAGES</string>
+    <string name="store_best_badge">BEST</string>
+    <string name="store_bonus_format">%1$d + %2$d BONUS</string>
+
+    <!-- VIP Profile -->
+    <string name="vip_total_xp_format">%1$d TOTAL EXPERIENCE (XP)</string>
+    <string name="vip_level_progress">Tier Progress</string>
+    <string name="vip_achievements_header">UNLOCKED ACHIEVEMENTS</string>
+    <string name="vip_unlocked">UNLOCKED</string>
+    <string name="vip_xp_reward">+%1$d XP</string>
+
+    <!-- Settings & Responsible Gaming -->
+    <string name="settings_title">GAME SETTINGS</string>
+    <string name="settings_sound_title">Sound Effects</string>
+    <string name="settings_sound_sub">Card, wheel, and button audio</string>
+    <string name="settings_haptics_title">Haptic Feedback</string>
+    <string name="settings_haptics_sub">Win and button vibrations</string>
+    <string name="settings_responsible_gaming">Responsible Gaming &amp; Legal Notice</string>
+    <string name="settings_reset_wallet">Reset Balance to 25,000</string>
+    <string name="responsible_title">RESPONSIBLE GAMING NOTICE</string>
+    <string name="responsible_body">• Luxury Casino is a virtual simulation game created strictly for entertainment.\n\n• Virtual chips and rewards have no monetary or real-world value and cannot be exchanged for cash.\n\n• Practice or success in social casino games does not imply future success at real-money gambling.\n\n• Intended for an adult audience (18+).</string>
+    <string name="responsible_accept">I UNDERSTAND &amp; AGREE</string>
+
+    <!-- Blackjack -->
+    <string name="bj_dealer">DEALER</string>
+    <string name="bj_dealer_score">DEALER SCORE: %1$d</string>
+    <string name="bj_player">PLAYER</string>
+    <string name="bj_start_prompt">SELECT A CHIP &amp; DEAL TO START</string>
+    <string name="bj_hand_format">HAND %1$d</string>
+    <string name="bj_score_format">SCORE: %1$d</string>
+    <string name="bj_select_chip">SELECT BET CHIP</string>
+    <string name="bj_deal_format">DEAL CARDS (%1$d COINS)</string>
+    <string name="bj_hit">HIT</string>
+    <string name="bj_stand">STAND</string>
+    <string name="bj_double">DOUBLE</string>
+    <string name="bj_split">SPLIT</string>
+    <string name="bj_play_again">PLAY AGAIN</string>
+    <string name="bj_hand_result_format">HAND %1$d: %2$s</string>
+
+    <!-- Poker -->
+    <string name="poker_table_pot">TABLE POT</string>
+    <string name="poker_ai_opponent">VIP AI / OPPONENT</string>
+    <string name="poker_pot_format">POT: %1$d</string>
+    <string name="poker_community_cards">COMMUNITY CARDS</string>
+    <string name="poker_your_hand">YOUR HAND</string>
+    <string name="poker_sit_table">JOIN TABLE (BLIND: %1$d)</string>
+    <string name="poker_fold">FOLD</string>
+    <string name="poker_call_format">CALL (%1$d)</string>
+    <string name="poker_check">CHECK</string>
+    <string name="poker_raise_format">RAISE (+%1$d)</string>
+    <string name="poker_new_hand">START NEW HAND</string>
+
+    <!-- Roulette -->
+    <string name="roulette_table_bet">TABLE BET</string>
+    <string name="roulette_select_chip">SELECT BET CHIP</string>
+    <string name="roulette_straight_bets">STRAIGHT NUMBER BETS (35:1)</string>
+    <string name="roulette_outside_bets">OUTSIDE BETS</string>
+    <string name="roulette_red">RED (1:1)</string>
+    <string name="roulette_black">BLACK (1:1)</string>
+    <string name="roulette_even">EVEN</string>
+    <string name="roulette_odd">ODD</string>
+    <string name="roulette_clear">CLEAR</string>
+    <string name="roulette_spin_format">SPIN (%1$d COINS)</string>
+    <string name="roulette_new_bet">PLACE NEW BET</string>
+
+    <!-- Slot -->
+    <string name="slot_total_bet">TOTAL BET (5 LINES)</string>
+    <string name="slot_grand_jackpot">★ GRAND JACKPOT 250X ★</string>
+    <string name="slot_spinning">SPINNING...</string>
+    <string name="slot_spin">SPIN</string>
+    <string name="slot_payout_header">PAYOUT MULTIPLIERS (3-OF-A-KIND)</string>
+    <string name="slot_payout_col1">💎 Diamond: 250x\n7️⃣ 777: 100x\n🍫 BAR: 40x\n🔔 Bell: 20x</string>
+    <string name="slot_payout_col2">🍇 Plum: 12x\n🍊 Orange: 8x\n🍋 Lemon: 5x\n🍒 Cherry: 3x</string>
+
+    <!-- Solitaire -->
+    <string name="solitaire_foundation">FOUNDATION CARDS</string>
+    <string name="solitaire_round_win">ROUND WIN</string>
+    <string name="solitaire_round_win_format">+%1$d COINS</string>
+    <string name="solitaire_buy_deck">BUY DECK (%1$d COINS)</string>
+    <string name="solitaire_end_round">END ROUND / FOLD</string>
 </resources>

@@ -35,6 +35,8 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGreen
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun CoinStoreDialog(
@@ -57,7 +59,7 @@ fun CoinStoreDialog(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "VIP JETON MAĞAZASI",
+                text = stringResource(R.string.store_title),
                 color = CasinoGold,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -65,7 +67,7 @@ fun CoinStoreDialog(
             )
 
             Text(
-                text = "KASANIZI ANINDA KATLAYIN",
+                text = stringResource(R.string.store_subtitle),
                 color = CasinoMuted,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold
@@ -104,13 +106,13 @@ fun CoinStoreDialog(
                         Spacer(modifier = Modifier.size(10.dp))
                         Column {
                             Text(
-                                "ÜCRETSİZ JETON AL",
+                                stringResource(R.string.store_free_coins),
                                 color = Color.White,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontSize = 12.sp
                             )
                             Text(
-                                "Kısa bir sponsorlu video izle",
+                                stringResource(R.string.store_watch_video),
                                 color = CasinoMuted,
                                 fontSize = 10.sp
                             )
@@ -135,7 +137,7 @@ fun CoinStoreDialog(
             Spacer(modifier = Modifier.height(14.dp))
 
             Text(
-                text = "JETON PAKETLERİ",
+                text = stringResource(R.string.store_packages_header),
                 color = Color.White,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
@@ -183,15 +185,15 @@ fun CoinStoreDialog(
                                                 .background(CasinoGold, RoundedCornerShape(4.dp))
                                                 .padding(horizontal = 4.dp, vertical = 1.dp)
                                         ) {
-                                            Text("EN İYİ", color = Color.Black, fontSize = 8.sp, fontWeight = FontWeight.ExtraBold)
+                                            Text(stringResource(R.string.store_best_badge), color = Color.Black, fontSize = 8.sp, fontWeight = FontWeight.ExtraBold)
                                         }
                                     }
                                 }
 
                                 val subText = if (pack.bonusCoins > 0) {
-                                    "${pack.coins} + ${pack.bonusCoins} BONUS"
+                                    stringResource(R.string.store_bonus_format, pack.coins, pack.bonusCoins)
                                 } else {
-                                    "${pack.coins} Jeton"
+                                    stringResource(R.string.coins_unit_format, pack.coins)
                                 }
                                 Text(subText, color = CasinoGold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                             }
@@ -222,7 +224,7 @@ fun CoinStoreDialog(
                 shape = RoundedCornerShape(8.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = CasinoMuted)
             ) {
-                Text("KAPAT", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.btn_close), fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

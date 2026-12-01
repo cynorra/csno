@@ -47,6 +47,8 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGoldLight
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun SlotScreen(
@@ -86,11 +88,11 @@ fun SlotScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     TextButton(onClick = onBack, enabled = !isSpinning) {
-                        Text("‹ LOBİ", color = CasinoGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        Text(stringResource(R.string.btn_back), color = CasinoGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     }
 
                     Text(
-                        text = "VIP 777 SLOTS",
+                        text = stringResource(R.string.game_slot_title),
                         color = CasinoGold,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -112,12 +114,12 @@ fun SlotScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("BAKİYE", color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                        Text("${state.balance} JETON", color = CasinoGold, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                        Text(stringResource(R.string.balance_short), color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.coins_amount_format, state.balance), color = CasinoGold, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("TOPLAM BAHİS (5 ÇİZGİ)", color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                        Text("${state.betAmount} JETON", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.slot_total_bet), color = CasinoMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.coins_amount_format, state.betAmount), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     }
                 }
 
@@ -138,7 +140,7 @@ fun SlotScreen(
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "★ GRAND JACKPOT 250X ★",
+                            text = stringResource(R.string.slot_grand_jackpot),
                             color = CasinoGoldLight,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.ExtraBold,
@@ -198,7 +200,7 @@ fun SlotScreen(
 
                 // Çip Seçimi
                 if (!isSpinning) {
-                    Text("BAHİS ÇİPİNİ BELİRLEYİN", color = CasinoMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.bj_select_chip), color = CasinoMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Row(
@@ -234,7 +236,7 @@ fun SlotScreen(
                     )
                 ) {
                     Text(
-                        text = if (isSpinning) "ÇEVRİLİYOR..." else "ÇEVİR (SPIN)",
+                        text = if (isSpinning) stringResource(R.string.slot_spinning) else stringResource(R.string.slot_spin),
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 14.sp,
                         letterSpacing = 1.sp
@@ -250,14 +252,14 @@ fun SlotScreen(
                         .background(CasinoSurface, RoundedCornerShape(12.dp))
                         .padding(12.dp)
                 ) {
-                    Text("KAZANÇ ÇARPANLARI (3'LÜ EŞLEŞME)", color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.slot_payout_header), color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("💎 Elmas: 250x\n7️⃣ 777: 100x\n🍫 BAR: 40x\n🔔 Çan: 20x", color = Color.White, fontSize = 11.sp, lineHeight = 16.sp)
-                        Text("🍇 Erik: 12x\n🍊 Portakal: 8x\n🍋 Limon: 5x\n🍒 Kiraz: 3x", color = Color.White, fontSize = 11.sp, lineHeight = 16.sp)
+                        Text(stringResource(R.string.slot_payout_col1), color = Color.White, fontSize = 11.sp, lineHeight = 16.sp)
+                        Text(stringResource(R.string.slot_payout_col2), color = Color.White, fontSize = 11.sp, lineHeight = 16.sp)
                     }
                 }
             }

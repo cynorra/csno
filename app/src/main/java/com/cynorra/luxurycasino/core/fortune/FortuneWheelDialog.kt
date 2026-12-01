@@ -48,6 +48,8 @@ import java.security.SecureRandom
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun FortuneWheelDialog(
@@ -110,7 +112,7 @@ fun FortuneWheelDialog(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "GÜNLÜK ŞANS ÇARKI",
+                text = stringResource(R.string.wheel_title),
                 color = CasinoGold,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -118,7 +120,7 @@ fun FortuneWheelDialog(
             )
 
             Text(
-                text = if (isFree) "ÜCRETSİZ GÜNLÜK ÇEVİRME HAKKI" else "BEKLEME SÜRESİ: ${formatDuration(cooldownMs)}",
+                text = if (isFree) stringResource(R.string.wheel_free_badge) else stringResource(R.string.wheel_cooldown_format, formatDuration(cooldownMs)),
                 color = if (isFree) Color.Green else CasinoMuted,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold
@@ -183,7 +185,7 @@ fun FortuneWheelDialog(
                         .border(2.dp, Color.Black, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("VIP", color = Color.Black, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(stringResource(R.string.wheel_vip_center), color = Color.Black, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
                 }
 
                 // Üst Sabit İbre (Pointer)
@@ -208,14 +210,14 @@ fun FortuneWheelDialog(
             // Sonuç Bildirimi
             if (wonSector != null) {
                 Text(
-                    text = "TEBRİKLER! +${wonSector!!.rewardCoins} JETON & +${wonSector!!.rewardXp} XP",
+                    text = stringResource(R.string.wheel_won_format, wonSector!!.rewardCoins, wonSector!!.rewardXp.toInt()),
                     color = CasinoGold,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.ExtraBold
                 )
             } else {
                 Text(
-                    text = if (isSpinning) "ÇARK DÖNÜYOR..." else "BÜYÜK ÖDÜL: 25.000 JETON",
+                    text = if (isSpinning) stringResource(R.string.wheel_spinning) else stringResource(R.string.wheel_grand_prize),
                     color = CardWhite,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
@@ -228,9 +230,9 @@ fun FortuneWheelDialog(
             val canSpinPaid = !isFree && balance >= cost
             val btnEnabled = !isSpinning && (isFree || canSpinPaid)
             val btnText = when {
-                isSpinning -> "ŞANSINI BEKLE..."
-                isFree -> "ÜCRETSİZ ÇEVİR"
-                else -> "ÇEVİR (${cost} JETON)"
+                isSpinning -> stringResource(R.string.wheel_wait_luck)
+                isFree -> stringResource(R.string.wheel_spin_free)
+                else -> stringResource(R.string.wheel_spin_paid, cost)
             }
 
             Button(
@@ -261,7 +263,7 @@ fun FortuneWheelDialog(
                         contentColor = CasinoMuted
                     )
                 ) {
-                    Text("KAPAT", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.btn_close), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

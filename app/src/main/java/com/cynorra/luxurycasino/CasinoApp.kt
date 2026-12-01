@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +30,9 @@ import com.cynorra.luxurycasino.core.ads.AdMobManager
 import com.cynorra.luxurycasino.core.ads.CasinoBannerAd
 import com.cynorra.luxurycasino.core.settings.SettingsRepository
 import com.cynorra.luxurycasino.core.ui.HudToastNotification
+import com.cynorra.luxurycasino.core.ui.LuxuryAmbientBackground
 import com.cynorra.luxurycasino.core.ui.LuxuryOnboardingOverlay
+import com.cynorra.luxurycasino.core.ui.ResponsiveScreenContainer
 import com.cynorra.luxurycasino.core.ui.ToastNotification
 import com.cynorra.luxurycasino.games.blackjack.BlackjackScreen
 import com.cynorra.luxurycasino.games.blackjack.BlackjackViewModel
@@ -65,6 +68,13 @@ fun CasinoApp() {
 
     var currentScreen by remember { mutableStateOf(CasinoScreen.LOBBY) }
     var activeNotification by remember { mutableStateOf<ToastNotification?>(null) }
+
+    LaunchedEffect(currentScreen) {
+        runCatching {
+            com.google.firebase.crashlytics.FirebaseCrashlytics.getInstance()
+                .setCustomKey("active_screen", currentScreen.name)
+        }
+    }
 
     fun navigateBackToLobby() {
         if (activity != null) {
@@ -119,39 +129,59 @@ fun CasinoApp() {
                             )
                         }
                         CasinoScreen.BLACKJACK -> {
-                            val blackjackViewModel: BlackjackViewModel = viewModel()
-                            BlackjackScreen(
-                                viewModel = blackjackViewModel,
-                                onBack = { navigateBackToLobby() }
-                            )
+                            LuxuryAmbientBackground {
+                                ResponsiveScreenContainer {
+                                    val blackjackViewModel: BlackjackViewModel = viewModel()
+                                    BlackjackScreen(
+                                        viewModel = blackjackViewModel,
+                                        onBack = { navigateBackToLobby() }
+                                    )
+                                }
+                            }
                         }
                         CasinoScreen.ROULETTE -> {
-                            val rouletteViewModel: RouletteViewModel = viewModel()
-                            RouletteScreen(
-                                viewModel = rouletteViewModel,
-                                onBack = { navigateBackToLobby() }
-                            )
+                            LuxuryAmbientBackground {
+                                ResponsiveScreenContainer {
+                                    val rouletteViewModel: RouletteViewModel = viewModel()
+                                    RouletteScreen(
+                                        viewModel = rouletteViewModel,
+                                        onBack = { navigateBackToLobby() }
+                                    )
+                                }
+                            }
                         }
                         CasinoScreen.POKER -> {
-                            val pokerViewModel: PokerViewModel = viewModel()
-                            PokerScreen(
-                                viewModel = pokerViewModel,
-                                onBack = { navigateBackToLobby() }
-                            )
+                            LuxuryAmbientBackground {
+                                ResponsiveScreenContainer {
+                                    val pokerViewModel: PokerViewModel = viewModel()
+                                    PokerScreen(
+                                        viewModel = pokerViewModel,
+                                        onBack = { navigateBackToLobby() }
+                                    )
+                                }
+                            }
                         }
                         CasinoScreen.SLOT -> {
-                            val slotViewModel: SlotViewModel = viewModel()
-                            SlotScreen(
-                                viewModel = slotViewModel,
-                                onBack = { navigateBackToLobby() }
-                            )
+                            LuxuryAmbientBackground {
+                                ResponsiveScreenContainer {
+                                    val slotViewModel: SlotViewModel = viewModel()
+                                    SlotScreen(
+                                        viewModel = slotViewModel,
+                                        onBack = { navigateBackToLobby() }
+                                    )
+                                }
+                            }
                         }
                         CasinoScreen.SOLITAIRE -> {
-                            val solitaireViewModel: SolitaireViewModel = viewModel()
-                            SolitaireScreen(
-                                viewModel = solitaireViewModel,
-                                onBack = { navigateBackToLobby() }
-                            )
+                            LuxuryAmbientBackground {
+                                ResponsiveScreenContainer {
+                                    val solitaireViewModel: SolitaireViewModel = viewModel()
+                                    SolitaireScreen(
+                                        viewModel = solitaireViewModel,
+                                        onBack = { navigateBackToLobby() }
+                                    )
+                                }
+                            }
                         }
                     }
                 }

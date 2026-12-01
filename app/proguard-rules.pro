@@ -1,3 +1,7 @@
+# Crashlytics okunabilir stack trace koruması
+-keepattributes SourceFile,LineNumberTable
+-keep public class * extends java.lang.Exception
+
 # Compose Kuralları
 -keepclassmembers class * extends androidx.compose.runtime.State { *; }
 

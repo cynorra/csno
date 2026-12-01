@@ -30,6 +30,8 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGreen
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun DailyStreakDialog(
@@ -49,7 +51,7 @@ fun DailyStreakDialog(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "7 GÜNLÜK GİRİŞ SERİSİ",
+                text = stringResource(R.string.streak_title),
                 color = CasinoGold,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -57,7 +59,7 @@ fun DailyStreakDialog(
             )
 
             Text(
-                text = if (streakState.canClaimToday) "BUGÜNKÜ GİRİŞ ÖDÜLÜNÜZ HAZIR!" else "YARIN TEKRAR GELİN",
+                text = if (streakState.canClaimToday) stringResource(R.string.streak_ready) else stringResource(R.string.streak_come_tomorrow),
                 color = if (streakState.canClaimToday) Color.Green else CasinoMuted,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold
@@ -114,9 +116,9 @@ fun DailyStreakDialog(
                 )
             ) {
                 val btnText = if (streakState.canClaimToday) {
-                    "${activeReward.coins} JETON AL (GÜN ${streakState.currentDay})"
+                    stringResource(R.string.streak_claim_format, activeReward.coins, streakState.currentDay)
                 } else {
-                    "BUGÜN ALINDI"
+                    stringResource(R.string.streak_claimed_today)
                 }
                 Text(btnText, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
             }
@@ -131,7 +133,7 @@ fun DailyStreakDialog(
                 shape = RoundedCornerShape(8.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = CasinoMuted)
             ) {
-                Text("KAPAT", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.btn_close), fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -166,7 +168,7 @@ private fun StreakDayCard(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("GÜN ${reward.day}", color = if (isCurrent) CasinoGold else Color.Gray, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.streak_day_format, reward.day), color = if (isCurrent) CasinoGold else Color.Gray, fontSize = 9.sp, fontWeight = FontWeight.Bold)
         Text(reward.icon, fontSize = 16.sp)
         Text("${reward.coins}", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
     }
@@ -200,8 +202,8 @@ private fun StreakBigDayCard(
             Text(reward.icon, fontSize = 22.sp)
             Spacer(modifier = Modifier.size(10.dp))
             Column {
-                Text("GÜN 7 - GRAND JACKPOT", color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
-                Text("+${reward.xp} VIP XP ÖDÜLÜ", color = CasinoMuted, fontSize = 9.sp)
+                Text(stringResource(R.string.streak_day7_jackpot), color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+                Text(stringResource(R.string.streak_xp_reward, reward.xp.toInt()), color = CasinoMuted, fontSize = 9.sp)
             }
         }
         Text(

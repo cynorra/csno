@@ -32,6 +32,8 @@ import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun SettingsDialog(
@@ -59,7 +61,7 @@ fun SettingsDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
             Text(
-                text = "OYUN AYARLARI",
+                text = stringResource(R.string.settings_title),
                 color = CasinoGold,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -75,8 +77,8 @@ fun SettingsDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("Ses Efektleri", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                    Text("Kart, çark ve buton sesleri", color = CasinoMuted, fontSize = 10.sp)
+                    Text(stringResource(R.string.settings_sound_title), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text(stringResource(R.string.settings_sound_sub), color = CasinoMuted, fontSize = 10.sp)
                 }
                 Switch(
                     checked = soundEnabled,
@@ -98,8 +100,8 @@ fun SettingsDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("Titreşim Geri Bildirimi", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                    Text("Kazanç ve buton haptikleri", color = CasinoMuted, fontSize = 10.sp)
+                    Text(stringResource(R.string.settings_haptics_title), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text(stringResource(R.string.settings_haptics_sub), color = CasinoMuted, fontSize = 10.sp)
                 }
                 Switch(
                     checked = hapticsEnabled,
@@ -120,7 +122,7 @@ fun SettingsDialog(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    "Sorumlu Oyun & Yasal Uyarı",
+                    stringResource(R.string.settings_responsible_gaming),
                     color = CasinoGold,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
@@ -139,7 +141,7 @@ fun SettingsDialog(
                     contentColor = Color(0xFFFF7A7A)
                 )
             ) {
-                Text("Bakiyeyi 25.000'e Sıfırla", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.settings_reset_wallet), fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -154,7 +156,7 @@ fun SettingsDialog(
                     contentColor = Color.Black
                 )
             ) {
-                Text("KAYDET VE DÖN", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                Text(stringResource(R.string.btn_save), fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
             }
             }
         }

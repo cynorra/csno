@@ -48,6 +48,8 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGold
 import com.cynorra.luxurycasino.ui.theme.CasinoGreen
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
+import androidx.compose.ui.res.stringResource
+import com.cynorra.luxurycasino.R
 
 @Composable
 fun BlackjackScreen(
@@ -79,7 +81,7 @@ fun BlackjackScreen(
                 ) {
                     TextButton(onClick = onBack, enabled = !isPlaying) {
                         Text(
-                            text = "‹ LOBİ",
+                            text = stringResource(R.string.btn_back),
                             color = CasinoGold,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
@@ -87,7 +89,7 @@ fun BlackjackScreen(
                     }
 
                     Text(
-                        text = "BLACKJACK",
+                        text = stringResource(R.string.game_blackjack_short),
                         color = CasinoGold,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -110,13 +112,13 @@ fun BlackjackScreen(
                 ) {
                     Column {
                         Text(
-                            "TOPLAM BAKİYE",
+                            stringResource(R.string.total_balance),
                             color = CasinoMuted,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            "${game.balance} JETON",
+                            stringResource(R.string.coins_amount_format, game.balance),
                             color = CasinoGold,
                             fontSize = 19.sp,
                             fontWeight = FontWeight.ExtraBold
@@ -137,7 +139,7 @@ fun BlackjackScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        "KURPİYER",
+                        stringResource(R.string.bj_dealer),
                         color = Color.White.copy(alpha = 0.85f),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -162,7 +164,7 @@ fun BlackjackScreen(
                     }
 
                     Text(
-                        "KASA SKOR: $dealerVisibleScore",
+                        stringResource(R.string.bj_dealer_score, dealerVisibleScore),
                         color = Color.White,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
@@ -178,7 +180,7 @@ fun BlackjackScreen(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     Text(
-                        "OYUNCU",
+                        stringResource(R.string.bj_player),
                         color = Color.White.copy(alpha = 0.85f),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -189,7 +191,7 @@ fun BlackjackScreen(
 
                     if (game.playerHands.isEmpty()) {
                         Text(
-                            "BAŞLAMAK İÇİN ÇİP SEÇİP DAĞITIN",
+                            stringResource(R.string.bj_start_prompt),
                             color = Color.White.copy(alpha = 0.65f),
                             fontSize = 12.sp,
                             modifier = Modifier.padding(vertical = 18.dp)
@@ -222,13 +224,13 @@ fun BlackjackScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
                                         Text(
-                                            "EL ${index + 1}",
+                                            stringResource(R.string.bj_hand_format, index + 1),
                                             color = if (isActive) CasinoGold else Color.White,
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 11.sp
                                         )
                                         Text(
-                                            "${hand.bet} JETON",
+                                            stringResource(R.string.coins_amount_format, hand.bet),
                                             color = Color.White,
                                             fontSize = 11.sp
                                         )
@@ -245,7 +247,7 @@ fun BlackjackScreen(
                                     Spacer(modifier = Modifier.height(4.dp))
 
                                     Text(
-                                        "SKOR: ${hand.score}",
+                                        stringResource(R.string.bj_score_format, hand.score),
                                         color = Color.White,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.SemiBold
@@ -275,7 +277,7 @@ fun BlackjackScreen(
                 // Çip Bahis Seçimi
                 if (game.status == RoundStatus.BETTING) {
                     Text(
-                        "BAHİS ÇİPİNİ BELİRLEYİN",
+                        stringResource(R.string.bj_select_chip),
                         color = CasinoMuted,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
@@ -300,7 +302,7 @@ fun BlackjackScreen(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     CasinoButton(
-                        text = "KARTLARI DAĞIT (${game.currentBet} JETON)",
+                        text = stringResource(R.string.bj_deal_format, game.currentBet),
                         enabled = game.currentBet > 0 && game.currentBet <= game.balance,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -314,7 +316,7 @@ fun BlackjackScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         CasinoButton(
-                            text = "KART ÇEK (HIT)",
+                            text = stringResource(R.string.bj_hit),
                             modifier = Modifier.weight(1f),
                             enabled = game.canHit
                         ) {
@@ -322,7 +324,7 @@ fun BlackjackScreen(
                         }
 
                         CasinoButton(
-                            text = "DUR (STAND)",
+                            text = stringResource(R.string.bj_stand),
                             modifier = Modifier.weight(1f),
                             enabled = true
                         ) {
@@ -337,7 +339,7 @@ fun BlackjackScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         CasinoButton(
-                            text = "İKİYE KATLA",
+                            text = stringResource(R.string.bj_double),
                             modifier = Modifier.weight(1f),
                             enabled = game.canDouble
                         ) {
@@ -345,7 +347,7 @@ fun BlackjackScreen(
                         }
 
                         CasinoButton(
-                            text = "BÖL (SPLIT)",
+                            text = stringResource(R.string.bj_split),
                             modifier = Modifier.weight(1f),
                             enabled = game.canSplit
                         ) {
@@ -356,7 +358,7 @@ fun BlackjackScreen(
 
                 if (isFinished) {
                     CasinoButton(
-                        text = "YENİDEN OYNA",
+                        text = stringResource(R.string.bj_play_again),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         viewModel.resetRound()
@@ -451,7 +453,7 @@ private fun ResultPanel(
 
         results.forEachIndexed { index, result ->
             Text(
-                text = "EL ${index + 1}: ${result.name}",
+                text = stringResource(R.string.bj_hand_result_format, index + 1, result.name),
                 color = Color.White.copy(alpha = 0.85f),
                 fontSize = 11.sp
             )
