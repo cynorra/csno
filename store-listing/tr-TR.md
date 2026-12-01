@@ -1,13 +1,14 @@
 # Google Play Mağaza Metinleri — Türkçe (`tr-TR`)
-> **Paket Adı:** `com.cynorra.luxurycasino` | **Geliştirici:** Cynorra | **Kategori:** Casino / Masa & Kart Oyunları
+> **Paket Adı:** `com.cynorra.luxurycasino` | **Geliştirici:** Cynorra | **Kategori:** Casino
+> **Politika Uyumu:** Google Play Meta Veri Politikası & Simüle Kumar (Simulated Gambling) Politikasına uyumlu.
 
 ---
 
 ## 1. Uygulama Adı (App Title — Maks. 30 Karakter)
 ```text
-Blackjack, Poker, Rulet & Slot
+Luxury Casino: Poker & Slot
 ```
-*(30/30 karakter — Sıfır karakter israfı: Türkiye'de en yüksek arama hacmine sahip 4 casino anahtar kelimesinin tamamı başlıkta. Geliştirici adı olarak `Cynorra` zaten başlığın hemen altında görünür.)*
+*(27/30 karakter — Özgün uygulama adı + doğal kategori tanımlayıcısı. Virgüllü ham anahtar kelime yığını, "Ücretsiz/En İyi" gibi promosyon ifadeleri ve ünlem içermez.)*
 
 **Cihaz Ana Ekran Adı (`app_name`):** `Luxury Casino`
 
@@ -15,64 +16,65 @@ Blackjack, Poker, Rulet & Slot
 
 ## 2. Kısa Açıklama (Short Description — Maks. 80 Karakter)
 ```text
-Ücretsiz VIP Casino: 21 Blackjack, Texas Hold'em, 777 Slot, Rulet & Solitaire!
+Blackjack, Avrupa Ruleti, Texas Hold'em Poker, 777 Slot ve Solitaire masaları
 ```
-*(78/80 karakter — `Casino`, `21`, `Texas Hold'em`, `777`, `Solitaire` ve `Ücretsiz` anahtar kelimelerini tamamlar)*
+*(77/80 karakter — Doğal, net ve promosyon/fiyat iddiası ("Ücretsiz", "En iyi", "!") içermez.)*
 
 ---
 
-## 3. Uzun Açıklama (Full Description — ASO + AEO + SEO + GEO Optimize)
+## 3. Uzun Açıklama (Full Description — Politika Uyumlu ASO + AEO + SEO + GEO)
 ```text
-Luxury Casino, beş klasik masa ve kart oyununu — Blackjack (21), Avrupa Ruleti, Texas Hold'em Poker, VIP 777 Slot ve Vegas Solitaire — gerçek para riski olmadan tek bir ücretsiz Android uygulamasında birleştiren VIP casino oyun salonudur.
+Luxury Casino, beş klasik masa ve kart oyununu — Blackjack, Avrupa Ruleti, Texas Hold'em Poker, 777 Slot ve Vegas Solitaire — yalnızca sanal jetonlarla oynanan tek bir Android uygulamasında bir araya getirir.
 
-Gerçek kumarhane atmosferini, hızlı ve akıcı arayüzü, gerçekçi çip animasyonları ve kalıcı VIP ilerleme sistemiyle cebinize taşıyın.
+Akıcı arayüzü, gerçekçi çip animasyonları ve cihaz içi kalıcı ilerleme sistemiyle klasik masa oyunlarını keyifli bir ortamda deneyimleyin.
 
----
+5 KLASİK OYUN TEK SALONDA
 
-5 KLASİK CASINO OYUNU TEK UYGULAMADA
+• Blackjack Classic (21): 3:2 Blackjack ödemesi, Kart Çek (Hit), Kal (Stand), İkiye Katla (Double Down), Çift El Böl (Split) ve sigorta seçenekleriyle klasik 21 kuralları.
+• Avrupa Ruleti: Tek sıfırlı klasik çark, interaktif sayı tablosu, iç ve dış bahis seçenekleri.
+• Texas Hold'em Poker: Yapay zekaya karşı Heads-Up masalarda strateji odaklı el oynama ve tam el değerlendirme sistemi.
+• 777 Slot Makinesi: 3x3 klasik makara düzeni, sembol çarpanları ve sanal jeton ödülleri.
+• Vegas Solitaire (Klondike): Klasik Vegas puanlaması ve akıcı kart kontrolü.
 
-• Blackjack Classic (21): 3:2 Blackjack ödemesi, Kart Çek (Hit), Kal (Stand), İkiye Katla (Double Down), Çift El Böl (Split) ve sigorta kurallarıyla gerçek masa deneyimi.
-• Avrupa Ruleti (Tek Sıfır): Tam interaktif sayı tablosu, iç ve dış bahisler, kırmızı/siyah, tek/çift ve klasik tek sıfır çarkı.
-• Texas Hold'em Poker: Akıllı VIP yapay zekaya karşı Heads-Up masalarda stratejinizi test edin; tam el değerlendirme motoruyla Royal Flush'tan Full House'a gerçek poker kuralları.
-• VIP 777 Slot Makinesi: 3x3 makaralar, çoklu sembol çarpanları, hızlı çevirme ve 250x'e varan büyük Jackpot ödülleri.
-• Vegas Solitaire (Klondike): Klasik Vegas puanlaması, kart başına 100 jeton kazancı ve akıcı kart sürükleme deneyimi.
+İLERLEME VE ÖZELLİKLER
 
----
+• Günlük Şans Çarkı: Her gün sanal jeton ve deneyim puanı (XP) kazanma imkanı.
+• Günlük Giriş Serisi: Ardışık günlerde giriş yaparak ek sanal jeton ödülleri toplayın.
+• Seviye ve Başarımlar: Oynadıkça XP kazanın ve oyun içi başarımların kilidini açın.
+• İşlem Geçmişi ve Cüzdan: Sanal jeton bakiyeniz ve oyun geçmişiniz cihazınızda saklanır.
+• Dil ve Ayarlar: Türkçe ve İngilizce dil desteği, ses/titreşim kontrolleri ve sorumlu oyun bilgilendirmesi.
 
-VIP ÖDÜLLER VE KALICI İLERLEME
+SIK SORULAN SORULAR
 
-• Günlük Şans Çarkı: Her gün ücretsiz çevirin, ekstra jeton ve XP kazanın.
-• Günlük Giriş Serisi: Arka arkaya giriş yaparak artan seri bonuslarını toplayın.
-• VIP Seviyeleri ve Başarımlar: Oynadıkça XP biriktirin, yeni VIP kademelerinin kilidini açın ve günlük bonus çarpanınızı yükseltin.
-• Kasa Defteri ve Cüzdan: Tüm kazançlarınız ve işlem geçmişiniz cihazınızda güvenle saklanır.
-• Çift Dil ve Özelleştirme: Türkçe ve İngilizce dil desteği, ses ve dokunsal titreşim ayarları, sorumlu oyun bilgilendirmesi.
+Bu uygulamada hangi oyunlar yer alır?
+Luxury Casino; Blackjack (21), Avrupa Ruleti, Texas Hold'em Poker, 777 Slot ve Vegas Solitaire olmak üzere 5 klasik oyunu tek uygulamada sunar.
 
----
+Gerçek para ile oynanır mı veya nakit ödül verilir mi?
+Hayır. Uygulama yalnızca eğlence amaçlı sanal jetonlarla oynanır; gerçek para yatırılmaz, gerçek para veya fiziksel ödül kazanılmaz.
 
-SIK SORULAN SORULAR (SSS)
+Sanal jetonlarım ve ilerlemem saklanır mı?
+Evet. Sanal cüzdan bakiyeniz, seviyeniz, başarımlarınız ve işlem geçmişiniz cihazınızda kalıcı olarak kaydedilir.
 
-Bu uygulamada hangi casino oyunları var?
-Tek uygulamada 5 tam oyun bulunur: Blackjack (21), Avrupa Ruleti, Texas Hold'em Poker, VIP 777 Slot ve Vegas Solitaire.
-
-Gerçek para ile mi oynanır?
-Hayır. Uygulama yalnızca eğlence amaçlı sanal jetonlarla oynanır; gerçek para yatırılmaz ve gerçek para kazanılmaz.
-
-Oyun ilerlemem ve jetonlarım kaybolur mu?
-Hayır. Cüzdan bakiyeniz, VIP seviyeniz, başarımlarınız ve kasa defteriniz cihazınızda kalıcı olarak saklanır.
-
----
-
-SORUMLU OYUN VE YASAL UYARI
-Bu uygulama yalnızca 18 yaş ve üzeri yetişkin kitleye yönelik eğlence amaçlı bir simülasyondur. Gerçek para ile kumar oynama imkanı veya gerçek para ya da fiziksel ödül kazanma fırsatı sunmaz. Sosyal casino oyunlarındaki başarı, gerçek paralı kumar oyunlarında gelecekteki başarıyı garanti etmez.
+SORUMLU OYUN VE YASAL BİLDİRİM
+Bu uygulama yalnızca 18 yaş ve üzeri yetişkin kullanıcılar için eğlence amaçlı tasarlanmış bir sosyal casino simülasyonudur. Gerçek para ile kumar oynama imkanı veya gerçek para ya da gerçek dünya ödülleri kazanma fırsatı sunmaz. Sosyal casino oyunlarında pratik yapmak veya başarılı olmak, gerçek paralı kumar oyunlarında gelecekteki başarıyı garanti etmez.
 
 © 2026 Cynorra. Tüm hakları saklıdır.
 ```
 
 ---
 
-## 4. Önerilen Google Play Etiketleri (Tags — Maks. 5)
+## 4. Önerilen Google Play Etiketleri (Maks. 5)
 1. `Casino`
 2. `Blackjack`
 3. `Poker`
 4. `Roulette`
 5. `Slots`
+
+---
+
+## 5. Google Play Yayın Öncesi Politika Kontrol Listesi
+- [ ] **Hedef Kitle:** Yalnızca `18+` olarak işaretleyin (Aileler / Çocuklar politikasına dahil etmeyin).
+- [ ] **İçerik Derecelendirmesi (IARC):** "Simüle Kumar (Simulated Gambling)" sorusunu **Evet** olarak yanıtlayın.
+- [ ] **Gizlilik Politikası (Privacy Policy):** AdMob kullanıldığı için geçerli bir HTTPS Gizlilik Politikası URL'si ekleyin ve **Veri Güvenliği (Data Safety)** formunda AdMob reklam kimliği / cihaz verisi beyanını yapın.
+- [ ] **Reklam Beyanı:** Play Console'da "Uygulamam reklam içeriyor" seçeneğini **Evet** yapın ve test AdMob ID'lerini gerçek ID'lerle değiştirin.
+- [ ] **Uygulama İçi Satın Alma:** Mağaza ekranındaki paketler gerçek satışa açılacaksa Google Play Billing Library entegre edin (veya satış yapılmayacaksa ücretli paket butonlarını kaldırın).

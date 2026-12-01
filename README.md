@@ -4,7 +4,7 @@
 
 - **Paket Adı:** `com.cynorra.luxurycasino`
 - **Ana Ekran Adı:** `Luxury Casino`
-- **Google Play Başlığı (ASO/GEO):** `Blackjack, Poker, Rulet & Slot` (TR, 30/30 krk) / `Casino: Blackjack Poker Slots` (EN, 29/30 krk)
+- **Google Play Başlığı (Politika Uyumlu ASO/GEO):** `Luxury Casino: Poker & Slot` (TR, 27/30 krk) / `Luxury Casino: Poker & Slots` (EN, 28/30 krk)
 - **Mağaza Metinleri (AEO/SEO/GEO):** `store-listing/tr-TR.md` ve `store-listing/en-US.md`
 
 ## Özellikler
