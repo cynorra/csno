@@ -5,11 +5,11 @@
     <string name="balance_label">TOTAL BALANCE</string>
     <string name="coins_suffix">COINS</string>
     <string name="claim_bonus">+5K CLAIM</string>
-    <string name="tables_header">TABLE GAMES & SLOTS</string>
+    <string name="tables_header">TABLE GAMES &amp; SLOTS</string>
 
     <!-- Games -->
     <string name="game_blackjack_title">BLACKJACK CLASSIC</string>
-    <string name="game_blackjack_sub">3:2 Payout • Double & Split</string>
+    <string name="game_blackjack_sub">3:2 Payout • Double &amp; Split</string>
     <string name="game_roulette_title">EUROPEAN ROULETTE</string>
     <string name="game_roulette_sub">Single Zero • Classic Wheel</string>
     <string name="game_poker_title">TEXAS HOLD\'EM</string>
@@ -23,5 +23,5 @@
     <!-- Buttons -->
     <string name="btn_back">‹ LOBBY</string>
     <string name="btn_close">CLOSE</string>
-    <string name="btn_save">SAVE & RETURN</string>
+    <string name="btn_save">SAVE &amp; RETURN</string>
 </resources>

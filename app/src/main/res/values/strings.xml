@@ -5,7 +5,7 @@
     <string name="balance_label">KASA BAKİYENİZ</string>
     <string name="coins_suffix">JETON</string>
     <string name="claim_bonus">+5K AL</string>
-    <string name="tables_header">OYUN MASALARI & MAKİNELER</string>
+    <string name="tables_header">OYUN MASALARI &amp; MAKİNELER</string>
 
     <!-- Oyun Başlıkları -->
     <string name="game_blackjack_title">BLACKJACK CLASSIC</string>
