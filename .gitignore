@@ -15,5 +15,7 @@
 app/release.keystore
 *.jks
 *.keystore
+google-services*.json
+app/google-services.json
 hs_err_pid*.log
 replay_pid*.log
