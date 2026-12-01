@@ -1,20 +1,35 @@
 package com.cynorra.luxurycasino
 
 import android.app.Activity
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cynorra.luxurycasino.core.ads.AdMobManager
 import com.cynorra.luxurycasino.core.ads.CasinoBannerAd
+import com.cynorra.luxurycasino.core.settings.SettingsRepository
 import com.cynorra.luxurycasino.core.ui.HudToastNotification
+import com.cynorra.luxurycasino.core.ui.LuxuryOnboardingOverlay
 import com.cynorra.luxurycasino.core.ui.ToastNotification
 import com.cynorra.luxurycasino.games.blackjack.BlackjackScreen
 import com.cynorra.luxurycasino.games.blackjack.BlackjackViewModel
@@ -28,6 +43,7 @@ import com.cynorra.luxurycasino.games.slot.SlotScreen
 import com.cynorra.luxurycasino.games.slot.SlotViewModel
 import com.cynorra.luxurycasino.games.solitaire.SolitaireScreen
 import com.cynorra.luxurycasino.games.solitaire.SolitaireViewModel
+import kotlinx.coroutines.launch
 
 enum class CasinoScreen {
     LOBBY,
@@ -43,6 +59,9 @@ fun CasinoApp() {
     val context = LocalContext.current
     val activity = context as? Activity
     val adMobManager = remember { AdMobManager(context.applicationContext) }
+    val settingsRepository = remember { SettingsRepository(context.applicationContext) }
+    val onboardingCompleted by settingsRepository.onboardingCompletedFlow.collectAsState(initial = true)
+    val scope = rememberCoroutineScope()
 
     var currentScreen by remember { mutableStateOf(CasinoScreen.LOBBY) }
     var activeNotification by remember { mutableStateOf<ToastNotification?>(null) }
@@ -57,65 +76,109 @@ fun CasinoApp() {
         }
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        Box(modifier = Modifier.weight(1f)) {
-            when (currentScreen) {
-                CasinoScreen.LOBBY -> {
-                    val lobbyViewModel: LobbyViewModel = viewModel()
-                    LobbyScreen(
-                        viewModel = lobbyViewModel,
-                        adMobManager = adMobManager,
-                        onNavigateToBlackjack = { currentScreen = CasinoScreen.BLACKJACK },
-                        onNavigateToRoulette = { currentScreen = CasinoScreen.ROULETTE },
-                        onNavigateToPoker = { currentScreen = CasinoScreen.POKER },
-                        onNavigateToSlot = { currentScreen = CasinoScreen.SLOT },
-                        onNavigateToSolitaire = { currentScreen = CasinoScreen.SOLITAIRE }
-                    )
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            Box(modifier = Modifier.weight(1f)) {
+                AnimatedContent(
+                    targetState = currentScreen,
+                    transitionSpec = {
+                        val enteringGame = targetState != CasinoScreen.LOBBY
+                        val animSpec = tween<androidx.compose.ui.unit.IntOffset>(
+                            durationMillis = 360,
+                            easing = FastOutSlowInEasing
+                        )
+                        if (enteringGame) {
+                            (slideInHorizontally(animationSpec = animSpec) { it / 3 } +
+                                scaleIn(initialScale = 0.96f, animationSpec = tween(360)) +
+                                fadeIn(animationSpec = tween(280))) togetherWith
+                                (slideOutHorizontally(animationSpec = animSpec) { -it / 4 } +
+                                    scaleOut(targetScale = 0.96f, animationSpec = tween(280)) +
+                                    fadeOut(animationSpec = tween(220)))
+                        } else {
+                            (slideInHorizontally(animationSpec = animSpec) { -it / 3 } +
+                                scaleIn(initialScale = 0.96f, animationSpec = tween(360)) +
+                                fadeIn(animationSpec = tween(280))) togetherWith
+                                (slideOutHorizontally(animationSpec = animSpec) { it / 3 } +
+                                    scaleOut(targetScale = 0.96f, animationSpec = tween(280)) +
+                                    fadeOut(animationSpec = tween(220)))
+                        }
+                    },
+                    label = "casino_screen_transition"
+                ) { screen ->
+                    when (screen) {
+                        CasinoScreen.LOBBY -> {
+                            val lobbyViewModel: LobbyViewModel = viewModel()
+                            LobbyScreen(
+                                viewModel = lobbyViewModel,
+                                adMobManager = adMobManager,
+                                onNavigateToBlackjack = { currentScreen = CasinoScreen.BLACKJACK },
+                                onNavigateToRoulette = { currentScreen = CasinoScreen.ROULETTE },
+                                onNavigateToPoker = { currentScreen = CasinoScreen.POKER },
+                                onNavigateToSlot = { currentScreen = CasinoScreen.SLOT },
+                                onNavigateToSolitaire = { currentScreen = CasinoScreen.SOLITAIRE }
+                            )
+                        }
+                        CasinoScreen.BLACKJACK -> {
+                            val blackjackViewModel: BlackjackViewModel = viewModel()
+                            BlackjackScreen(
+                                viewModel = blackjackViewModel,
+                                onBack = { navigateBackToLobby() }
+                            )
+                        }
+                        CasinoScreen.ROULETTE -> {
+                            val rouletteViewModel: RouletteViewModel = viewModel()
+                            RouletteScreen(
+                                viewModel = rouletteViewModel,
+                                onBack = { navigateBackToLobby() }
+                            )
+                        }
+                        CasinoScreen.POKER -> {
+                            val pokerViewModel: PokerViewModel = viewModel()
+                            PokerScreen(
+                                viewModel = pokerViewModel,
+                                onBack = { navigateBackToLobby() }
+                            )
+                        }
+                        CasinoScreen.SLOT -> {
+                            val slotViewModel: SlotViewModel = viewModel()
+                            SlotScreen(
+                                viewModel = slotViewModel,
+                                onBack = { navigateBackToLobby() }
+                            )
+                        }
+                        CasinoScreen.SOLITAIRE -> {
+                            val solitaireViewModel: SolitaireViewModel = viewModel()
+                            SolitaireScreen(
+                                viewModel = solitaireViewModel,
+                                onBack = { navigateBackToLobby() }
+                            )
+                        }
+                    }
                 }
-                CasinoScreen.BLACKJACK -> {
-                    val blackjackViewModel: BlackjackViewModel = viewModel()
-                    BlackjackScreen(
-                        viewModel = blackjackViewModel,
-                        onBack = { navigateBackToLobby() }
-                    )
-                }
-                CasinoScreen.ROULETTE -> {
-                    val rouletteViewModel: RouletteViewModel = viewModel()
-                    RouletteScreen(
-                        viewModel = rouletteViewModel,
-                        onBack = { navigateBackToLobby() }
-                    )
-                }
-                CasinoScreen.POKER -> {
-                    val pokerViewModel: PokerViewModel = viewModel()
-                    PokerScreen(
-                        viewModel = pokerViewModel,
-                        onBack = { navigateBackToLobby() }
-                    )
-                }
-                CasinoScreen.SLOT -> {
-                    val slotViewModel: SlotViewModel = viewModel()
-                    SlotScreen(
-                        viewModel = slotViewModel,
-                        onBack = { navigateBackToLobby() }
-                    )
-                }
-                CasinoScreen.SOLITAIRE -> {
-                    val solitaireViewModel: SolitaireViewModel = viewModel()
-                    SolitaireScreen(
-                        viewModel = solitaireViewModel,
-                        onBack = { navigateBackToLobby() }
-                    )
-                }
+
+                HudToastNotification(
+                    notification = activeNotification,
+                    onDismiss = { activeNotification = null }
+                )
             }
 
-            HudToastNotification(
-                notification = activeNotification,
-                onDismiss = { activeNotification = null }
-            )
+            // Alt Sabit Banner Reklamı
+            CasinoBannerAd()
         }
 
-        // Alt Sabit Banner Reklamı
-        CasinoBannerAd()
+        // İlk açılışta 2027+ Lüks Karşılama Deneyimi
+        AnimatedVisibility(
+            visible = !onboardingCompleted,
+            enter = fadeIn(tween(300)),
+            exit = fadeOut(tween(380)) + scaleOut(targetScale = 1.04f, animationSpec = tween(380))
+        ) {
+            LuxuryOnboardingOverlay(
+                onFinish = {
+                    scope.launch {
+                        settingsRepository.setOnboardingCompleted(true)
+                    }
+                }
+            )
+        }
     }
 }

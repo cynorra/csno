@@ -2,7 +2,6 @@ package com.cynorra.luxurycasino.games.lobby
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,12 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,6 +27,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -39,12 +39,22 @@ import com.cynorra.luxurycasino.core.history.TransactionHistoryDialog
 import com.cynorra.luxurycasino.core.settings.SettingsDialog
 import com.cynorra.luxurycasino.core.store.CoinStoreDialog
 import com.cynorra.luxurycasino.core.streak.DailyStreakDialog
+import com.cynorra.luxurycasino.core.ui.AnimatedCoinCounter
+import com.cynorra.luxurycasino.core.ui.LuxuryAmbientBackground
+import com.cynorra.luxurycasino.core.ui.LuxuryGlassCard
+import com.cynorra.luxurycasino.core.ui.bouncyClickable
+import com.cynorra.luxurycasino.core.ui.goldShimmer
 import com.cynorra.luxurycasino.core.vip.VipProfileDialog
-import com.cynorra.luxurycasino.ui.theme.CasinoBackground
+import com.cynorra.luxurycasino.ui.theme.CasinoAmber
+import com.cynorra.luxurycasino.ui.theme.CasinoBackgroundDeep
+import com.cynorra.luxurycasino.ui.theme.CasinoCrimson
+import com.cynorra.luxurycasino.ui.theme.CasinoEmeraldGlow
+import com.cynorra.luxurycasino.ui.theme.CasinoGlassSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
+import com.cynorra.luxurycasino.ui.theme.CasinoGoldLight
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
-import com.cynorra.luxurycasino.ui.theme.CasinoSurface
-import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
+import com.cynorra.luxurycasino.ui.theme.CasinoRoyalBlue
+import com.cynorra.luxurycasino.ui.theme.CasinoViolet
 
 @Composable
 fun LobbyScreen(
@@ -142,17 +152,14 @@ fun LobbyScreen(
         )
     }
 
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = CasinoBackground
-    ) {
+    LuxuryAmbientBackground(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 20.dp, vertical = 14.dp)
                 .verticalScroll(rememberScrollState())
         ) {
-            // Header
+            // 2027+ Header Bar
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -161,283 +168,369 @@ fun LobbyScreen(
                 Column {
                     Text(
                         text = "LUXURY CASINO",
-                        color = CasinoGold,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 2.sp
+                        color = CasinoGoldLight,
+                        fontSize = 21.sp,
+                        fontWeight = FontWeight.Black,
+                        letterSpacing = 2.4.sp
                     )
                     Text(
                         text = "VIP OYUN SALONU",
                         color = CasinoMuted,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    // Günlük Seri (Hediye)
-                    Box(
-                        modifier = Modifier
-                            .size(38.dp)
-                            .background(CasinoSurface, RoundedCornerShape(10.dp))
-                            .border(
-                                width = if (streakState.canClaimToday) 1.5.dp else 1.dp,
-                                color = if (streakState.canClaimToday) CasinoGold else Color.DarkGray,
-                                shape = RoundedCornerShape(10.dp)
-                            )
-                            .clickable { showStreakDialog = true },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("🎁", fontSize = 17.sp)
-                    }
-
-                    // Kasa Defteri
-                    Box(
-                        modifier = Modifier
-                            .size(38.dp)
-                            .background(CasinoSurface, RoundedCornerShape(10.dp))
-                            .border(1.dp, CasinoGold.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
-                            .clickable { showHistoryDialog = true },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("📜", fontSize = 16.sp)
-                    }
-
-                    // Şans Çarkı
-                    Box(
-                        modifier = Modifier
-                            .size(38.dp)
-                            .background(CasinoSurface, RoundedCornerShape(10.dp))
-                            .border(
-                                width = if (fortuneState.isAvailableFree) 1.5.dp else 1.dp,
-                                color = if (fortuneState.isAvailableFree) CasinoGold else Color.DarkGray,
-                                shape = RoundedCornerShape(10.dp)
-                            )
-                            .clickable { showWheelDialog = true },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("🎡", fontSize = 16.sp)
-                    }
-
-                    // VIP Rozeti
-                    Box(
-                        modifier = Modifier
-                            .height(38.dp)
-                            .background(CasinoSurface, RoundedCornerShape(10.dp))
-                            .border(1.dp, CasinoGold.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
-                            .clickable { showVipDialog = true }
-                            .padding(horizontal = 8.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "${profile.tier.badgeSymbol} ${profile.tier.title}",
-                            color = CasinoGold,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-
-                    // Ayarlar
-                    Box(
-                        modifier = Modifier
-                            .size(38.dp)
-                            .background(CasinoSurface, RoundedCornerShape(10.dp))
-                            .border(1.dp, CasinoGold.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
-                            .clickable { showSettingsDialog = true },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("⚙", color = CasinoGold, fontSize = 16.sp)
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(18.dp))
-
-            // Bakiye & Mağaza Kartı
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(CasinoSurface, RoundedCornerShape(16.dp))
-                    .border(1.dp, CasinoGold.copy(alpha = 0.3f), RoundedCornerShape(16.dp))
-                    .padding(18.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text(
-                        "KASA BAKİYENİZ",
-                        color = CasinoMuted,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        "$balance JETON",
-                        color = CasinoGold,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.ExtraBold
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.6.sp
                     )
                 }
 
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    if (balance < 1000) {
-                        val bonusAmount = (5_000 * profile.tier.dailyBonusMultiplier).toInt()
-                        Button(
-                            onClick = { viewModel.claimDailyBonus() },
-                            colors = ButtonDefaults.buttonColors(containerColor = CasinoGold),
-                            shape = RoundedCornerShape(8.dp)
+                    GlassActionIconButton(
+                        icon = "🎁",
+                        highlight = streakState.canClaimToday,
+                        onClick = { showStreakDialog = true }
+                    )
+                    GlassActionIconButton(
+                        icon = "📜",
+                        highlight = false,
+                        onClick = { showHistoryDialog = true }
+                    )
+                    GlassActionIconButton(
+                        icon = "🎡",
+                        highlight = fortuneState.isAvailableFree,
+                        onClick = { showWheelDialog = true }
+                    )
+                    GlassActionIconButton(
+                        icon = "⚙",
+                        highlight = false,
+                        onClick = { showSettingsDialog = true }
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Hero Vault Balance & VIP Card
+            LuxuryGlassCard(
+                modifier = Modifier.fillMaxWidth(),
+                cornerRadius = 22.dp,
+                accentColor = CasinoGold,
+                shimmer = true
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                text = "KASA BAKİYENİZ",
+                                color = CasinoMuted,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                letterSpacing = 1.4.sp
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            AnimatedCoinCounter(
+                                amount = balance,
+                                color = CasinoGoldLight,
+                                fontSize = 28.sp,
+                                fontWeight = FontWeight.Black,
+                                suffix = "JETON"
+                            )
+                        }
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("+${bonusAmount / 1000}K AL", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                            if (balance < 1000) {
+                                val bonusAmount = (5_000 * profile.tier.dailyBonusMultiplier).toInt()
+                                Box(
+                                    modifier = Modifier
+                                        .bouncyClickable { viewModel.claimDailyBonus() }
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(
+                                            Brush.horizontalGradient(
+                                                listOf(CasinoEmeraldGlow, Color(0xFF0E8A5E))
+                                            )
+                                        )
+                                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "+${bonusAmount / 1000}K AL",
+                                        color = Color.White,
+                                        fontWeight = FontWeight.Black,
+                                        fontSize = 11.sp
+                                    )
+                                }
+                            }
+
+                            // Shimmering Gold Store Button (+)
+                            Box(
+                                modifier = Modifier
+                                    .size(42.dp)
+                                    .bouncyClickable { showStoreDialog = true }
+                                    .clip(RoundedCornerShape(13.dp))
+                                    .background(
+                                        Brush.linearGradient(listOf(CasinoGoldLight, CasinoGold))
+                                    )
+                                    .goldShimmer(durationMillis = 2000, alpha = 0.35f),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "+",
+                                    color = CasinoBackgroundDeep,
+                                    fontSize = 24.sp,
+                                    fontWeight = FontWeight.Black
+                                )
+                            }
                         }
                     }
 
-                    // Mağaza Butonu (+)
-                    Box(
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // Interactive VIP Tier Pill Strip
+                    Row(
                         modifier = Modifier
-                            .size(36.dp)
-                            .background(CasinoGold, RoundedCornerShape(8.dp))
-                            .clickable { showStoreDialog = true },
-                        contentAlignment = Alignment.Center
+                            .fillMaxWidth()
+                            .bouncyClickable { showVipDialog = true }
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color.Black.copy(alpha = 0.32f))
+                            .border(1.dp, CasinoGold.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("+", color = Color.Black, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+                        Text(
+                            text = "${profile.tier.badgeSymbol} ${profile.tier.title} VIP",
+                            color = CasinoGoldLight,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Text(
+                            text = "${profile.xp} XP  ›",
+                            color = CasinoMuted,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(22.dp))
 
-            Text(
-                "OYUN MASALARI & MAKİNELER",
-                color = Color.White,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "OYUN MASALARI & MAKİNELER",
+                    color = Color.White.copy(alpha = 0.92f),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.6.sp
+                )
+                Text(
+                    text = "5 MASA AKTİF",
+                    color = CasinoEmeraldGlow,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 1.sp
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
             // 1. Blackjack
-            GameCard(
+            LuxuryGameCard(
                 title = "BLACKJACK CLASSIC",
-                subtitle = "3:2 Ödeme • Çift El Split",
+                subtitle = "3:2 Ödeme • Çift El Split • Sigorta",
                 icon = "🂡",
                 badge = "MASA AÇIK",
+                accentColor = CasinoEmeraldGlow,
                 onClick = onNavigateToBlackjack
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
             // 2. Rulet
-            GameCard(
+            LuxuryGameCard(
                 title = "AVRUPA RULETİ",
-                subtitle = "Tek Sıfır Masası • Klasik Çark",
-                icon = "⚙",
+                subtitle = "Tek Sıfır Masası • İnteraktif Çark",
+                icon = "🎡",
                 badge = "MASA AÇIK",
+                accentColor = CasinoCrimson,
                 onClick = onNavigateToRoulette
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
             // 3. Texas Hold'em
-            GameCard(
+            LuxuryGameCard(
                 title = "TEXAS HOLD'EM",
-                subtitle = "Heads-Up vs VIP AI • Masalar",
-                icon = "♦",
+                subtitle = "Heads-Up vs VIP AI • Tam El Motoru",
+                icon = "♦️",
                 badge = "MASA AÇIK",
+                accentColor = CasinoRoyalBlue,
                 onClick = onNavigateToPoker
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
             // 4. 777 Slot
-            GameCard(
+            LuxuryGameCard(
                 title = "VIP 777 SLOTS",
                 subtitle = "3x3 Makaralar • 250x Jackpot",
                 icon = "🎰",
-                badge = "MASA AÇIK",
+                badge = "JACKPOT",
+                accentColor = CasinoAmber,
+                shimmer = true,
                 onClick = onNavigateToSlot
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
             // 5. Vegas Solitaire
-            GameCard(
+            LuxuryGameCard(
                 title = "VEGAS SOLITAIRE",
                 subtitle = "Vegas Kurallı • Kart Başına 100 Jeton",
-                icon = "🂠",
+                icon = "🃏",
                 badge = "MASA AÇIK",
+                accentColor = CasinoViolet,
                 onClick = onNavigateToSolitaire
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun GlassActionIconButton(
+    icon: String,
+    highlight: Boolean,
+    onClick: () -> Unit
+) {
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .bouncyClickable(onClick = onClick)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(shape)
+                .background(CasinoGlassSurface)
+                .goldShimmer(enabled = highlight, durationMillis = 1900, alpha = 0.28f)
+                .border(
+                    width = if (highlight) 1.4.dp else 1.dp,
+                    color = if (highlight) CasinoGoldLight else CasinoGold.copy(alpha = 0.3f),
+                    shape = shape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(icon, fontSize = 17.sp)
+        }
+
+        if (highlight) {
+            Box(
+                modifier = Modifier
+                    .size(9.dp)
+                    .align(Alignment.TopEnd)
+                    .clip(CircleShape)
+                    .background(CasinoEmeraldGlow)
+                    .border(1.dp, CasinoBackgroundDeep, CircleShape)
             )
         }
     }
 }
 
 @Composable
-private fun GameCard(
+private fun LuxuryGameCard(
     title: String,
     subtitle: String,
     icon: String,
     badge: String,
-    enabled: Boolean = true,
-    onClick: () -> Unit = {}
+    accentColor: Color,
+    shimmer: Boolean = false,
+    onClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(
-                if (enabled) CasinoSurface else CasinoSurfaceVariant.copy(alpha = 0.4f),
-                RoundedCornerShape(14.dp)
-            )
-            .border(
-                1.dp,
-                if (enabled) CasinoGold.copy(alpha = 0.35f) else Color.Transparent,
-                RoundedCornerShape(14.dp)
-            )
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
+    LuxuryGlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        cornerRadius = 18.dp,
+        accentColor = accentColor,
+        shimmer = shimmer,
+        onClick = onClick
     ) {
-        Box(
+        Row(
             modifier = Modifier
-                .size(46.dp)
-                .background(CasinoBackground, RoundedCornerShape(10.dp)),
-            contentAlignment = Alignment.Center
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 15.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(icon, fontSize = 22.sp)
-        }
+            // Glowing Medallion Icon
+            Box(
+                modifier = Modifier
+                    .size(50.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(
+                                accentColor.copy(alpha = 0.30f),
+                                Color(0xCC060C0E)
+                            )
+                        )
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = accentColor.copy(alpha = 0.55f),
+                        shape = RoundedCornerShape(14.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(icon, fontSize = 24.sp)
+            }
 
-        Spacer(modifier = Modifier.size(14.dp))
+            Spacer(modifier = Modifier.width(14.dp))
 
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                title,
-                color = if (enabled) Color.White else Color.Gray,
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp
-            )
-            Text(
-                subtitle,
-                color = CasinoMuted,
-                fontSize = 11.sp
-            )
-        }
-
-        Box(
-            modifier = Modifier
-                .background(
-                    if (enabled) CasinoGold.copy(alpha = 0.15f) else Color.Black.copy(alpha = 0.3f),
-                    RoundedCornerShape(6.dp)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    color = Color.White,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 14.sp,
+                    letterSpacing = 0.6.sp
                 )
-                .padding(horizontal = 8.dp, vertical = 4.dp)
-        ) {
-            Text(
-                badge,
-                color = if (enabled) CasinoGold else Color.Gray,
-                fontSize = 9.sp,
-                fontWeight = FontWeight.ExtraBold
-            )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = subtitle,
+                    color = CasinoMuted,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(accentColor.copy(alpha = 0.16f))
+                    .border(1.dp, accentColor.copy(alpha = 0.45f), RoundedCornerShape(50))
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+            ) {
+                Text(
+                    text = badge,
+                    color = CasinoGoldLight,
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 0.8.sp
+                )
+            }
         }
     }
 }

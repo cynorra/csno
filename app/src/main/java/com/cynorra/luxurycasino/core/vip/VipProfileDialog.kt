@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
@@ -38,15 +39,14 @@ fun VipProfileDialog(
     onDismiss: () -> Unit
 ) {
     Dialog(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(CasinoSurface, RoundedCornerShape(20.dp))
-                .border(2.dp, CasinoGold.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
-                .padding(18.dp)
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        LuxuryModalSurface(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp)
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             // Seviye İkonu ve Başlık
             Box(
                 modifier = Modifier
@@ -175,6 +175,7 @@ fun VipProfileDialog(
                 )
             ) {
                 Text("KAPAT", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+            }
             }
         }
     }

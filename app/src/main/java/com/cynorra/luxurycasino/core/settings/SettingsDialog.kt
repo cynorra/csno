@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
@@ -50,14 +51,13 @@ fun SettingsDialog(
     }
 
     Dialog(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(CasinoSurface, RoundedCornerShape(18.dp))
-                .border(1.5.dp, CasinoGold.copy(alpha = 0.5f), RoundedCornerShape(18.dp))
-                .padding(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        LuxuryModalSurface(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             Text(
                 text = "OYUN AYARLARI",
                 color = CasinoGold,
@@ -155,6 +155,7 @@ fun SettingsDialog(
                 )
             ) {
                 Text("KAYDET VE DÖN", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+            }
             }
         }
     }
