@@ -1,6 +1,11 @@
-# Luxury Casino — Cynorra
+# Cynorra Casino: Poker & Slots
 
-**Luxury Casino**, Kotlin ve Jetpack Compose ile geliştirilmiş, 5 klasik masa/kart oyununu ve kapsamlı lobi/ödül sistemlerini tek çatı altında sunan modern bir Android casino oyunudur.
+**Cynorra Casino**, Kotlin ve Jetpack Compose ile geliştirilmiş; Blackjack, Avrupa Ruleti, Texas Hold'em Poker, VIP 777 Slot ve Vegas Solitaire olmak üzere 5 klasik masa ve kart oyununu tek çatı altında sunan modern bir Android casino oyunudur.
+
+- **Paket Adı:** `com.cynorra.luxurycasino`
+- **Ana Ekran Adı:** `Cynorra Casino`
+- **Google Play Başlığı (ASO/GEO):** `Cynorra Casino: Poker & Slot` (TR) / `Cynorra Casino: Poker & Slots` (EN)
+- **Mağaza Metinleri (AEO/SEO/GEO):** `store-listing/tr-TR.md` ve `store-listing/en-US.md`
 
 ## Özellikler
 
