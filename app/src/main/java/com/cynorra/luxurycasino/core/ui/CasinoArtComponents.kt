@@ -49,6 +49,7 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGoldLight
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoRoyalBlue
 import com.cynorra.luxurycasino.ui.theme.CasinoViolet
+import com.cynorra.luxurycasino.ui.theme.LocalCasinoPalette
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -346,6 +347,7 @@ fun LuxuryBottomDock(
     items: List<DockActionItem>,
     modifier: Modifier = Modifier
 ) {
+    val palette = LocalCasinoPalette.current
     val shape = RoundedCornerShape(24.dp)
     Row(
         modifier = modifier
@@ -354,21 +356,21 @@ fun LuxuryBottomDock(
                 elevation = 16.dp,
                 shape = shape,
                 ambientColor = Color.Black,
-                spotColor = CasinoGold.copy(alpha = 0.25f)
+                spotColor = palette.primaryAccent.copy(alpha = 0.25f)
             )
             .clip(shape)
             .background(
                 Brush.verticalGradient(
-                    colors = listOf(Color(0xEE142124), Color(0xF50A1113))
+                    colors = listOf(palette.dockBgTop, palette.dockBgBottom)
                 )
             )
             .border(
                 width = 1.dp,
                 brush = Brush.horizontalGradient(
                     colors = listOf(
-                        CasinoGold.copy(alpha = 0.35f),
-                        CasinoGoldLight.copy(alpha = 0.65f),
-                        CasinoGold.copy(alpha = 0.35f)
+                        palette.primaryAccent.copy(alpha = 0.35f),
+                        palette.primaryAccentLight.copy(alpha = 0.65f),
+                        palette.primaryAccent.copy(alpha = 0.35f)
                     )
                 ),
                 shape = shape

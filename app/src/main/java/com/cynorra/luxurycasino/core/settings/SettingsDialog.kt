@@ -43,6 +43,9 @@ import com.cynorra.luxurycasino.ui.theme.CasinoBackgroundDeep
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
 import com.cynorra.luxurycasino.ui.theme.CasinoGoldLight
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
+import com.cynorra.luxurycasino.ui.theme.CasinoThemeManager
+import com.cynorra.luxurycasino.ui.theme.CasinoThemeMode
+import com.cynorra.luxurycasino.ui.theme.LocalCasinoPalette
 
 @Composable
 fun SettingsDialog(
@@ -133,6 +136,64 @@ fun SettingsDialog(
                                     color = if (active) CasinoBackgroundDeep else Color.White,
                                     fontSize = 11.sp,
                                     fontWeight = if (active) FontWeight.Black else FontWeight.SemiBold
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // Open Design Tema Seçici (Altın Lüks / Monokrom / Zümrüt)
+                val activePalette = LocalCasinoPalette.current
+                val currentTheme = CasinoThemeManager.currentMode
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = stringResource(R.string.settings_theme_title),
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_theme_sub),
+                        color = CasinoMuted,
+                        fontSize = 10.sp
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        val themes = listOf(
+                            CasinoThemeMode.GOLD_LUXURY to stringResource(R.string.theme_gold),
+                            CasinoThemeMode.MONOCHROME_OBSIDIAN to stringResource(R.string.theme_mono),
+                            CasinoThemeMode.EMERALD_GLASS to stringResource(R.string.theme_emerald)
+                        )
+                        themes.forEach { (mode, label) ->
+                            val active = currentTheme == mode
+                            val shape = RoundedCornerShape(10.dp)
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(36.dp)
+                                    .bouncyClickable {
+                                        CasinoThemeManager.setTheme(context.applicationContext, mode)
+                                    }
+                                    .clip(shape)
+                                    .background(if (active) activePalette.primaryAccent else Color.White.copy(alpha = 0.06f))
+                                    .border(
+                                        width = 1.dp,
+                                        color = if (active) activePalette.primaryAccentLight else activePalette.primaryAccent.copy(alpha = 0.25f),
+                                        shape = shape
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = label,
+                                    color = if (active) activePalette.onPrimaryAccent else Color.White,
+                                    fontSize = 11.sp,
+                                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                    maxLines = 1
                                 )
                             }
                         }

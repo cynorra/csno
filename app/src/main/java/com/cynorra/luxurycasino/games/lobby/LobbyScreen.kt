@@ -75,6 +75,7 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGoldLight
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoRoyalBlue
 import com.cynorra.luxurycasino.ui.theme.CasinoViolet
+import com.cynorra.luxurycasino.ui.theme.LocalCasinoPalette
 
 private data class ShowcaseGameItem(
     val title: String,
@@ -96,6 +97,7 @@ fun LobbyScreen(
     onNavigateToSolitaire: () -> Unit
 ) {
     val metrics = rememberResponsiveMetrics()
+    val palette = LocalCasinoPalette.current
     val balance by viewModel.balance.collectAsState()
     val profile by viewModel.profile.collectAsState()
     val transactions by viewModel.transactions.collectAsState()
@@ -260,7 +262,7 @@ fun LobbyScreen(
                     Column {
                         Text(
                             text = stringResource(R.string.app_name),
-                            color = CasinoGoldLight,
+                            color = palette.primaryAccentLight,
                             fontSize = (20f * metrics.fontScale).sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 0.5.sp
@@ -361,7 +363,7 @@ fun LobbyScreen(
                         LuxuryGlassCard(
                             modifier = Modifier.fillMaxWidth(),
                             cornerRadius = 24.dp,
-                            accentColor = CasinoEmeraldGlow,
+                            accentColor = palette.heroAccent,
                             shimmer = true,
                             onClick = onNavigateToBlackjack
                         ) {

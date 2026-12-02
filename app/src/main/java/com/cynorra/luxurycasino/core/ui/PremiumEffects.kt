@@ -70,6 +70,7 @@ import com.cynorra.luxurycasino.ui.theme.CasinoGold
 import com.cynorra.luxurycasino.ui.theme.CasinoGoldDark
 import com.cynorra.luxurycasino.ui.theme.CasinoGoldLight
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
+import com.cynorra.luxurycasino.ui.theme.LocalCasinoPalette
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
@@ -93,6 +94,7 @@ fun LuxuryAmbientBackground(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
+    val palette = LocalCasinoPalette.current
     val infinite = rememberInfiniteTransition(label = "ambient_aurora")
     val phase by infinite.animateFloat(
         initialValue = 0f,
@@ -133,10 +135,9 @@ fun LuxuryAmbientBackground(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color(0xFF040A0D),
-                        Color(0xFF081415),
-                        Color(0xFF061A16),
-                        Color(0xFF030709)
+                        palette.bgTop,
+                        palette.bgMid,
+                        palette.bgBottom
                     )
                 )
             )
@@ -145,7 +146,6 @@ fun LuxuryAmbientBackground(
             val w = size.width
             val h = size.height
 
-            // Top-right champagne gold spotlight
             val goldCenter = Offset(
                 x = w * (0.84f + 0.08f * cos(phase)),
                 y = h * (0.11f + 0.04f * sin(phase))
@@ -153,8 +153,8 @@ fun LuxuryAmbientBackground(
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        CasinoGold.copy(alpha = 0.24f),
-                        CasinoGoldDark.copy(alpha = 0.08f),
+                        palette.orbPrimary.copy(alpha = 0.20f),
+                        palette.orbPrimary.copy(alpha = 0.05f),
                         Color.Transparent
                     ),
                     center = goldCenter,
@@ -164,7 +164,6 @@ fun LuxuryAmbientBackground(
                 center = goldCenter
             )
 
-            // Center-left velvet emerald aura
             val emeraldCenter = Offset(
                 x = w * (0.12f + 0.09f * sin(phase * 0.8f)),
                 y = h * (0.48f + 0.06f * cos(phase * 0.8f))
@@ -172,8 +171,8 @@ fun LuxuryAmbientBackground(
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        CasinoEmeraldGlow.copy(alpha = 0.22f),
-                        Color(0xFF0A4733).copy(alpha = 0.09f),
+                        palette.orbSecondary.copy(alpha = 0.18f),
+                        palette.orbSecondary.copy(alpha = 0.05f),
                         Color.Transparent
                     ),
                     center = emeraldCenter,
@@ -183,7 +182,6 @@ fun LuxuryAmbientBackground(
                 center = emeraldCenter
             )
 
-            // Bottom champagne velvet glow
             val bottomCenter = Offset(
                 x = w * (0.60f + 0.12f * cos(phase * 1.1f)),
                 y = h * 0.90f
@@ -191,7 +189,7 @@ fun LuxuryAmbientBackground(
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        CasinoGoldLight.copy(alpha = 0.16f),
+                        palette.primaryAccentLight.copy(alpha = 0.13f),
                         Color.Transparent
                     ),
                     center = bottomCenter,
@@ -201,15 +199,14 @@ fun LuxuryAmbientBackground(
                 center = bottomCenter
             )
 
-            // Floating golden dust motes
             motes.forEach { m ->
                 val progress = (m.yOffset - drift * m.speed + 2f) % 1f
                 val sway = sin((phase + m.yOffset * 6.28f).toDouble()).toFloat() * 14f
                 val cx = w * m.xFrac + sway
                 val cy = h * progress
                 val twinkle = 0.55f + 0.45f * sin((phase * 2f + m.xFrac * 12f).toDouble()).toFloat()
-                val baseColor = if (m.isEmerald) CasinoEmeraldGlow else CasinoGoldLight
-                val a = (m.alpha * twinkle).coerceIn(0.04f, 0.55f)
+                val baseColor = if (m.isEmerald) palette.particleSecondary else palette.particlePrimary
+                val a = (m.alpha * twinkle).coerceIn(0.04f, 0.50f)
                 drawCircle(
                     color = baseColor.copy(alpha = a * 0.35f),
                     radius = m.radius * 2.8f,
@@ -442,6 +439,7 @@ fun LuxuryMetallicButton(
     height: Dp = 48.dp,
     cornerRadius: Dp = 14.dp
 ) {
+    val palette = LocalCasinoPalette.current
     val shape = RoundedCornerShape(cornerRadius)
     Box(
         modifier = modifier
@@ -453,8 +451,8 @@ fun LuxuryMetallicButton(
                 if (enabled) {
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xFFEBD089),
-                            Color(0xFFD8B056)
+                            palette.primaryAccentLight,
+                            palette.primaryAccent
                         )
                     )
                 } else {
@@ -464,14 +462,14 @@ fun LuxuryMetallicButton(
             .goldShimmer(enabled = enabled && shimmer, durationMillis = 2800, alpha = 0.14f)
             .border(
                 width = 1.dp,
-                color = if (enabled) Color(0x66FFF4D2) else Color.White.copy(alpha = 0.08f),
+                color = if (enabled) Color.White.copy(alpha = 0.35f) else Color.White.copy(alpha = 0.08f),
                 shape = shape
             ),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
-            color = if (enabled) Color(0xFF0A0F10) else Color(0xFF6B787B),
+            color = if (enabled) palette.onPrimaryAccent else Color(0xFF6B787B),
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.4.sp,
@@ -572,6 +570,8 @@ fun LuxuryModalSurface(
             )
         ) + fadeIn(animationSpec = tween(220))
     ) {
+        val palette = LocalCasinoPalette.current
+        val effectiveAccent = if (accentColor == CasinoGold) palette.primaryAccent else accentColor
         val metrics = rememberResponsiveMetrics()
         val shape = RoundedCornerShape(26.dp)
         Box(
@@ -580,16 +580,15 @@ fun LuxuryModalSurface(
                 .shadow(
                     elevation = 24.dp,
                     shape = shape,
-                    ambientColor = accentColor.copy(alpha = 0.35f),
-                    spotColor = accentColor.copy(alpha = 0.5f)
+                    ambientColor = effectiveAccent.copy(alpha = 0.35f),
+                    spotColor = effectiveAccent.copy(alpha = 0.5f)
                 )
                 .clip(shape)
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xFA142426),
-                            Color(0xFC0C1619),
-                            Color(0xFF070D0F)
+                            palette.modalBgTop,
+                            palette.modalBgBottom
                         )
                     )
                 )
@@ -597,10 +596,10 @@ fun LuxuryModalSurface(
                     width = 1.5.dp,
                     brush = Brush.linearGradient(
                         colors = listOf(
-                            CasinoGoldLight.copy(alpha = 0.92f),
-                            accentColor.copy(alpha = 0.55f),
+                            palette.primaryAccentLight.copy(alpha = 0.90f),
+                            effectiveAccent.copy(alpha = 0.55f),
                             Color.White.copy(alpha = 0.16f),
-                            accentColor.copy(alpha = 0.50f)
+                            effectiveAccent.copy(alpha = 0.50f)
                         )
                     ),
                     shape = shape

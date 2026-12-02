@@ -110,6 +110,11 @@
     <string name="lang_system">System</string>
     <string name="lang_turkish">Türkçe</string>
     <string name="lang_english">English</string>
+    <string name="settings_theme_title">Visual Theme (Open Design)</string>
+    <string name="settings_theme_sub">Switch lounge atmosphere instantly</string>
+    <string name="theme_gold">Gold Luxury</string>
+    <string name="theme_mono">Monochrome</string>
+    <string name="theme_emerald">Emerald</string>
     <string name="settings_sound_title">Sound Effects</string>
     <string name="settings_sound_sub">Card, wheel, and button audio</string>
     <string name="settings_haptics_title">Haptic Feedback</string>
