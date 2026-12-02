@@ -1,4 +1,5 @@
 package com.cynorra.luxurycasino.games.roulette
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 enum class RouletteColor {
     RED,
@@ -43,7 +44,7 @@ data class RouletteState(
     val winningPocket: RoulettePocket? = null,
     val totalWonAmount: Int = 0,
     val phase: RoulettePhase = RoulettePhase.BETTING,
-    val message: String = "BAHİSLERİNİZİ KOYUN",
+    val message: String = L10n.trEn("BAHİSLERİNİZİ KOYUN", "PLACE YOUR BETS"),
     val history: List<RoulettePocket> = emptyList()
 ) {
     val totalBet: Int

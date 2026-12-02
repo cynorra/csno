@@ -59,7 +59,10 @@ fun PokerScreen(
     val state by viewModel.uiState.collectAsState()
     val isHandActive = state.phase != PokerPhase.ANTE && state.phase != PokerPhase.SHOWDOWN
     val isShowdown = state.phase == PokerPhase.SHOWDOWN
-    val userWon = isShowdown && state.winnerMessage.contains("KAZANDINIZ", ignoreCase = true)
+    val userWon = isShowdown && (
+        state.winnerMessage.contains("KAZANDINIZ", ignoreCase = true) ||
+            state.winnerMessage.contains("YOU WON", ignoreCase = true)
+        )
 
     var selectedRaiseChip by remember { mutableStateOf(500) }
 

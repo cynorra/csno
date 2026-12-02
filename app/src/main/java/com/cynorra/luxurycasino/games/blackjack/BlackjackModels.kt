@@ -1,4 +1,5 @@
 package com.cynorra.luxurycasino.games.blackjack
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 enum class Suit(val symbol: String) {
     HEARTS("♥"),
@@ -85,7 +86,7 @@ data class BlackjackState(
     val deck: List<PlayingCard> = emptyList(),
     val status: RoundStatus = RoundStatus.BETTING,
     val results: List<HandResult> = emptyList(),
-    val message: String = "BAHİS YAPIN"
+    val message: String = L10n.trEn("BAHİS YAPIN", "PLACE YOUR BET")
 ) {
     val activeHand: Hand?
         get() = playerHands.getOrNull(activeHandIndex)

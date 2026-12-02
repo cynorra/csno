@@ -4,6 +4,7 @@ import com.cynorra.luxurycasino.games.blackjack.PlayingCard
 import com.cynorra.luxurycasino.games.blackjack.Rank
 import com.cynorra.luxurycasino.games.blackjack.Suit
 import java.security.SecureRandom
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 class PokerEngine {
 
@@ -39,7 +40,7 @@ class PokerEngine {
             pot = initialPot,
             currentCallAmount = aiBlind - userBlind,
             phase = PokerPhase.PRE_FLOP,
-            message = "SIRA SİZDE: GÖR VEYA ARTIR",
+            message = L10n.trEn("SIRA SİZDE: GÖR VEYA ARTIR", "YOUR TURN: CALL OR RAISE"),
             winnerMessage = "",
             userEvaluation = null,
             aiEvaluation = null
@@ -61,7 +62,7 @@ class PokerEngine {
                     deck = deck,
                     currentCallAmount = 0,
                     userEvaluation = eval,
-                    message = "FLOP AÇILDI: ${eval.description}"
+                    message = L10n.trEn("FLOP AÇILDI: ${eval.description}", "FLOP DEALT: ${eval.description}")
                 )
             }
             PokerPhase.FLOP -> {
@@ -74,7 +75,7 @@ class PokerEngine {
                     deck = deck,
                     currentCallAmount = 0,
                     userEvaluation = eval,
-                    message = "TURN AÇILDI: ${eval.description}"
+                    message = L10n.trEn("TURN AÇILDI: ${eval.description}", "TURN DEALT: ${eval.description}")
                 )
             }
             PokerPhase.TURN -> {
@@ -87,7 +88,7 @@ class PokerEngine {
                     deck = deck,
                     currentCallAmount = 0,
                     userEvaluation = eval,
-                    message = "RIVER AÇILDI: ${eval.description}"
+                    message = L10n.trEn("RIVER AÇILDI: ${eval.description}", "RIVER DEALT: ${eval.description}")
                 )
             }
             PokerPhase.RIVER -> {
@@ -108,12 +109,12 @@ class PokerEngine {
 
         if (comp > 0) {
             newBalance += state.pot
-            winText = "KAZANDINIZ! (${userEval.description} > ${aiEval.description})"
+            winText = L10n.trEn("KAZANDINIZ! (${userEval.description} > ${aiEval.description})", "YOU WON! (${userEval.description} > ${aiEval.description})")
         } else if (comp < 0) {
-            winText = "KASA KAZANDI! (${aiEval.description} > ${userEval.description})"
+            winText = L10n.trEn("KASA KAZANDI! (${aiEval.description} > ${userEval.description})", "DEALER WINS! (${aiEval.description} > ${userEval.description})")
         } else {
             newBalance += state.pot / 2
-            winText = "BERABERE (SPLIT POT)! (${userEval.description})"
+            winText = L10n.trEn("BERABERE (SPLIT POT)! (${userEval.description})", "SPLIT POT! (${userEval.description})")
         }
 
         return state.copy(
@@ -122,7 +123,7 @@ class PokerEngine {
             userEvaluation = userEval,
             aiEvaluation = aiEval,
             winnerMessage = winText,
-            message = "TUR TAMAMLANDI"
+            message = L10n.trEn("TUR TAMAMLANDI", "ROUND COMPLETE")
         )
     }
 

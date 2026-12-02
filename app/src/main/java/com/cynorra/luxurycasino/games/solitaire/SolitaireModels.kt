@@ -3,6 +3,7 @@ package com.cynorra.luxurycasino.games.solitaire
 import com.cynorra.luxurycasino.games.blackjack.PlayingCard
 import com.cynorra.luxurycasino.games.blackjack.Rank
 import com.cynorra.luxurycasino.games.blackjack.Suit
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 data class SolitaireCard(
     val card: PlayingCard,
@@ -24,7 +25,7 @@ data class SolitaireState(
     val tableau: List<List<SolitaireCard>> = List(7) { emptyList() },
     val isGameActive: Boolean = false,
     val totalWonInRound: Int = 0,
-    val message: String = "MASAYA OTURUN (VEGAS SOLITAIRE)"
+    val message: String = L10n.trEn("MASAYA OTURUN (VEGAS SOLITAIRE)", "JOIN THE TABLE (VEGAS SOLITAIRE)")
 ) {
     val foundationCardsCount: Int
         get() = foundations.sumOf { it.size }

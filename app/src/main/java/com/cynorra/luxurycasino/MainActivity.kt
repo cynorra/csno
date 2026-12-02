@@ -1,14 +1,20 @@
 package com.cynorra.luxurycasino
 
+import android.content.Context
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
+import com.cynorra.luxurycasino.core.i18n.AppLocaleManager
 import com.cynorra.luxurycasino.ui.theme.LuxuryCasinoTheme
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // Modern Splash Screen API'sini başlat (SetContent öncesi)
         installSplashScreen()

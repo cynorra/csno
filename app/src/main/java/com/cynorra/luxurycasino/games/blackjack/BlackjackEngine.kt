@@ -1,6 +1,7 @@
 package com.cynorra.luxurycasino.games.blackjack
 
 import java.security.SecureRandom
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 class BlackjackEngine {
 
@@ -41,7 +42,7 @@ class BlackjackEngine {
             deck = deck,
             status = RoundStatus.PLAYER_TURN,
             results = emptyList(),
-            message = "SIRA SİZDE"
+            message = L10n.trEn("SIRA SİZDE", "YOUR TURN")
         )
 
         if (playerHand.isBlackjack) {
@@ -68,7 +69,7 @@ class BlackjackEngine {
         return if (hands[state.activeHandIndex].isBust || hands[state.activeHandIndex].score == 21) {
             completeActiveHand(updated)
         } else {
-            updated.copy(message = "HAMLENİZİ SEÇİN")
+            updated.copy(message = L10n.trEn("HAMLENİZİ SEÇİN", "CHOOSE YOUR MOVE"))
         }
     }
 
@@ -129,7 +130,7 @@ class BlackjackEngine {
             playerHands = listOf(firstHand, secondHand),
             activeHandIndex = 0,
             deck = state.deck.drop(2),
-            message = "1. EL OYNANIYOR"
+            message = L10n.trEn("1. EL OYNANIYOR", "PLAYING HAND 1")
         )
     }
 
@@ -143,7 +144,7 @@ class BlackjackEngine {
         if (nextIndex != null) {
             return state.copy(
                 activeHandIndex = nextIndex,
-                message = "${nextIndex + 1}. EL OYNANIYOR"
+                message = L10n.trEn("${nextIndex + 1}. EL OYNANIYOR", "PLAYING HAND ${nextIndex + 1}")
             )
         }
 
@@ -192,11 +193,11 @@ class BlackjackEngine {
         }
 
         val message = when {
-            results.all { it == HandResult.LOSS } -> "KASA KAZANDI"
-            results.all { it == HandResult.PUSH } -> "BERABERE (PUSH)"
+            results.all { it == HandResult.LOSS } -> L10n.trEn("KASA KAZANDI", "DEALER WINS")
+            results.all { it == HandResult.PUSH } -> L10n.trEn("BERABERE (PUSH)", "PUSH (TIE)")
             results.any { it == HandResult.BLACKJACK } -> "BLACKJACK!"
             results.any { it == HandResult.WIN } -> "KAZANDINIZ!"
-            else -> "TUR BİTTİ"
+            else -> L10n.trEn("TUR BİTTİ", "ROUND OVER")
         }
 
         return state.copy(

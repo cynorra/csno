@@ -98,6 +98,11 @@
 
     <!-- Settings & Responsible Gaming -->
     <string name="settings_title">GAME SETTINGS</string>
+    <string name="settings_language_title">App Language</string>
+    <string name="settings_language_sub">Interface and table language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_turkish">Türkçe</string>
+    <string name="lang_english">English</string>
     <string name="settings_sound_title">Sound Effects</string>
     <string name="settings_sound_sub">Card, wheel, and button audio</string>
     <string name="settings_haptics_title">Haptic Feedback</string>

@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 class PokerViewModel(
     application: Application
@@ -47,8 +48,8 @@ class PokerViewModel(
         _uiState.update {
             it.copy(
                 phase = PokerPhase.SHOWDOWN,
-                winnerMessage = "PAS GEÇTİNİZ (FOLD). POT KASAYA GİTTİ.",
-                message = "EL BİTTİ"
+                winnerMessage = L10n.trEn("PAS GEÇTİNİZ (FOLD). POT KASAYA GİTTİ.", "YOU FOLDED. DEALER TAKES THE POT."),
+                message = L10n.trEn("EL BİTTİ", "HAND OVER")
             )
         }
     }
@@ -108,8 +109,8 @@ class PokerViewModel(
                     it.copy(
                         balance = newBal,
                         phase = PokerPhase.SHOWDOWN,
-                        winnerMessage = "RAKİP FOLD ETTİ! POTU KAZANDINIZ (+${wonPot} JETON)",
-                        message = "TUR TAMAMLANDI"
+                        winnerMessage = L10n.trEn("RAKİP PAS GEÇTİ! POTU KAZANDINIZ (+$wonPot JETON)", "OPPONENT FOLDED! YOU WON +$wonPot COINS"),
+                        message = L10n.trEn("TUR TAMAMLANDI", "ROUND COMPLETE")
                     )
                 }
                 return@launch

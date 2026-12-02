@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 class LobbyViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -114,7 +115,7 @@ class LobbyViewModel(application: Application) : AndroidViewModel(application) {
                 type = TransactionType.BONUS,
                 amount = amount,
                 resultingBalance = newBal,
-                description = "Ödüllü Video Reklamı (+${amount})"
+                description = L10n.trEn("Ödüllü Video Reklamı (+$amount)", "Rewarded Video Ad (+$amount)")
             )
         }
     }
@@ -132,7 +133,7 @@ class LobbyViewModel(application: Application) : AndroidViewModel(application) {
                 type = TransactionType.BONUS,
                 amount = amount,
                 resultingBalance = newBal,
-                description = "Jeton Satın Alımı (${pack.title})"
+                description = L10n.trEn("Jeton Paketi (${pack.title})", "Coin Package (${pack.title})")
             )
 
             if (newBal >= 100_000) {
@@ -154,7 +155,7 @@ class LobbyViewModel(application: Application) : AndroidViewModel(application) {
                 type = TransactionType.BONUS,
                 amount = reward.coins,
                 resultingBalance = newBal,
-                description = "Günlük Seri Ödülü (Gün ${reward.day})"
+                description = L10n.trEn("Günlük Seri Ödülü (Gün ${reward.day})", "Daily Streak Reward (Day ${reward.day})")
             )
         }
     }
@@ -177,7 +178,7 @@ class LobbyViewModel(application: Application) : AndroidViewModel(application) {
                 type = TransactionType.WIN,
                 amount = sector.rewardCoins,
                 resultingBalance = newBal,
-                description = "Şans Çarkı Ödülü (${sector.label})"
+                description = L10n.trEn("Şans Çarkı Ödülü (${sector.label})", "Fortune Wheel Reward (${sector.label})")
             )
 
             if (sector.rewardCoins >= 25_000) {
@@ -210,7 +211,7 @@ class LobbyViewModel(application: Application) : AndroidViewModel(application) {
                 type = TransactionType.BONUS,
                 amount = bonus,
                 resultingBalance = balance.value + bonus,
-                description = "Günlük VIP Kasa Bonusu"
+                description = L10n.trEn("Günlük VIP Kasa Bonusu", "Daily VIP Vault Bonus")
             )
         }
     }
@@ -223,7 +224,7 @@ class LobbyViewModel(application: Application) : AndroidViewModel(application) {
                 type = TransactionType.BONUS,
                 amount = WalletRepository.INITIAL_BALANCE,
                 resultingBalance = WalletRepository.INITIAL_BALANCE,
-                description = "Kasa Bakiyesi Sıfırlandı"
+                description = L10n.trEn("Kasa Bakiyesi Sıfırlandı", "Vault Balance Reset")
             )
         }
     }

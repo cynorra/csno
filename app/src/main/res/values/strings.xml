@@ -98,6 +98,11 @@
 
     <!-- Ayarlar & Sorumlu Oyun -->
     <string name="settings_title">OYUN AYARLARI</string>
+    <string name="settings_language_title">Uygulama Dili</string>
+    <string name="settings_language_sub">Arayüz ve oyun masası dili</string>
+    <string name="lang_system">Sistem</string>
+    <string name="lang_turkish">Türkçe</string>
+    <string name="lang_english">English</string>
     <string name="settings_sound_title">Ses Efektleri</string>
     <string name="settings_sound_sub">Kart, çark ve buton sesleri</string>
     <string name="settings_haptics_title">Titreşim Geri Bildirimi</string>
@@ -110,7 +115,7 @@
 
     <!-- Blackjack -->
     <string name="bj_dealer">KURPİYER</string>
-    <string name="bj_dealer_score">KASA SKOR: %1$s</string>
+    <string name="bj_dealer_score">KURPİYER SKORU: %1$s</string>
     <string name="bj_player">OYUNCU</string>
     <string name="bj_start_prompt">BAŞLAMAK İÇİN ÇİP SEÇİP DAĞITIN</string>
     <string name="bj_hand_format">EL %1$d</string>
@@ -131,10 +136,10 @@
     <string name="poker_community_cards">ORTAK KARTLAR</string>
     <string name="poker_your_hand">ELİNİZ</string>
     <string name="poker_sit_table">MASAYA OTUR (BLIND: %1$d)</string>
-    <string name="poker_fold">FOLD</string>
-    <string name="poker_call_format">CALL (%1$d)</string>
-    <string name="poker_check">CHECK</string>
-    <string name="poker_raise_format">RAISE (+%1$d)</string>
+    <string name="poker_fold">PAS (FOLD)</string>
+    <string name="poker_call_format">GÖR (%1$d)</string>
+    <string name="poker_check">KONTROL</string>
+    <string name="poker_raise_format">ARTIR (+%1$d)</string>
     <string name="poker_new_hand">YENİ EL BAŞLAT</string>
 
     <!-- Rulet -->

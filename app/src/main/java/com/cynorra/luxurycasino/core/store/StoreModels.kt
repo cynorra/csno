@@ -1,15 +1,25 @@
 package com.cynorra.luxurycasino.core.store
 
+import com.cynorra.luxurycasino.core.i18n.L10n
+
 data class CoinPackage(
     val id: String,
-    val title: String,
+    private val trTitle: String,
+    private val enTitle: String,
     val coins: Int,
     val bonusCoins: Int = 0,
-    val formattedPrice: String,
+    private val trPrice: String,
+    private val enPrice: String,
     val isBestValue: Boolean = false,
     val isPopular: Boolean = false,
     val icon: String = "💰"
 ) {
+    val title: String
+        get() = L10n.trEn(trTitle, enTitle)
+
+    val formattedPrice: String
+        get() = L10n.trEn(trPrice, enPrice)
+
     val totalCoins: Int
         get() = coins + bonusCoins
 }
@@ -17,35 +27,43 @@ data class CoinPackage(
 val StoreCatalog = listOf(
     CoinPackage(
         id = "coins_pack_starter",
-        title = "BAŞLANGIÇ ÇANTASI",
+        trTitle = "BAŞLANGIÇ PAKETİ",
+        enTitle = "STARTER PACK",
         coins = 50_000,
         bonusCoins = 0,
-        formattedPrice = "₺29,99",
+        trPrice = "₺29,99",
+        enPrice = "$0.99",
         icon = "🪙"
     ),
     CoinPackage(
         id = "coins_pack_pro",
-        title = "VIP DESTEĞİ",
+        trTitle = "VIP DESTEK PAKETİ",
+        enTitle = "VIP BOOST PACK",
         coins = 150_000,
         bonusCoins = 25_000,
-        formattedPrice = "₺79,99",
+        trPrice = "₺79,99",
+        enPrice = "$2.99",
         isPopular = true,
         icon = "💰"
     ),
     CoinPackage(
         id = "coins_pack_high_roller",
-        title = "HIGH ROLLER KASASI",
+        trTitle = "HIGH ROLLER KASASI",
+        enTitle = "HIGH ROLLER VAULT",
         coins = 500_000,
         bonusCoins = 150_000,
-        formattedPrice = "₺199,99",
+        trPrice = "₺199,99",
+        enPrice = "$6.99",
         icon = "💎"
     ),
     CoinPackage(
         id = "coins_pack_billionaire",
-        title = "ELİTE BİLYONER ZULASI",
+        trTitle = "ELİT MİLYARDER KASASI",
+        enTitle = "ELITE BILLIONAIRE VAULT",
         coins = 2_000_000,
         bonusCoins = 1_000_000,
-        formattedPrice = "₺499,99",
+        trPrice = "₺499,99",
+        enPrice = "$14.99",
         isBestValue = true,
         icon = "👑"
     )

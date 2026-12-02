@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 class RouletteViewModel(
     application: Application
@@ -59,7 +60,7 @@ class RouletteViewModel(
             it.copy(
                 balance = it.balance - chip,
                 activeBets = it.activeBets + newBet,
-                message = "${chip} JETON EKLENDİ"
+                message = L10n.trEn("$chip JETON EKLENDİ", "+$chip COINS PLACED")
             )
         }
     }
@@ -73,7 +74,7 @@ class RouletteViewModel(
             it.copy(
                 balance = refundedBalance,
                 activeBets = emptyList(),
-                message = "BAHİSLER SIFIRLANDI"
+                message = L10n.trEn("BAHİSLER SIFIRLANDI", "BETS CLEARED")
             )
         }
     }
@@ -88,7 +89,7 @@ class RouletteViewModel(
             it.copy(
                 phase = RoulettePhase.SPINNING,
                 winningPocket = winning,
-                message = "TOP DÖNÜYOR..."
+                message = L10n.trEn("TOP DÖNÜYOR...", "WHEEL SPINNING...")
             )
         }
 
@@ -119,7 +120,7 @@ class RouletteViewModel(
                 vipRepository.addXp(50)
             }
 
-            val resultMsg = if (wonAmount > 0) "TEBRİKLER! +$wonAmount JETON KAZANDINIZ!" else "ŞANSINI TEKRAR DENE"
+            val resultMsg = if (wonAmount > 0) L10n.trEn("TEBRİKLER! +$wonAmount JETON KAZANDINIZ!", "CONGRATS! YOU WON +$wonAmount COINS!") else L10n.trEn("ŞANSINI TEKRAR DENE", "TRY YOUR LUCK AGAIN")
 
             _uiState.update {
                 it.copy(
@@ -141,7 +142,7 @@ class RouletteViewModel(
                 phase = RoulettePhase.BETTING,
                 winningPocket = null,
                 totalWonAmount = 0,
-                message = "YENİ TUR: BAHİSLERİNİZİ KOYUN"
+                message = L10n.trEn("YENİ TUR: BAHİSLERİNİZİ KOYUN", "NEW ROUND: PLACE YOUR BETS")
             )
         }
     }

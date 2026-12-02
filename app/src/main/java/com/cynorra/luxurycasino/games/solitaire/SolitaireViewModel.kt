@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 class SolitaireViewModel(
     application: Application
@@ -91,7 +92,7 @@ class SolitaireViewModel(
         _uiState.update {
             it.copy(
                 isGameActive = false,
-                message = "OYUN BİTTİ (KAZANÇ: ${it.totalWonInRound} JETON)"
+                message = L10n.trEn("OYUN BİTTİ (KAZANÇ: ${it.totalWonInRound} JETON)", "ROUND OVER (WON: ${it.totalWonInRound} COINS)")
             )
         }
     }

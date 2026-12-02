@@ -2,12 +2,13 @@ package com.cynorra.luxurycasino.games.poker
 
 import com.cynorra.luxurycasino.games.blackjack.PlayingCard
 import com.cynorra.luxurycasino.games.blackjack.Rank
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 object PokerHandEvaluator {
 
     fun evaluate7Cards(cards: List<PlayingCard>): HandEvaluation {
         if (cards.size < 5) {
-            return HandEvaluation(HandRank.HIGH_CARD, emptyList(), "Yetersiz Kart")
+            return HandEvaluation(HandRank.HIGH_CARD, emptyList(), L10n.trEn("Yetersiz Kart", "Not Enough Cards"))
         }
 
         val combinations = generate5CardCombinations(cards)
@@ -73,34 +74,34 @@ object PokerHandEvaluator {
 
         return when {
             isFlush && isStraightStandard && straightHigh == 14 ->
-                HandEvaluation(HandRank.ROYAL_FLUSH, listOf(14), "Floş Royal")
+                HandEvaluation(HandRank.ROYAL_FLUSH, listOf(14), L10n.trEn("Floş Royal", "Royal Flush"))
 
             isFlush && isStraight ->
-                HandEvaluation(HandRank.STRAIGHT_FLUSH, listOf(straightHigh), "Floş (${straightHigh} Yüksek)")
+                HandEvaluation(HandRank.STRAIGHT_FLUSH, listOf(straightHigh), L10n.trEn("Floş ($straightHigh Yüksek)", "Straight Flush ($straightHigh High)"))
 
             countPairs[0].value == 4 ->
-                HandEvaluation(HandRank.FOUR_OF_A_KIND, listOf(countPairs[0].key, countPairs[1].key), "Kare (${countPairs[0].key})")
+                HandEvaluation(HandRank.FOUR_OF_A_KIND, listOf(countPairs[0].key, countPairs[1].key), L10n.trEn("Kare (${countPairs[0].key})", "Four of a Kind (${countPairs[0].key})"))
 
             countPairs[0].value == 3 && countPairs[1].value == 2 ->
-                HandEvaluation(HandRank.FULL_HOUSE, listOf(countPairs[0].key, countPairs[1].key), "Ful (${countPairs[0].key} ve ${countPairs[1].key})")
+                HandEvaluation(HandRank.FULL_HOUSE, listOf(countPairs[0].key, countPairs[1].key), L10n.trEn("Ful (${countPairs[0].key} ve ${countPairs[1].key})", "Full House (${countPairs[0].key}s over ${countPairs[1].key}s)"))
 
             isFlush ->
-                HandEvaluation(HandRank.FLUSH, values, "Renk")
+                HandEvaluation(HandRank.FLUSH, values, L10n.trEn("Renk", "Flush"))
 
             isStraight ->
-                HandEvaluation(HandRank.STRAIGHT, listOf(straightHigh), "Kent (${straightHigh} Yüksek)")
+                HandEvaluation(HandRank.STRAIGHT, listOf(straightHigh), L10n.trEn("Kent ($straightHigh Yüksek)", "Straight ($straightHigh High)"))
 
             countPairs[0].value == 3 ->
-                HandEvaluation(HandRank.THREE_OF_A_KIND, listOf(countPairs[0].key) + values.filter { it != countPairs[0].key }, "Üçlü (${countPairs[0].key})")
+                HandEvaluation(HandRank.THREE_OF_A_KIND, listOf(countPairs[0].key) + values.filter { it != countPairs[0].key }, L10n.trEn("Üçlü (${countPairs[0].key})", "Three of a Kind (${countPairs[0].key})"))
 
             countPairs[0].value == 2 && countPairs[1].value == 2 ->
-                HandEvaluation(HandRank.TWO_PAIR, listOf(countPairs[0].key, countPairs[1].key) + values.filter { it != countPairs[0].key && it != countPairs[1].key }, "Döper")
+                HandEvaluation(HandRank.TWO_PAIR, listOf(countPairs[0].key, countPairs[1].key) + values.filter { it != countPairs[0].key && it != countPairs[1].key }, L10n.trEn("Döper", "Two Pair"))
 
             countPairs[0].value == 2 ->
-                HandEvaluation(HandRank.ONE_PAIR, listOf(countPairs[0].key) + values.filter { it != countPairs[0].key }, "Per (${countPairs[0].key})")
+                HandEvaluation(HandRank.ONE_PAIR, listOf(countPairs[0].key) + values.filter { it != countPairs[0].key }, L10n.trEn("Per (${countPairs[0].key})", "One Pair (${countPairs[0].key})"))
 
             else ->
-                HandEvaluation(HandRank.HIGH_CARD, values, "Yüksek Kart")
+                HandEvaluation(HandRank.HIGH_CARD, values, L10n.trEn("Yüksek Kart", "High Card"))
         }
     }
 }

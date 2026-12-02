@@ -1,14 +1,23 @@
 package com.cynorra.luxurycasino.core.history
 
-enum class GameCategory(val title: String, val icon: String) {
-    BLACKJACK("Blackjack", "♠"),
-    ROULETTE("Avrupa Ruleti", "⚙"),
-    POKER("Texas Hold'em", "♦"),
-    SLOT("VIP 777 Slots", "🎰"),
-    SOLITAIRE("Vegas Solitaire", "🂠"),
-    WHEEL("Şans Çarkı", "🎡"),
-    BONUS("Kasa Bonusu", "💰"),
-    SYSTEM("Sistem", "🏛")
+import com.cynorra.luxurycasino.core.i18n.L10n
+
+enum class GameCategory(
+    private val trTitle: String,
+    private val enTitle: String,
+    val icon: String
+) {
+    BLACKJACK("Blackjack", "Blackjack", "♠"),
+    ROULETTE("Avrupa Ruleti", "European Roulette", "🎡"),
+    POKER("Texas Hold'em", "Texas Hold'em", "♦"),
+    SLOT("VIP 777 Slots", "VIP 777 Slots", "🎰"),
+    SOLITAIRE("Vegas Solitaire", "Vegas Solitaire", "🃏"),
+    WHEEL("Şans Çarkı", "Fortune Wheel", "🎡"),
+    BONUS("Kasa Bonusu", "Vault Bonus", "💰"),
+    SYSTEM("Sistem", "System", "🏛");
+
+    val title: String
+        get() = L10n.trEn(trTitle, enTitle)
 }
 
 enum class TransactionType {
