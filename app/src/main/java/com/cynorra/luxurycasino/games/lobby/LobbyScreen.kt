@@ -172,7 +172,7 @@ fun LobbyScreen(
         LobbyGameItem(
             title = stringResource(R.string.game_blackjack_title),
             subtitle = stringResource(R.string.game_blackjack_sub),
-            icon = "🂡",
+            icon = "♠",
             badge = stringResource(R.string.badge_open),
             accentColor = CasinoEmeraldGlow,
             onClick = onNavigateToBlackjack
@@ -467,7 +467,7 @@ private fun GlassActionIconButton(
                 ),
             contentAlignment = Alignment.Center
         ) {
-            Text(icon, fontSize = 16.sp)
+            Text(icon, color = CasinoGoldLight, fontSize = 17.sp)
         }
 
         if (highlight) {
@@ -521,7 +521,7 @@ private fun LuxuryGameCard(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Text(item.icon, fontSize = if (compact) 20.sp else 24.sp)
+                Text(item.icon, color = CasinoGoldLight, fontSize = if (compact) 22.sp else 26.sp)
             }
 
             Spacer(modifier = Modifier.width(12.dp))

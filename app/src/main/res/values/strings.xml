@@ -12,7 +12,7 @@
     <string name="coins_unit_format">%1$d Jeton</string>
     <string name="claim_bonus">+5K AL</string>
     <string name="claim_bonus_dynamic">+%1$dK AL</string>
-    <string name="vip_tier_label">%1$s %2$s VIP</string>
+    <string name="vip_tier_label">%1$s %2$s</string>
     <string name="xp_arrow_format">%1$d XP  ›</string>
     <string name="tables_header">OYUN MASALARI &amp; MAKİNELER</string>
     <string name="tables_active_count">5 MASA AKTİF</string>
@@ -110,7 +110,7 @@
 
     <!-- Blackjack -->
     <string name="bj_dealer">KURPİYER</string>
-    <string name="bj_dealer_score">KASA SKOR: %1$d</string>
+    <string name="bj_dealer_score">KASA SKOR: %1$s</string>
     <string name="bj_player">OYUNCU</string>
     <string name="bj_start_prompt">BAŞLAMAK İÇİN ÇİP SEÇİP DAĞITIN</string>
     <string name="bj_hand_format">EL %1$d</string>

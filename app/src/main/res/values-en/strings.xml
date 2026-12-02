@@ -12,7 +12,7 @@
     <string name="coins_unit_format">%1$d Coins</string>
     <string name="claim_bonus">+5K CLAIM</string>
     <string name="claim_bonus_dynamic">+%1$dK CLAIM</string>
-    <string name="vip_tier_label">%1$s %2$s VIP</string>
+    <string name="vip_tier_label">%1$s %2$s</string>
     <string name="xp_arrow_format">%1$d XP  ›</string>
     <string name="tables_header">TABLE GAMES &amp; SLOTS</string>
     <string name="tables_active_count">5 TABLES LIVE</string>
@@ -110,7 +110,7 @@
 
     <!-- Blackjack -->
     <string name="bj_dealer">DEALER</string>
-    <string name="bj_dealer_score">DEALER SCORE: %1$d</string>
+    <string name="bj_dealer_score">DEALER SCORE: %1$s</string>
     <string name="bj_player">PLAYER</string>
     <string name="bj_start_prompt">SELECT A CHIP &amp; DEAL TO START</string>
     <string name="bj_hand_format">HAND %1$d</string>
