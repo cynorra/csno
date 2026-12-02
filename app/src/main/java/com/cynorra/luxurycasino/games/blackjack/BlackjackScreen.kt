@@ -50,6 +50,10 @@ import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import androidx.compose.ui.res.stringResource
 import com.cynorra.luxurycasino.R
+import com.cynorra.luxurycasino.core.ui.AnimatedCoinCounter
+import com.cynorra.luxurycasino.core.ui.LuxuryGlassCard
+import com.cynorra.luxurycasino.core.ui.LuxuryMetallicButton
+import com.cynorra.luxurycasino.core.ui.LuxuryTableFelt
 
 @Composable
 fun BlackjackScreen(
@@ -101,41 +105,48 @@ fun BlackjackScreen(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Bakiye Kartı
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(CasinoSurface, RoundedCornerShape(14.dp))
-                        .padding(14.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                // Bakiye Kartı (Glassmorphic)
+                LuxuryGlassCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    cornerRadius = 18.dp,
+                    accentColor = CasinoGold,
+                    shimmer = true
                 ) {
-                    Column {
-                        Text(
-                            stringResource(R.string.total_balance),
-                            color = CasinoMuted,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            stringResource(R.string.coins_amount_format, game.balance),
-                            color = CasinoGold,
-                            fontSize = 19.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                stringResource(R.string.total_balance),
+                                color = CasinoMuted,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 1.2.sp
+                            )
+                            AnimatedCoinCounter(
+                                amount = game.balance,
+                                color = CasinoGold,
+                                fontSize = 21.sp,
+                                fontWeight = FontWeight.Black,
+                                suffix = stringResource(R.string.coins_suffix)
+                            )
+                        }
+                        Text("♠", color = CasinoGold, fontSize = 26.sp)
                     }
-                    Text("◆", color = CasinoGold, fontSize = 24.sp)
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
-                // Masa Alanı
+                // Masa Alanı (Radial Velvet Felt + Gold Rail)
+                LuxuryTableFelt(modifier = Modifier.fillMaxWidth()) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(CasinoGreen, RoundedCornerShape(22.dp))
-                        .border(2.dp, CasinoGold.copy(alpha = 0.45f), RoundedCornerShape(22.dp))
-                        .padding(14.dp),
+                        .padding(18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
@@ -270,6 +281,7 @@ fun BlackjackScreen(
                             textAlign = TextAlign.Center
                         )
                     }
+                }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -468,23 +480,11 @@ private fun CasinoButton(
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
-    Button(
+    LuxuryMetallicButton(
+        text = text,
         onClick = onClick,
+        modifier = modifier,
         enabled = enabled,
-        modifier = modifier.height(46.dp),
-        shape = RoundedCornerShape(10.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = CasinoGold,
-            contentColor = Color(0xFF101510),
-            disabledContainerColor = Color(0xFF222B26),
-            disabledContentColor = Color.Gray
-        )
-    ) {
-        Text(
-            text = text,
-            fontWeight = FontWeight.ExtraBold,
-            fontSize = 12.sp,
-            letterSpacing = 1.sp
-        )
-    }
+        height = 48.dp
+    )
 }

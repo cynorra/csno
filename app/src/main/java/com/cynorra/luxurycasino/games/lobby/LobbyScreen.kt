@@ -17,6 +17,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.CardGiftcard
+import androidx.compose.material.icons.rounded.Casino
+import androidx.compose.material.icons.rounded.ReceiptLong
+import androidx.compose.material.icons.rounded.ShoppingBag
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.WorkspacePremium
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,12 +53,16 @@ import com.cynorra.luxurycasino.core.settings.SettingsDialog
 import com.cynorra.luxurycasino.core.store.CoinStoreDialog
 import com.cynorra.luxurycasino.core.streak.DailyStreakDialog
 import com.cynorra.luxurycasino.core.ui.AnimatedCoinCounter
+import com.cynorra.luxurycasino.core.ui.CasinoArtType
+import com.cynorra.luxurycasino.core.ui.DockActionItem
+import com.cynorra.luxurycasino.core.ui.GameCardArtwork
 import com.cynorra.luxurycasino.core.ui.LuxuryAmbientBackground
+import com.cynorra.luxurycasino.core.ui.LuxuryBottomDock
 import com.cynorra.luxurycasino.core.ui.LuxuryGlassCard
+import com.cynorra.luxurycasino.core.ui.LuxuryMetallicButton
 import com.cynorra.luxurycasino.core.ui.LuxuryStaggeredEntrance
 import com.cynorra.luxurycasino.core.ui.ResponsiveScreenContainer
 import com.cynorra.luxurycasino.core.ui.bouncyClickable
-import com.cynorra.luxurycasino.core.ui.goldShimmer
 import com.cynorra.luxurycasino.core.ui.rememberResponsiveMetrics
 import com.cynorra.luxurycasino.core.vip.VipProfileDialog
 import com.cynorra.luxurycasino.ui.theme.CasinoAmber
@@ -62,11 +76,10 @@ import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoRoyalBlue
 import com.cynorra.luxurycasino.ui.theme.CasinoViolet
 
-private data class LobbyGameItem(
+private data class ShowcaseGameItem(
     val title: String,
     val subtitle: String,
-    val icon: String,
-    val badge: String,
+    val artType: CasinoArtType,
     val accentColor: Color,
     val shimmer: Boolean = false,
     val onClick: () -> Unit
@@ -169,47 +182,65 @@ fun LobbyScreen(
         )
     }
 
-    val games = listOf(
-        LobbyGameItem(
-            title = stringResource(R.string.game_blackjack_title),
-            subtitle = stringResource(R.string.game_blackjack_sub),
-            icon = "♠",
-            badge = stringResource(R.string.badge_open),
-            accentColor = CasinoEmeraldGlow,
-            onClick = onNavigateToBlackjack
-        ),
-        LobbyGameItem(
+    val gridGames = listOf(
+        ShowcaseGameItem(
             title = stringResource(R.string.game_roulette_title),
             subtitle = stringResource(R.string.game_roulette_sub),
-            icon = "🎡",
-            badge = stringResource(R.string.badge_open),
+            artType = CasinoArtType.ROULETTE,
             accentColor = CasinoCrimson,
             onClick = onNavigateToRoulette
         ),
-        LobbyGameItem(
+        ShowcaseGameItem(
             title = stringResource(R.string.game_poker_title),
             subtitle = stringResource(R.string.game_poker_sub),
-            icon = "♦️",
-            badge = stringResource(R.string.badge_open),
+            artType = CasinoArtType.POKER,
             accentColor = CasinoRoyalBlue,
             onClick = onNavigateToPoker
         ),
-        LobbyGameItem(
+        ShowcaseGameItem(
             title = stringResource(R.string.game_slot_title),
             subtitle = stringResource(R.string.game_slot_sub),
-            icon = "🎰",
-            badge = stringResource(R.string.badge_jackpot),
+            artType = CasinoArtType.SLOTS,
             accentColor = CasinoAmber,
             shimmer = true,
             onClick = onNavigateToSlot
         ),
-        LobbyGameItem(
+        ShowcaseGameItem(
             title = stringResource(R.string.game_solitaire_title),
             subtitle = stringResource(R.string.game_solitaire_sub),
-            icon = "🃏",
-            badge = stringResource(R.string.badge_open),
+            artType = CasinoArtType.SOLITAIRE,
             accentColor = CasinoViolet,
             onClick = onNavigateToSolitaire
+        )
+    )
+
+    val dockItems = listOf(
+        DockActionItem(
+            icon = Icons.Rounded.CardGiftcard,
+            label = stringResource(R.string.dock_streak),
+            badgeDot = streakState.canClaimToday,
+            onClick = { showStreakDialog = true }
+        ),
+        DockActionItem(
+            icon = Icons.Rounded.Casino,
+            label = stringResource(R.string.dock_wheel),
+            badgeDot = fortuneState.isAvailableFree,
+            onClick = { showWheelDialog = true }
+        ),
+        DockActionItem(
+            icon = Icons.Rounded.ReceiptLong,
+            label = stringResource(R.string.dock_history),
+            onClick = { showHistoryDialog = true }
+        ),
+        DockActionItem(
+            icon = Icons.Rounded.WorkspacePremium,
+            label = stringResource(R.string.dock_vip),
+            onClick = { showVipDialog = true }
+        ),
+        DockActionItem(
+            icon = Icons.Rounded.ShoppingBag,
+            label = stringResource(R.string.dock_store),
+            onClick = { showStoreDialog = true }
         )
     )
 
@@ -218,355 +249,271 @@ fun LobbyScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = metrics.horizontalPadding, vertical = metrics.verticalPadding)
-                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = metrics.horizontalPadding, vertical = 12.dp)
             ) {
-                // Responsive Header Bar
+                // Clean, Airy Top Bar (Wordmark + Balance Pill + Settings Icon)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column {
                         Text(
-                            text = stringResource(R.string.lobby_title),
+                            text = stringResource(R.string.app_name),
                             color = CasinoGoldLight,
                             fontSize = (20f * metrics.fontScale).sp,
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 2.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.5.sp
                         )
                         Text(
-                            text = stringResource(R.string.lobby_subtitle),
+                            text = "${profile.tier.title} • ${profile.xp} XP",
                             color = CasinoMuted,
-                            fontSize = (10f * metrics.fontScale).sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.4.sp
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium
                         )
                     }
 
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(if (metrics.isSmallPhone) 5.dp else 7.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        val iconBtnSize = if (metrics.isSmallPhone) 36.dp else 40.dp
-                        GlassActionIconButton(
-                            icon = "🎁",
-                            size = iconBtnSize,
-                            highlight = streakState.canClaimToday,
-                            onClick = { showStreakDialog = true }
-                        )
-                        GlassActionIconButton(
-                            icon = "📜",
-                            size = iconBtnSize,
-                            highlight = false,
-                            onClick = { showHistoryDialog = true }
-                        )
-                        GlassActionIconButton(
-                            icon = "🎡",
-                            size = iconBtnSize,
-                            highlight = fortuneState.isAvailableFree,
-                            onClick = { showWheelDialog = true }
-                        )
-                        GlassActionIconButton(
-                            icon = "⚙",
-                            size = iconBtnSize,
-                            highlight = false,
-                            onClick = { showSettingsDialog = true }
-                        )
+                        // Compact Glowing Balance Pill
+                        Row(
+                            modifier = Modifier
+                                .bouncyClickable { showStoreDialog = true }
+                                .clip(RoundedCornerShape(50))
+                                .background(CasinoGlassSurface)
+                                .border(1.dp, CasinoGold.copy(alpha = 0.5f), RoundedCornerShape(50))
+                                .padding(start = 10.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.AccountBalanceWallet,
+                                contentDescription = null,
+                                tint = CasinoGoldLight,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            AnimatedCoinCounter(
+                                amount = balance,
+                                color = Color.White,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(22.dp)
+                                    .clip(CircleShape)
+                                    .background(Brush.linearGradient(listOf(CasinoGoldLight, CasinoGold))),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Add,
+                                    contentDescription = null,
+                                    tint = CasinoBackgroundDeep,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                            }
+                        }
+
+                        // Crisp Vector Settings Button
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .bouncyClickable { showSettingsDialog = true }
+                                .clip(CircleShape)
+                                .background(CasinoGlassSurface)
+                                .border(1.dp, CasinoGold.copy(alpha = 0.35f), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Tune,
+                                contentDescription = stringResource(R.string.settings_title),
+                                tint = CasinoGoldLight,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
-                // Hero Vault Balance & VIP Card
-                LuxuryStaggeredEntrance(index = 0) {
-                LuxuryGlassCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    cornerRadius = 22.dp,
-                    accentColor = CasinoGold,
-                    shimmer = true
+                // Main Scrollable Showcase Content
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
                 ) {
-                    Column(modifier = Modifier.padding(if (metrics.isSmallPhone) 14.dp else 20.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.balance_label),
-                                    color = CasinoMuted,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    letterSpacing = 1.4.sp
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                AnimatedCoinCounter(
-                                    amount = balance,
-                                    color = CasinoGoldLight,
-                                    fontSize = (26f * metrics.fontScale).sp,
-                                    fontWeight = FontWeight.Black,
-                                    suffix = stringResource(R.string.coins_suffix)
-                                )
-                            }
+                    // Low balance quick bonus banner
+                    if (balance < 1000) {
+                        val bonusAmount = (5_000 * profile.tier.dailyBonusMultiplier).toInt()
+                        LuxuryMetallicButton(
+                            text = stringResource(R.string.claim_bonus_dynamic, bonusAmount / 1000),
+                            onClick = { viewModel.claimDailyBonus() },
+                            height = 44.dp
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                    }
 
+                    // Featured Hero Showcase Card — Blackjack Classic
+                    LuxuryStaggeredEntrance(index = 0) {
+                        LuxuryGlassCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            cornerRadius = 24.dp,
+                            accentColor = CasinoEmeraldGlow,
+                            shimmer = true,
+                            onClick = onNavigateToBlackjack
+                        ) {
                             Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(18.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                if (balance < 1000) {
-                                    val bonusAmount = (5_000 * profile.tier.dailyBonusMultiplier).toInt()
+                                Column(modifier = Modifier.weight(1f)) {
                                     Box(
                                         modifier = Modifier
-                                            .bouncyClickable { viewModel.claimDailyBonus() }
-                                            .clip(RoundedCornerShape(12.dp))
-                                            .background(
-                                                Brush.horizontalGradient(
-                                                    listOf(CasinoEmeraldGlow, Color(0xFF0E8A5E))
-                                                )
+                                            .clip(RoundedCornerShape(50))
+                                            .background(CasinoEmeraldGlow.copy(alpha = 0.22f))
+                                            .border(
+                                                1.dp,
+                                                CasinoEmeraldGlow.copy(alpha = 0.55f),
+                                                RoundedCornerShape(50)
                                             )
-                                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                                        contentAlignment = Alignment.Center
+                                            .padding(horizontal = 10.dp, vertical = 4.dp)
                                     ) {
                                         Text(
-                                            text = stringResource(R.string.claim_bonus_dynamic, bonusAmount / 1000),
-                                            color = Color.White,
+                                            text = stringResource(R.string.featured_badge),
+                                            color = CasinoGoldLight,
+                                            fontSize = 9.sp,
                                             fontWeight = FontWeight.Black,
-                                            fontSize = 11.sp
+                                            letterSpacing = 1.sp
                                         )
                                     }
+
+                                    Spacer(modifier = Modifier.height(10.dp))
+
+                                    Text(
+                                        text = stringResource(R.string.game_blackjack_title),
+                                        color = Color.White,
+                                        fontSize = 19.sp,
+                                        fontWeight = FontWeight.Black,
+                                        letterSpacing = 0.4.sp
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = stringResource(R.string.game_blackjack_sub),
+                                        color = CasinoMuted,
+                                        fontSize = 11.sp,
+                                        lineHeight = 16.sp
+                                    )
+
+                                    Spacer(modifier = Modifier.height(14.dp))
+
+                                    LuxuryMetallicButton(
+                                        text = stringResource(R.string.btn_play_now),
+                                        onClick = onNavigateToBlackjack,
+                                        height = 38.dp,
+                                        modifier = Modifier.width(142.dp)
+                                    )
                                 }
 
-                                Box(
-                                    modifier = Modifier
-                                        .size(42.dp)
-                                        .bouncyClickable { showStoreDialog = true }
-                                        .clip(RoundedCornerShape(13.dp))
-                                        .background(
-                                            Brush.linearGradient(listOf(CasinoGoldLight, CasinoGold))
-                                        )
-                                        .goldShimmer(durationMillis = 2000, alpha = 0.35f),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = "+",
-                                        color = CasinoBackgroundDeep,
-                                        fontSize = 24.sp,
-                                        fontWeight = FontWeight.Black
+                                Spacer(modifier = Modifier.width(12.dp))
+
+                                GameCardArtwork(
+                                    type = CasinoArtType.BLACKJACK,
+                                    modifier = Modifier.size(92.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // 2x2 Visual Luxury Game Grid
+                    val rows = gridGames.chunked(2)
+                    rows.forEachIndexed { rIdx, pair ->
+                        LuxuryStaggeredEntrance(index = rIdx + 1) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                pair.forEach { item ->
+                                    ShowcaseTileCard(
+                                        item = item,
+                                        modifier = Modifier.weight(1f)
                                     )
                                 }
                             }
                         }
-
-                        Spacer(modifier = Modifier.height(14.dp))
-
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .bouncyClickable { showVipDialog = true }
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(Color.Black.copy(alpha = 0.32f))
-                                .border(1.dp, CasinoGold.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
-                                .padding(horizontal = 12.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = stringResource(R.string.vip_tier_label, profile.tier.badgeSymbol, profile.tier.title),
-                                color = CasinoGoldLight,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.ExtraBold
-                            )
-                            Text(
-                                text = stringResource(R.string.xp_arrow_format, profile.xp.toInt()),
-                                color = CasinoMuted,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold
-                            )
+                        if (rIdx < rows.lastIndex) {
+                            Spacer(modifier = Modifier.height(12.dp))
                         }
                     }
-                }
-                }
 
-                Spacer(modifier = Modifier.height(20.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.tables_header),
-                        color = Color.White.copy(alpha = 0.92f),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 1.5.sp
-                    )
-                    Text(
-                        text = stringResource(R.string.tables_active_count),
-                        color = CasinoEmeraldGlow,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 1.sp
-                    )
+                    Spacer(modifier = Modifier.height(14.dp))
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
-
-                // Responsive Grid: 1 column on phones, 2 columns on tablets/foldables
-                val rows = games.chunked(metrics.lobbyColumns)
-                rows.forEachIndexed { rowIndex, rowItems ->
-                    LuxuryStaggeredEntrance(index = rowIndex + 1) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(metrics.cardSpacing)
-                        ) {
-                            rowItems.forEach { item ->
-                                LuxuryGameCard(
-                                    item = item,
-                                    compact = metrics.isSmallPhone,
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
-                            if (rowItems.size < metrics.lobbyColumns) {
-                                Spacer(modifier = Modifier.weight(1f))
-                            }
-                        }
-                    }
-                    if (rowIndex < rows.lastIndex) {
-                        Spacer(modifier = Modifier.height(metrics.cardSpacing))
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
+                // Ergonomic Floating Glass Bottom Dock (right under thumb)
+                LuxuryBottomDock(items = dockItems)
             }
         }
     }
 }
 
 @Composable
-private fun GlassActionIconButton(
-    icon: String,
-    size: androidx.compose.ui.unit.Dp,
-    highlight: Boolean,
-    onClick: () -> Unit
-) {
-    val shape = RoundedCornerShape(12.dp)
-    Box(
-        modifier = Modifier
-            .size(size)
-            .bouncyClickable(onClick = onClick)
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(shape)
-                .background(CasinoGlassSurface)
-                .goldShimmer(enabled = highlight, durationMillis = 1900, alpha = 0.28f)
-                .border(
-                    width = if (highlight) 1.4.dp else 1.dp,
-                    color = if (highlight) CasinoGoldLight else CasinoGold.copy(alpha = 0.3f),
-                    shape = shape
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(icon, color = CasinoGoldLight, fontSize = 17.sp)
-        }
-
-        if (highlight) {
-            Box(
-                modifier = Modifier
-                    .size(9.dp)
-                    .align(Alignment.TopEnd)
-                    .clip(CircleShape)
-                    .background(CasinoEmeraldGlow)
-                    .border(1.dp, CasinoBackgroundDeep, CircleShape)
-            )
-        }
-    }
-}
-
-@Composable
-private fun LuxuryGameCard(
-    item: LobbyGameItem,
-    compact: Boolean,
+private fun ShowcaseTileCard(
+    item: ShowcaseGameItem,
     modifier: Modifier = Modifier
 ) {
     LuxuryGlassCard(
-        modifier = modifier,
-        cornerRadius = 18.dp,
+        modifier = modifier.height(166.dp),
+        cornerRadius = 22.dp,
         accentColor = item.accentColor,
         shimmer = item.shimmer,
         onClick = item.onClick
     ) {
-        Row(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = if (compact) 12.dp else 16.dp, vertical = if (compact) 12.dp else 15.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .fillMaxSize()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Box(
-                modifier = Modifier
-                    .size(if (compact) 44.dp else 50.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(
-                        Brush.radialGradient(
-                            colors = listOf(
-                                item.accentColor.copy(alpha = 0.30f),
-                                Color(0xCC060C0E)
-                            )
-                        )
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = item.accentColor.copy(alpha = 0.55f),
-                        shape = RoundedCornerShape(14.dp)
-                    ),
-                contentAlignment = Alignment.Center
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top
             ) {
-                Text(item.icon, color = CasinoGoldLight, fontSize = if (compact) 22.sp else 26.sp)
+                GameCardArtwork(
+                    type = item.artType,
+                    modifier = Modifier.size(58.dp)
+                )
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(item.accentColor)
+                )
             }
 
-            Spacer(modifier = Modifier.width(12.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
+            Column {
                 Text(
                     text = item.title,
                     color = Color.White,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = if (compact) 13.sp else 14.sp,
-                    letterSpacing = 0.5.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(3.dp))
                 Text(
                     text = item.subtitle,
                     color = CasinoMuted,
-                    fontSize = if (compact) 10.sp else 11.sp,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1,
+                    fontSize = 10.sp,
+                    lineHeight = 13.sp,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
-                )
-            }
-
-            Spacer(modifier = Modifier.width(6.dp))
-
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50))
-                    .background(item.accentColor.copy(alpha = 0.16f))
-                    .border(1.dp, item.accentColor.copy(alpha = 0.45f), RoundedCornerShape(50))
-                    .padding(horizontal = 9.dp, vertical = 5.dp)
-            ) {
-                Text(
-                    text = item.badge,
-                    color = CasinoGoldLight,
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 0.6.sp
                 )
             }
         }

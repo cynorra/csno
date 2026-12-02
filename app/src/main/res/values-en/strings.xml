@@ -16,6 +16,13 @@
     <string name="xp_arrow_format">%1$d XP  ›</string>
     <string name="tables_header">TABLE GAMES &amp; SLOTS</string>
     <string name="tables_active_count">5 TABLES LIVE</string>
+    <string name="featured_badge">FEATURED TABLE</string>
+    <string name="btn_play_now">Play Now</string>
+    <string name="dock_streak">Streak</string>
+    <string name="dock_wheel">Wheel</string>
+    <string name="dock_history">Ledger</string>
+    <string name="dock_vip">VIP</string>
+    <string name="dock_store">Store</string>
 
     <!-- Game Titles -->
     <string name="game_blackjack_title">BLACKJACK CLASSIC</string>

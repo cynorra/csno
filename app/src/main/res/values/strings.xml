@@ -16,6 +16,13 @@
     <string name="xp_arrow_format">%1$d XP  ›</string>
     <string name="tables_header">OYUN MASALARI &amp; MAKİNELER</string>
     <string name="tables_active_count">5 MASA AKTİF</string>
+    <string name="featured_badge">ÖNE ÇIKAN MASA</string>
+    <string name="btn_play_now">Hemen Oyna</string>
+    <string name="dock_streak">Seri</string>
+    <string name="dock_wheel">Çark</string>
+    <string name="dock_history">Kasa</string>
+    <string name="dock_vip">VIP</string>
+    <string name="dock_store">Mağaza</string>
 
     <!-- Oyun Başlıkları -->
     <string name="game_blackjack_title">BLACKJACK CLASSIC</string>
