@@ -22,6 +22,8 @@ object AppLocaleManager {
     @Volatile
     private var cachedLanguage: AppLanguage = AppLanguage.SYSTEM
 
+    fun currentLanguage(): AppLanguage = cachedLanguage
+
     fun getSavedLanguage(context: Context): AppLanguage {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val lang = AppLanguage.fromCode(prefs.getString(KEY_LANGUAGE, AppLanguage.SYSTEM.code))
@@ -77,7 +79,11 @@ object AppLocaleManager {
  * Automatically follows the active app/device Locale without requiring Android Context.
  */
 object L10n {
-    fun isTurkish(): Boolean = Locale.getDefault().language.equals("tr", ignoreCase = true)
+    fun isTurkish(): Boolean = when (AppLocaleManager.currentLanguage()) {
+        AppLanguage.TURKISH -> true
+        AppLanguage.ENGLISH -> false
+        AppLanguage.SYSTEM -> Locale.getDefault().language.equals("tr", ignoreCase = true)
+    }
 
     fun trEn(tr: String, en: String): String = if (isTurkish()) tr else en
 }
