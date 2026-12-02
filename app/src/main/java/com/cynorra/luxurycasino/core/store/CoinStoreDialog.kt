@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -29,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
+import com.cynorra.luxurycasino.core.ui.rememberResponsiveMetrics
 import com.cynorra.luxurycasino.core.ads.AdMobManager
 import com.cynorra.luxurycasino.ui.theme.CardRed
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
@@ -49,11 +51,14 @@ fun CoinStoreDialog(
     val context = LocalContext.current
     val activity = context as? Activity
 
+    val metrics = rememberResponsiveMetrics()
+    val maxDialogHeight = (metrics.screenHeightDp * 0.82f).dp.coerceIn(380.dp, 580.dp)
+
     Dialog(onDismissRequest = onDismiss) {
         LuxuryModalSurface(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(540.dp)
+                .heightIn(max = maxDialogHeight)
         ) {
             Column(
                 modifier = Modifier

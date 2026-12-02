@@ -431,24 +431,31 @@ fun LobbyScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // 2x2 Visual Luxury Game Grid
-                    val rows = gridGames.chunked(2)
+                    // Responsive Visual Luxury Game Grid (2x2 on phones, 4-across on wide tablets)
+                    val gridColumns = if (metrics.screenWidthDp >= 840) 4 else 2
+                    val tileHeight = when {
+                        metrics.isSmallPhone -> 148.dp
+                        metrics.isTablet -> 182.dp
+                        else -> 166.dp
+                    }
+                    val rows = gridGames.chunked(gridColumns)
                     rows.forEachIndexed { rIdx, pair ->
                         LuxuryStaggeredEntrance(index = rIdx + 1) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                horizontalArrangement = Arrangement.spacedBy(metrics.cardSpacing)
                             ) {
                                 pair.forEach { item ->
                                     ShowcaseTileCard(
                                         item = item,
+                                        tileHeight = tileHeight,
                                         modifier = Modifier.weight(1f)
                                     )
                                 }
                             }
                         }
                         if (rIdx < rows.lastIndex) {
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(metrics.cardSpacing))
                         }
                     }
 
@@ -465,10 +472,11 @@ fun LobbyScreen(
 @Composable
 private fun ShowcaseTileCard(
     item: ShowcaseGameItem,
+    tileHeight: androidx.compose.ui.unit.Dp,
     modifier: Modifier = Modifier
 ) {
     LuxuryGlassCard(
-        modifier = modifier.height(166.dp),
+        modifier = modifier.height(tileHeight),
         cornerRadius = 22.dp,
         accentColor = item.accentColor,
         shimmer = item.shimmer,

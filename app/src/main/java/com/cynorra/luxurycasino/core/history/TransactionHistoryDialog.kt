@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -32,6 +33,7 @@ import com.cynorra.luxurycasino.core.ui.BankrollSparklineChart
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.core.ui.bouncyClickable
 import com.cynorra.luxurycasino.core.ui.goldShimmer
+import com.cynorra.luxurycasino.core.ui.rememberResponsiveMetrics
 import com.cynorra.luxurycasino.ui.theme.CardRed
 import com.cynorra.luxurycasino.ui.theme.CasinoBackgroundDeep
 import com.cynorra.luxurycasino.ui.theme.CasinoEmeraldGlow
@@ -53,11 +55,14 @@ fun TransactionHistoryDialog(
         transactions.asReversed().map { it.resultingBalance }
     }
 
+    val metrics = rememberResponsiveMetrics()
+    val maxDialogHeight = (metrics.screenHeightDp * 0.80f).dp.coerceIn(360.dp, 560.dp)
+
     Dialog(onDismissRequest = onDismiss) {
         LuxuryModalSurface(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(540.dp),
+                .heightIn(max = maxDialogHeight),
             accentColor = CasinoGold
         ) {
             Column(

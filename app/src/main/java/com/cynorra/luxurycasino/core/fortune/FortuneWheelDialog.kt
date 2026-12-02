@@ -51,6 +51,7 @@ import kotlin.math.sin
 import androidx.compose.ui.res.stringResource
 import com.cynorra.luxurycasino.R
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
+import com.cynorra.luxurycasino.core.ui.rememberResponsiveMetrics
 
 @Composable
 fun FortuneWheelDialog(
@@ -128,15 +129,19 @@ fun FortuneWheelDialog(
 
             Spacer(modifier = Modifier.height(18.dp))
 
+            val metrics = rememberResponsiveMetrics()
+            val wheelContainerSize = if (metrics.isSmallPhone || metrics.screenHeightDp < 620) 190.dp else 236.dp
+            val wheelCanvasSize = wheelContainerSize - 10.dp
+
             // Çark Alanı
             Box(
-                modifier = Modifier.size(240.dp),
+                modifier = Modifier.size(wheelContainerSize),
                 contentAlignment = Alignment.Center
             ) {
                 // Dönen Çark
                 Canvas(
                     modifier = Modifier
-                        .size(230.dp)
+                        .size(wheelCanvasSize)
                         .rotate(animatedRotation)
                 ) {
                     val radius = size.minDimension / 2
