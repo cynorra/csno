@@ -76,6 +76,7 @@ import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoRoyalBlue
 import com.cynorra.luxurycasino.ui.theme.CasinoViolet
 import com.cynorra.luxurycasino.ui.theme.LocalCasinoPalette
+import com.cynorra.luxurycasino.ui.theme.LocalCasinoPalette
 
 private data class ShowcaseGameItem(
     val title: String,
