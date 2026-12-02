@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.core.ads.AdMobManager
 import com.cynorra.luxurycasino.ui.theme.CardRed
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
@@ -49,15 +50,17 @@ fun CoinStoreDialog(
     val activity = context as? Activity
 
     Dialog(onDismissRequest = onDismiss) {
-        Column(
+        LuxuryModalSurface(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(540.dp)
-                .background(CasinoSurface, RoundedCornerShape(22.dp))
-                .border(2.dp, CasinoGold, RoundedCornerShape(22.dp))
-                .padding(18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             Text(
                 text = stringResource(R.string.store_title),
                 color = CasinoGold,
@@ -225,6 +228,7 @@ fun CoinStoreDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = CasinoMuted)
             ) {
                 Text(stringResource(R.string.btn_close), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
             }
         }
     }

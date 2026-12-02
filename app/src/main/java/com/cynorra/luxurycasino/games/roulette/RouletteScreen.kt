@@ -69,7 +69,7 @@ fun RouletteScreen(
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = CasinoBackground
+        color = Color.Transparent
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(

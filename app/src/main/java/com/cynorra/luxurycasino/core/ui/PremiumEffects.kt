@@ -5,6 +5,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
@@ -30,6 +31,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -61,21 +64,29 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cynorra.luxurycasino.R
-import com.cynorra.luxurycasino.ui.theme.CasinoBackground
 import com.cynorra.luxurycasino.ui.theme.CasinoBackgroundDeep
 import com.cynorra.luxurycasino.ui.theme.CasinoEmeraldGlow
-import com.cynorra.luxurycasino.ui.theme.CasinoGlassSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
 import com.cynorra.luxurycasino.ui.theme.CasinoGoldDark
 import com.cynorra.luxurycasino.ui.theme.CasinoGoldLight
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
+import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
+private data class GoldMote(
+    val xFrac: Float,
+    val yOffset: Float,
+    val speed: Float,
+    val radius: Float,
+    val alpha: Float,
+    val isEmerald: Boolean
+)
+
 /**
- * 2027+ Ambient Luxury Aurora Background:
- * Living, slow-breathing emerald & champagne-gold radial mesh orbs over deep obsidian velvet.
+ * 2027+ Ambient Luxury Velvet & Floating Gold Dust Background:
+ * Deep obsidian-emerald radial spotlight, breathing aurora orbs, and drifting bokeh gold motes.
  */
 @Composable
 fun LuxuryAmbientBackground(
@@ -87,18 +98,46 @@ fun LuxuryAmbientBackground(
         initialValue = 0f,
         targetValue = (2f * PI).toFloat(),
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 16_000, easing = LinearEasing),
+            animation = tween(durationMillis = 14_000, easing = LinearEasing),
             repeatMode = RepeatMode.Restart
         ),
         label = "aurora_phase"
     )
+    val drift by infinite.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 18_000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "mote_drift"
+    )
+
+    val motes = remember {
+        List(26) { i ->
+            val seed = (i * 37 + 13) % 100
+            GoldMote(
+                xFrac = ((i * 29 + 7) % 96 + 2) / 100f,
+                yOffset = (seed % 100) / 100f,
+                speed = 0.55f + (i % 5) * 0.18f,
+                radius = 1.8f + (i % 4) * 1.15f,
+                alpha = 0.16f + (i % 4) * 0.08f,
+                isEmerald = i % 5 == 0
+            )
+        }
+    }
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    colors = listOf(CasinoBackgroundDeep, CasinoBackground, Color(0xFF071311))
+                    colors = listOf(
+                        Color(0xFF040A0D),
+                        Color(0xFF081415),
+                        Color(0xFF061A16),
+                        Color(0xFF030709)
+                    )
                 )
             )
     ) {
@@ -106,63 +145,134 @@ fun LuxuryAmbientBackground(
             val w = size.width
             val h = size.height
 
-            // Top-right champagne gold orb
+            // Top-right champagne gold spotlight
             val goldCenter = Offset(
-                x = w * (0.82f + 0.08f * cos(phase)),
-                y = h * (0.14f + 0.05f * sin(phase))
+                x = w * (0.84f + 0.08f * cos(phase)),
+                y = h * (0.11f + 0.04f * sin(phase))
             )
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        CasinoGold.copy(alpha = 0.16f),
-                        CasinoGoldDark.copy(alpha = 0.05f),
+                        CasinoGold.copy(alpha = 0.24f),
+                        CasinoGoldDark.copy(alpha = 0.08f),
                         Color.Transparent
                     ),
                     center = goldCenter,
-                    radius = w * 0.72f
+                    radius = w * 0.80f
                 ),
-                radius = w * 0.72f,
+                radius = w * 0.80f,
                 center = goldCenter
             )
 
-            // Mid-left emerald aurora orb
+            // Center-left velvet emerald aura
             val emeraldCenter = Offset(
-                x = w * (0.15f + 0.09f * sin(phase * 0.8f)),
-                y = h * (0.52f + 0.06f * cos(phase * 0.8f))
+                x = w * (0.12f + 0.09f * sin(phase * 0.8f)),
+                y = h * (0.48f + 0.06f * cos(phase * 0.8f))
             )
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        CasinoEmeraldGlow.copy(alpha = 0.14f),
-                        Color(0xFF0A3A2A).copy(alpha = 0.05f),
+                        CasinoEmeraldGlow.copy(alpha = 0.22f),
+                        Color(0xFF0A4733).copy(alpha = 0.09f),
                         Color.Transparent
                     ),
                     center = emeraldCenter,
-                    radius = w * 0.82f
+                    radius = w * 0.88f
                 ),
-                radius = w * 0.82f,
+                radius = w * 0.88f,
                 center = emeraldCenter
             )
 
-            // Bottom champagne glow
+            // Bottom champagne velvet glow
             val bottomCenter = Offset(
-                x = w * (0.55f + 0.1f * cos(phase * 1.2f)),
-                y = h * 0.92f
+                x = w * (0.60f + 0.12f * cos(phase * 1.1f)),
+                y = h * 0.90f
             )
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        CasinoGoldLight.copy(alpha = 0.10f),
+                        CasinoGoldLight.copy(alpha = 0.16f),
                         Color.Transparent
                     ),
                     center = bottomCenter,
-                    radius = w * 0.65f
+                    radius = w * 0.72f
                 ),
-                radius = w * 0.65f,
+                radius = w * 0.72f,
                 center = bottomCenter
             )
+
+            // Floating golden dust motes
+            motes.forEach { m ->
+                val progress = (m.yOffset - drift * m.speed + 2f) % 1f
+                val sway = sin((phase + m.yOffset * 6.28f).toDouble()).toFloat() * 14f
+                val cx = w * m.xFrac + sway
+                val cy = h * progress
+                val twinkle = 0.55f + 0.45f * sin((phase * 2f + m.xFrac * 12f).toDouble()).toFloat()
+                val baseColor = if (m.isEmerald) CasinoEmeraldGlow else CasinoGoldLight
+                val a = (m.alpha * twinkle).coerceIn(0.04f, 0.55f)
+                drawCircle(
+                    color = baseColor.copy(alpha = a * 0.35f),
+                    radius = m.radius * 2.8f,
+                    center = Offset(cx, cy)
+                )
+                drawCircle(
+                    color = baseColor.copy(alpha = a),
+                    radius = m.radius,
+                    center = Offset(cx, cy)
+                )
+            }
         }
 
+        content()
+    }
+}
+
+/**
+ * Staggered spring entrance animation for cards & list items.
+ */
+@Composable
+fun LuxuryStaggeredEntrance(
+    index: Int,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay((index * 55L).coerceAtMost(350L))
+        visible = true
+    }
+
+    val alpha by animateFloatAsState(
+        targetValue = if (visible) 1f else 0f,
+        animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
+        label = "stagger_alpha"
+    )
+    val offsetY by animateDpAsState(
+        targetValue = if (visible) 0.dp else 22.dp,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        ),
+        label = "stagger_offset"
+    )
+    val scale by animateFloatAsState(
+        targetValue = if (visible) 1f else 0.95f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        ),
+        label = "stagger_scale"
+    )
+
+    Box(
+        modifier = modifier
+            .offset(y = offsetY)
+            .graphicsLayer {
+                this.alpha = alpha
+                scaleX = scale
+                scaleY = scale
+            }
+    ) {
         content()
     }
 }
@@ -172,7 +282,7 @@ fun LuxuryAmbientBackground(
  */
 fun Modifier.bouncyClickable(
     enabled: Boolean = true,
-    pressedScale: Float = 0.96f,
+    pressedScale: Float = 0.95f,
     onClick: () -> Unit
 ): Modifier = composed {
     var isPressed by remember { mutableStateOf(false) }
@@ -211,12 +321,12 @@ fun Modifier.bouncyClickable(
 }
 
 /**
- * Diagonal metallic champagne-gold shimmer sweep (Shimmer / Cult UI style).
+ * Diagonal metallic champagne-gold shimmer sweep.
  */
 fun Modifier.goldShimmer(
     enabled: Boolean = true,
-    durationMillis: Int = 2600,
-    alpha: Float = 0.22f
+    durationMillis: Int = 2500,
+    alpha: Float = 0.24f
 ): Modifier = composed {
     if (!enabled) return@composed this
     val transition = rememberInfiniteTransition(label = "gold_shimmer")
@@ -239,19 +349,20 @@ fun Modifier.goldShimmer(
             colors = listOf(
                 Color.Transparent,
                 CasinoGoldLight.copy(alpha = alpha),
-                Color.White.copy(alpha = alpha * 0.8f),
+                Color.White.copy(alpha = alpha * 0.85f),
                 CasinoGold.copy(alpha = alpha * 0.6f),
                 Color.Transparent
             ),
-            start = Offset(startX - width * 0.35f, 0f),
-            end = Offset(startX + width * 0.35f, height)
+            start = Offset(startX - width * 0.32f, 0f),
+            end = Offset(startX + width * 0.32f, height)
         )
         drawRect(brush = brush)
     }
 }
 
 /**
- * Frosted glassmorphic luxury card with directional specular gold border.
+ * Luminous frosted glassmorphic luxury card with rich directional accent glow,
+ * top specular glass reflection, and spring-physics press.
  */
 @Composable
 fun LuxuryGlassCard(
@@ -265,34 +376,121 @@ fun LuxuryGlassCard(
     val shape = RoundedCornerShape(cornerRadius)
     val baseModifier = modifier
         .let { if (onClick != null) it.bouncyClickable(onClick = onClick) else it }
+        .shadow(
+            elevation = 10.dp,
+            shape = shape,
+            ambientColor = accentColor.copy(alpha = 0.35f),
+            spotColor = accentColor.copy(alpha = 0.45f)
+        )
         .clip(shape)
         .background(
             Brush.linearGradient(
                 colors = listOf(
-                    CasinoGlassSurface,
-                    accentColor.copy(alpha = 0.08f),
-                    Color(0xE60B1214)
+                    accentColor.copy(alpha = 0.20f),
+                    Color(0xE8101C20),
+                    Color(0xF20A1215),
+                    accentColor.copy(alpha = 0.10f)
                 )
             )
         )
-        .goldShimmer(enabled = shimmer, alpha = 0.16f)
+        .goldShimmer(enabled = shimmer, alpha = 0.20f)
         .border(
-            width = 1.dp,
+            width = 1.25.dp,
             brush = Brush.linearGradient(
                 colors = listOf(
-                    accentColor.copy(alpha = 0.65f),
-                    Color.White.copy(alpha = 0.14f),
-                    accentColor.copy(alpha = 0.25f)
+                    accentColor.copy(alpha = 0.85f),
+                    Color.White.copy(alpha = 0.22f),
+                    accentColor.copy(alpha = 0.30f)
                 )
             ),
             shape = shape
         )
 
-    Box(modifier = baseModifier, content = content)
+    Box(modifier = baseModifier) {
+        // Subtle top glass specular reflection edge
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.5.dp)
+                .align(Alignment.TopCenter)
+                .background(
+                    Brush.horizontalGradient(
+                        colors = listOf(
+                            Color.Transparent,
+                            Color.White.copy(alpha = 0.42f),
+                            accentColor.copy(alpha = 0.65f),
+                            Color.Transparent
+                        )
+                    )
+                )
+        )
+        content()
+    }
 }
 
 /**
- * Smooth rolling integer counter for coins/balance with subtle gold glow.
+ * 3D-feel brushed metallic champagne-gold CTA button with top gloss highlight and spring press.
+ */
+@Composable
+fun LuxuryMetallicButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    shimmer: Boolean = true,
+    height: Dp = 48.dp
+) {
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(height)
+            .bouncyClickable(enabled = enabled, onClick = onClick)
+            .shadow(
+                elevation = if (enabled) 10.dp else 0.dp,
+                shape = shape,
+                ambientColor = CasinoGold.copy(alpha = 0.45f),
+                spotColor = CasinoGoldLight.copy(alpha = 0.55f)
+            )
+            .clip(shape)
+            .background(
+                if (enabled) {
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            CasinoGoldLight,
+                            CasinoGold,
+                            Color(0xFFC59D45)
+                        )
+                    )
+                } else {
+                    Brush.verticalGradient(listOf(Color(0xFF2B3538), Color(0xFF1D2426)))
+                }
+            )
+            .goldShimmer(enabled = enabled && shimmer, durationMillis = 2200, alpha = 0.32f)
+            .border(
+                width = 1.dp,
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = if (enabled) 0.7f else 0.12f),
+                        Color.Transparent
+                    )
+                ),
+                shape = shape
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            color = if (enabled) CasinoBackgroundDeep else Color.Gray,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Black,
+            letterSpacing = 1.3.sp
+        )
+    }
+}
+
+/**
+ * Smooth rolling integer counter for coins/balance.
  */
 @Composable
 fun AnimatedCoinCounter(
@@ -322,7 +520,8 @@ fun AnimatedCoinCounter(
 }
 
 /**
- * Spring-animated Luxury Popup Surface with top gold specular highlight bar.
+ * Spring-animated Luxury Popup Surface with radial obsidian-emerald velvet depth,
+ * luminous gold rim, and top specular spotlight beam.
  */
 @Composable
 fun LuxuryModalSurface(
@@ -336,7 +535,7 @@ fun LuxuryModalSurface(
     AnimatedVisibility(
         visible = visible,
         enter = scaleIn(
-            initialScale = 0.88f,
+            initialScale = 0.84f,
             animationSpec = spring(
                 dampingRatio = Spring.DampingRatioMediumBouncy,
                 stiffness = Spring.StiffnessMediumLow
@@ -344,43 +543,51 @@ fun LuxuryModalSurface(
         ) + fadeIn(animationSpec = tween(220))
     ) {
         val metrics = rememberResponsiveMetrics()
-        val shape = RoundedCornerShape(24.dp)
+        val shape = RoundedCornerShape(26.dp)
         Box(
             modifier = modifier
                 .widthIn(max = metrics.dialogMaxWidth)
+                .shadow(
+                    elevation = 24.dp,
+                    shape = shape,
+                    ambientColor = accentColor.copy(alpha = 0.35f),
+                    spotColor = accentColor.copy(alpha = 0.5f)
+                )
                 .clip(shape)
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xF5131E21),
-                            Color(0xFA0B1114)
+                            Color(0xFA142426),
+                            Color(0xFC0C1619),
+                            Color(0xFF070D0F)
                         )
                     )
                 )
                 .border(
-                    width = 1.25.dp,
+                    width = 1.5.dp,
                     brush = Brush.linearGradient(
                         colors = listOf(
-                            accentColor.copy(alpha = 0.85f),
-                            Color.White.copy(alpha = 0.18f),
-                            accentColor.copy(alpha = 0.35f)
+                            CasinoGoldLight.copy(alpha = 0.92f),
+                            accentColor.copy(alpha = 0.55f),
+                            Color.White.copy(alpha = 0.16f),
+                            accentColor.copy(alpha = 0.50f)
                         )
                     ),
                     shape = shape
                 )
         ) {
-            // Subtle top specular highlight bar
+            // Top ambient light beam
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(2.dp)
+                    .height(2.5.dp)
                     .align(Alignment.TopCenter)
                     .background(
                         Brush.horizontalGradient(
                             colors = listOf(
                                 Color.Transparent,
                                 accentColor.copy(alpha = 0.9f),
-                                Color.White.copy(alpha = 0.7f),
+                                Color.White.copy(alpha = 0.85f),
                                 accentColor.copy(alpha = 0.9f),
                                 Color.Transparent
                             )
@@ -393,8 +600,7 @@ fun LuxuryModalSurface(
 }
 
 /**
- * Native GPU-accelerated Bankroll Sparkline Chart (inspired by MPAndroidChart / WilliamChart).
- * Visualizes balance progression with a glowing champagne-gold curve and emerald/gold area fill.
+ * Native GPU-accelerated Bankroll Sparkline Chart.
  */
 @Composable
 fun BankrollSparklineChart(
@@ -412,8 +618,8 @@ fun BankrollSparklineChart(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xAA091012))
-            .border(1.dp, lineColor.copy(alpha = 0.25f), RoundedCornerShape(16.dp))
+            .background(Color(0xBB071012))
+            .border(1.dp, lineColor.copy(alpha = 0.30f), RoundedCornerShape(16.dp))
             .padding(12.dp)
     ) {
         Row(
@@ -460,7 +666,6 @@ fun BankrollSparklineChart(
                 )
             }
 
-            // Subtle horizontal grid lines
             for (g in 0..2) {
                 val gy = padY + (usableH * g / 2f)
                 drawLine(
@@ -492,30 +697,27 @@ fun BankrollSparklineChart(
                 path = fillPath,
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        lineColor.copy(alpha = 0.34f),
-                        CasinoEmeraldGlow.copy(alpha = 0.08f),
+                        lineColor.copy(alpha = 0.36f),
+                        CasinoEmeraldGlow.copy(alpha = 0.10f),
                         Color.Transparent
                     )
                 )
             )
 
-            // Outer glow stroke
             drawPath(
                 path = linePath,
-                color = lineColor.copy(alpha = 0.25f),
+                color = lineColor.copy(alpha = 0.28f),
                 style = Stroke(width = 7f, cap = StrokeCap.Round, join = StrokeJoin.Round)
             )
 
-            // Crisp metallic stroke
             drawPath(
                 path = linePath,
                 brush = Brush.horizontalGradient(listOf(CasinoEmeraldGlow, lineColor, CasinoGoldLight)),
                 style = Stroke(width = 3f, cap = StrokeCap.Round, join = StrokeJoin.Round)
             )
 
-            // Latest balance glowing dot
             val last = points.last()
-            drawCircle(color = CasinoGoldLight.copy(alpha = 0.3f), radius = 10f, center = last)
+            drawCircle(color = CasinoGoldLight.copy(alpha = 0.35f), radius = 10f, center = last)
             drawCircle(color = Color.White, radius = 4.5f, center = last)
         }
     }

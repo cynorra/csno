@@ -32,6 +32,7 @@ import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
 import androidx.compose.ui.res.stringResource
 import com.cynorra.luxurycasino.R
+import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 
 @Composable
 fun DailyStreakDialog(
@@ -42,14 +43,13 @@ fun DailyStreakDialog(
     val activeReward = StreakRewardsTable.firstOrNull { it.day == streakState.currentDay } ?: StreakRewardsTable[0]
 
     Dialog(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(CasinoSurface, RoundedCornerShape(22.dp))
-                .border(2.dp, CasinoGold, RoundedCornerShape(22.dp))
-                .padding(18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        LuxuryModalSurface(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             Text(
                 text = stringResource(R.string.streak_title),
                 color = CasinoGold,
@@ -134,6 +134,7 @@ fun DailyStreakDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = CasinoMuted)
             ) {
                 Text(stringResource(R.string.btn_close), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
             }
         }
     }

@@ -50,6 +50,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 import androidx.compose.ui.res.stringResource
 import com.cynorra.luxurycasino.R
+import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 
 @Composable
 fun FortuneWheelDialog(
@@ -103,14 +104,13 @@ fun FortuneWheelDialog(
     }
 
     Dialog(onDismissRequest = { if (!isSpinning) onDismiss() }) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(CasinoSurface, RoundedCornerShape(22.dp))
-                .border(2.dp, CasinoGold, RoundedCornerShape(22.dp))
-                .padding(18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        LuxuryModalSurface(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             Text(
                 text = stringResource(R.string.wheel_title),
                 color = CasinoGold,
@@ -265,6 +265,7 @@ fun FortuneWheelDialog(
                 ) {
                     Text(stringResource(R.string.btn_close), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
+            }
             }
         }
     }

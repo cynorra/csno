@@ -45,6 +45,7 @@ import com.cynorra.luxurycasino.core.streak.DailyStreakDialog
 import com.cynorra.luxurycasino.core.ui.AnimatedCoinCounter
 import com.cynorra.luxurycasino.core.ui.LuxuryAmbientBackground
 import com.cynorra.luxurycasino.core.ui.LuxuryGlassCard
+import com.cynorra.luxurycasino.core.ui.LuxuryStaggeredEntrance
 import com.cynorra.luxurycasino.core.ui.ResponsiveScreenContainer
 import com.cynorra.luxurycasino.core.ui.bouncyClickable
 import com.cynorra.luxurycasino.core.ui.goldShimmer
@@ -280,6 +281,7 @@ fun LobbyScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // Hero Vault Balance & VIP Card
+                LuxuryStaggeredEntrance(index = 0) {
                 LuxuryGlassCard(
                     modifier = Modifier.fillMaxWidth(),
                     cornerRadius = 22.dp,
@@ -386,6 +388,7 @@ fun LobbyScreen(
                         }
                     }
                 }
+                }
 
                 Spacer(modifier = Modifier.height(20.dp))
 
@@ -415,19 +418,21 @@ fun LobbyScreen(
                 // Responsive Grid: 1 column on phones, 2 columns on tablets/foldables
                 val rows = games.chunked(metrics.lobbyColumns)
                 rows.forEachIndexed { rowIndex, rowItems ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(metrics.cardSpacing)
-                    ) {
-                        rowItems.forEach { item ->
-                            LuxuryGameCard(
-                                item = item,
-                                compact = metrics.isSmallPhone,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                        if (rowItems.size < metrics.lobbyColumns) {
-                            Spacer(modifier = Modifier.weight(1f))
+                    LuxuryStaggeredEntrance(index = rowIndex + 1) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(metrics.cardSpacing)
+                        ) {
+                            rowItems.forEach { item ->
+                                LuxuryGameCard(
+                                    item = item,
+                                    compact = metrics.isSmallPhone,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                            if (rowItems.size < metrics.lobbyColumns) {
+                                Spacer(modifier = Modifier.weight(1f))
+                            }
                         }
                     }
                     if (rowIndex < rows.lastIndex) {

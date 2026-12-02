@@ -36,6 +36,7 @@ import androidx.compose.ui.window.Dialog
 import com.cynorra.luxurycasino.R
 import com.cynorra.luxurycasino.core.i18n.AppLanguage
 import com.cynorra.luxurycasino.core.i18n.AppLocaleManager
+import com.cynorra.luxurycasino.core.ui.LuxuryMetallicButton
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.core.ui.bouncyClickable
 import com.cynorra.luxurycasino.ui.theme.CasinoBackgroundDeep
@@ -232,23 +233,11 @@ fun SettingsDialog(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                Button(
+                LuxuryMetallicButton(
+                    text = stringResource(R.string.btn_save),
                     onClick = onDismiss,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(44.dp),
-                    shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = CasinoGold,
-                        contentColor = Color.Black
-                    )
-                ) {
-                    Text(
-                        stringResource(R.string.btn_save),
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 12.sp
-                    )
-                }
+                    height = 46.dp
+                )
             }
         }
     }
