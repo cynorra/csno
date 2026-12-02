@@ -414,8 +414,9 @@ fun LobbyScreen(
                                     LuxuryMetallicButton(
                                         text = stringResource(R.string.btn_play_now),
                                         onClick = onNavigateToBlackjack,
-                                        height = 38.dp,
-                                        modifier = Modifier.width(142.dp)
+                                        height = 40.dp,
+                                        cornerRadius = 50.dp,
+                                        modifier = Modifier.width(136.dp)
                                     )
                                 }
 

@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.cynorra.luxurycasino.R
 import com.cynorra.luxurycasino.core.ui.BankrollSparklineChart
+import com.cynorra.luxurycasino.core.ui.LuxuryMetallicButton
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.core.ui.bouncyClickable
 import com.cynorra.luxurycasino.core.ui.goldShimmer
@@ -173,24 +174,11 @@ fun TransactionHistoryDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(44.dp)
-                        .bouncyClickable(onClick = onDismiss)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Brush.horizontalGradient(listOf(CasinoGold, CasinoGoldLight, CasinoGold)))
-                        .goldShimmer(durationMillis = 2400, alpha = 0.25f),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(R.string.btn_close),
-                        color = CasinoBackgroundDeep,
-                        fontWeight = FontWeight.Black,
-                        fontSize = 13.sp,
-                        letterSpacing = 1.2.sp
-                    )
-                }
+                LuxuryMetallicButton(
+                    text = stringResource(R.string.btn_close),
+                    onClick = onDismiss,
+                    height = 44.dp
+                )
             }
         }
     }

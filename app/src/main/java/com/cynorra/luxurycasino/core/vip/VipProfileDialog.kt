@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.cynorra.luxurycasino.core.ui.LuxuryMetallicButton
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
 import com.cynorra.luxurycasino.ui.theme.CasinoMuted
@@ -165,19 +166,11 @@ fun VipProfileDialog(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            Button(
+            LuxuryMetallicButton(
+                text = stringResource(R.string.btn_close),
                 onClick = onDismiss,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(44.dp),
-                shape = RoundedCornerShape(10.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = CasinoGold,
-                    contentColor = Color.Black
-                )
-            ) {
-                Text(stringResource(R.string.btn_close), fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
-            }
+                height = 44.dp
+            )
             }
         }
     }

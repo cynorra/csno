@@ -429,7 +429,8 @@ fun LuxuryGlassCard(
 }
 
 /**
- * 3D-feel brushed metallic champagne-gold CTA button with top gloss highlight and spring press.
+ * Clean, modern 2027 luxury primary CTA button with crisp champagne-gold fill,
+ * subtle top rim highlight, and spring-physics press (zero muddy gradients or text washout).
  */
 @Composable
 fun LuxuryMetallicButton(
@@ -437,54 +438,83 @@ fun LuxuryMetallicButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shimmer: Boolean = true,
-    height: Dp = 48.dp
+    shimmer: Boolean = false,
+    height: Dp = 48.dp,
+    cornerRadius: Dp = 14.dp
 ) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(cornerRadius)
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
-            .bouncyClickable(enabled = enabled, onClick = onClick)
-            .shadow(
-                elevation = if (enabled) 10.dp else 0.dp,
-                shape = shape,
-                ambientColor = CasinoGold.copy(alpha = 0.45f),
-                spotColor = CasinoGoldLight.copy(alpha = 0.55f)
-            )
+            .bouncyClickable(enabled = enabled, pressedScale = 0.97f, onClick = onClick)
             .clip(shape)
             .background(
                 if (enabled) {
                     Brush.verticalGradient(
                         colors = listOf(
-                            CasinoGoldLight,
-                            CasinoGold,
-                            Color(0xFFC59D45)
+                            Color(0xFFEBD089),
+                            Color(0xFFD8B056)
                         )
                     )
                 } else {
-                    Brush.verticalGradient(listOf(Color(0xFF2B3538), Color(0xFF1D2426)))
+                    Brush.verticalGradient(listOf(Color(0xFF232D30), Color(0xFF1A2225)))
                 }
             )
-            .goldShimmer(enabled = enabled && shimmer, durationMillis = 2200, alpha = 0.32f)
+            .goldShimmer(enabled = enabled && shimmer, durationMillis = 2800, alpha = 0.14f)
             .border(
                 width = 1.dp,
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        Color.White.copy(alpha = if (enabled) 0.7f else 0.12f),
-                        Color.Transparent
-                    )
-                ),
+                color = if (enabled) Color(0x66FFF4D2) else Color.White.copy(alpha = 0.08f),
                 shape = shape
             ),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
-            color = if (enabled) CasinoBackgroundDeep else Color.Gray,
+            color = if (enabled) Color(0xFF0A0F10) else Color(0xFF6B787B),
             fontSize = 13.sp,
-            fontWeight = FontWeight.Black,
-            letterSpacing = 1.3.sp
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.4.sp,
+            maxLines = 1
+        )
+    }
+}
+
+/**
+ * Sleek frosted-glass secondary button for dismiss/cancel/secondary actions.
+ */
+@Composable
+fun LuxurySecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    height: Dp = 44.dp,
+    cornerRadius: Dp = 14.dp,
+    accentColor: Color = CasinoGold
+) {
+    val shape = RoundedCornerShape(cornerRadius)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(height)
+            .bouncyClickable(enabled = enabled, pressedScale = 0.97f, onClick = onClick)
+            .clip(shape)
+            .background(Color(0xCC121E21))
+            .border(
+                width = 1.dp,
+                color = if (enabled) accentColor.copy(alpha = 0.35f) else Color.White.copy(alpha = 0.08f),
+                shape = shape
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            color = if (enabled) Color.White.copy(alpha = 0.92f) else Color(0xFF6B787B),
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.3.sp,
+            maxLines = 1
         )
     }
 }

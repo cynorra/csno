@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.cynorra.luxurycasino.R
+import com.cynorra.luxurycasino.core.ui.LuxuryMetallicButton
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoGold
 
@@ -58,23 +59,11 @@ fun ResponsibleGamingDialog(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                Button(
+                LuxuryMetallicButton(
+                    text = stringResource(R.string.responsible_accept),
                     onClick = onDismiss,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(44.dp),
-                    shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = CasinoGold,
-                        contentColor = Color.Black
-                    )
-                ) {
-                    Text(
-                        stringResource(R.string.responsible_accept),
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 12.sp
-                    )
-                }
+                    height = 46.dp
+                )
             }
         }
     }
