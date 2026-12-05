@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Play Console çok dilli mağaza listesi CSV üretici (Luxury Casino).
+"""Play Console çok dilli mağaza listesi CSV üretici (Vegas Slots & Blackjack).
 Çalıştır: python scripts/store-listing/generate.py  ->  assets/store-listing/google_play_all.csv
 Kurallar: UTF-8 BOM'suz, CRLF, Title<=30, Short<=80, Full<=4000 (Unicode code point), en-US zorunlu, İbranice iw-IL.
 """

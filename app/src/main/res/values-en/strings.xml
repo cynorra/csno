@@ -1,6 +1,6 @@
 <resources>
     <!-- App & Lobby -->
-    <string name="app_name">Luxury Casino</string>
+    <string name="app_name">Vegas Slots</string>
     <string name="lobby_title">LUXURY CASINO</string>
     <string name="lobby_subtitle">VIP GAMING LOUNGE</string>
     <string name="balance_label">TOTAL BALANCE</string>
@@ -49,7 +49,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_badge">5 CLASSIC TABLES</string>
-    <string name="onboarding_page1_title">Luxury Casino Lounge</string>
+    <string name="onboarding_page1_title">Vegas Slots Lounge</string>
     <string name="onboarding_page1_sub">Blackjack 21, European Roulette, Texas Hold\'em Poker, 777 Slots, and Vegas Solitaire in one VIP lounge.</string>
     <string name="onboarding_page2_badge">VIP &amp; FORTUNE WHEEL</string>
     <string name="onboarding_page2_title">Daily Rewards &amp; Streaks</string>
@@ -122,7 +122,7 @@
     <string name="settings_responsible_gaming">Responsible Gaming &amp; Legal Notice</string>
     <string name="settings_reset_wallet">Reset Balance to 25,000</string>
     <string name="responsible_title">RESPONSIBLE GAMING NOTICE</string>
-    <string name="responsible_body">• Luxury Casino is a virtual simulation game created strictly for entertainment.\n\n• Virtual chips and rewards have no monetary or real-world value and cannot be exchanged for cash.\n\n• Practice or success in social casino games does not imply future success at real-money gambling.\n\n• Intended for an adult audience (18+).</string>
+    <string name="responsible_body">• Vegas Slots is a virtual simulation game created strictly for entertainment.\n\n• Virtual chips and rewards have no monetary or real-world value and cannot be exchanged for cash.\n\n• Practice or success in social casino games does not imply future success at real-money gambling.\n\n• Intended for an adult audience (18+).</string>
     <string name="responsible_accept">I UNDERSTAND &amp; AGREE</string>
 
     <!-- Blackjack -->

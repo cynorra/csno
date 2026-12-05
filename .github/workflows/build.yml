@@ -1,4 +1,4 @@
-name: Luxury Casino CI/CD Pipeline
+name: Vegas Slots & Blackjack CI/CD Pipeline
 
 on:
   push:

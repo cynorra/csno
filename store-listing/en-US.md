@@ -6,11 +6,11 @@
 
 ## 1. App Title (Max 30 Characters)
 ```text
-Luxury Casino: Poker & Slots
+Vegas Slots & Blackjack
 ```
 *(28/30 characters — Distinct app identity + natural descriptor. No comma-separated keyword stuffing, no promotional claims like "Free" or "Best", and no punctuation spam.)*
 
-**Launcher Name (`app_name`):** `Luxury Casino`
+**Launcher Name (`app_name`):** `Vegas Slots`
 
 ---
 
@@ -24,7 +24,7 @@ Play Blackjack, European Roulette, Texas Hold'em Poker, 777 Slots & Solitaire
 
 ## 3. Full Description (Policy-Compliant ASO + AEO + SEO + GEO)
 ```text
-Luxury Casino brings five classic table and card games — Blackjack, European Roulette, Texas Hold'em Poker, 777 Slots, and Vegas Solitaire — into a single Android app played exclusively with virtual chips.
+Vegas Slots & Blackjack brings five classic table and card games — Blackjack, European Roulette, Texas Hold'em Poker, 777 Slots, and Vegas Solitaire — into a single Android app played exclusively with virtual chips.
 
 Enjoy classic table pacing, realistic chip animations, and local progression without real-money risk.
 
@@ -46,10 +46,10 @@ PROGRESSION & FEATURES
 
 FREQUENTLY ASKED QUESTIONS
 
-What games are included in Luxury Casino?
-Luxury Casino includes five classic games in one app: Blackjack (21), European Roulette, Texas Hold'em Poker, 777 Slots, and Vegas Solitaire.
+What games are included in Vegas Slots & Blackjack?
+Vegas Slots & Blackjack includes five classic games in one app: Blackjack (21), European Roulette, Texas Hold'em Poker, 777 Slots, and Vegas Solitaire.
 
-Does Luxury Casino involve real money or cash prizes?
+Does Vegas Slots & Blackjack involve real money or cash prizes?
 No. All games use virtual chips for entertainment only. No real money is wagered, and no real money or physical prizes can be won.
 
 Are my virtual chips and progress saved?

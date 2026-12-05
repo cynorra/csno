@@ -1,6 +1,6 @@
 <resources>
     <!-- Uygulama & Lobi -->
-    <string name="app_name">Luxury Casino</string>
+    <string name="app_name">Vegas Slots</string>
     <string name="lobby_title">LUXURY CASINO</string>
     <string name="lobby_subtitle">VIP OYUN SALONU</string>
     <string name="balance_label">KASA BAKİYENİZ</string>
@@ -49,7 +49,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_badge">5 KLASİK MASA</string>
-    <string name="onboarding_page1_title">Lüks Casino Salonu</string>
+    <string name="onboarding_page1_title">Vegas Slots Salonu</string>
     <string name="onboarding_page1_sub">Blackjack, Avrupa Ruleti, Texas Hold\'em Poker, 777 Slot ve Vegas Solitaire tek bir VIP salonda.</string>
     <string name="onboarding_page2_badge">VIP &amp; ŞANS ÇARKI</string>
     <string name="onboarding_page2_title">Günlük Ödüller &amp; Seri</string>
@@ -122,7 +122,7 @@
     <string name="settings_responsible_gaming">Sorumlu Oyun &amp; Yasal Uyarı</string>
     <string name="settings_reset_wallet">Bakiyeyi 25.000\'e Sıfırla</string>
     <string name="responsible_title">SORUMLU OYUN BİLGİLENDİRMESİ</string>
-    <string name="responsible_body">• Luxury Casino yalnızca eğlence ve simülasyon amaçlı geliştirilmiş sanal bir oyundur.\n\n• Oyundaki jetonların ve ödüllerin hiçbir maddi veya gerçek para karşılığı bulunmamaktadır. Jetonlar nakde çevrilemez veya satılamaz.\n\n• Bu oyunda elde edilen başarılar veya deneyimler, gerçek paralı kumar veya bahis ortamlarında gelecekteki bir başarıyı temsil etmez.\n\n• 18 yaş ve üzeri yetişkin kullanıcı kitlesi hedeflenmiştir.</string>
+    <string name="responsible_body">• Vegas Slots yalnızca eğlence ve simülasyon amaçlı geliştirilmiş sanal bir oyundur.\n\n• Oyundaki jetonların ve ödüllerin hiçbir maddi veya gerçek para karşılığı bulunmamaktadır. Jetonlar nakde çevrilemez veya satılamaz.\n\n• Bu oyunda elde edilen başarılar veya deneyimler, gerçek paralı kumar veya bahis ortamlarında gelecekteki bir başarıyı temsil etmez.\n\n• 18 yaş ve üzeri yetişkin kullanıcı kitlesi hedeflenmiştir.</string>
     <string name="responsible_accept">ANLADIM VE ONAYLIYORUM</string>
 
     <!-- Blackjack -->

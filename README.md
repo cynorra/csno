@@ -1,10 +1,10 @@
-# Luxury Casino — Blackjack, Poker, Roulette & Slots
+# Vegas Slots & Blackjack — Blackjack, Poker, Roulette & Slots
 
-**Luxury Casino** (by **Cynorra**), Kotlin ve Jetpack Compose ile geliştirilmiş; Blackjack, Avrupa Ruleti, Texas Hold'em Poker, VIP 777 Slot ve Vegas Solitaire olmak üzere 5 klasik masa ve kart oyununu tek çatı altında sunan modern bir Android casino oyunudur.
+**Vegas Slots & Blackjack** (by **Cynorra**), Kotlin ve Jetpack Compose ile geliştirilmiş; Blackjack, Avrupa Ruleti, Texas Hold'em Poker, VIP 777 Slot ve Vegas Solitaire olmak üzere 5 klasik masa ve kart oyununu tek çatı altında sunan modern bir Android casino oyunudur.
 
 - **Paket Adı:** `com.cynorra.luxurycasino`
-- **Ana Ekran Adı:** `Luxury Casino`
-- **Google Play Başlığı (Politika Uyumlu ASO/GEO):** `Luxury Casino: Poker & Slot` (TR, 27/30 krk) / `Luxury Casino: Poker & Slots` (EN, 28/30 krk)
+- **Ana Ekran Adı:** `Vegas Slots`
+- **Google Play Başlığı (Politika Uyumlu ASO/GEO):** `Vegas Slots & Blackjack` (TR, 27/30 krk) / `Vegas Slots & Blackjack` (EN, 28/30 krk)
 - **Mağaza Metinleri (AEO/SEO/GEO):** `store-listing/tr-TR.md` ve `store-listing/en-US.md`
 
 ## Özellikler

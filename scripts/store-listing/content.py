@@ -9,7 +9,7 @@ L = {}
 L["en-US"] = [
  "Vegas Slots & Blackjack",
  "Free slots, blackjack, roulette & poker. Virtual chips only, no real money.",
- "Luxury Casino is a free casino games app with 777 slots, blackjack, European roulette, Texas Hold'em poker and Vegas solitaire. Play for fun with virtual chips: no real money, no real gambling, no cash prizes.",
+ "Vegas Slots & Blackjack is a free casino games app with 777 slots, blackjack, European roulette, Texas Hold'em poker and Vegas solitaire. Play for fun with virtual chips: no real money, no real gambling, no cash prizes.",
  "GAMES",
  "777 Slots: 5 paylines, free spins bonus, auto-spin",
  "Blackjack: double down, split, insurance, 3:2 payout",
@@ -32,7 +32,7 @@ L["en-US"] = [
 L["tr-TR"] = [
  "Vegas Slot ve Blackjack",
  "Ücretsiz slot, blackjack, rulet ve poker. Sanal jeton, gerçek para yok.",
- "Luxury Casino; 777 slot, blackjack, Avrupa ruleti, Texas Hold'em poker ve Vegas solitaire içeren ücretsiz bir casino oyunları uygulamasıdır. Sanal jetonlarla eğlence için oynarsın: gerçek para, gerçek kumar ve nakit ödül yoktur.",
+ "Vegas Slots & Blackjack; 777 slot, blackjack, Avrupa ruleti, Texas Hold'em poker ve Vegas solitaire içeren ücretsiz bir casino oyunları uygulamasıdır. Sanal jetonlarla eğlence için oynarsın: gerçek para, gerçek kumar ve nakit ödül yoktur.",
  "OYUNLAR",
  "777 Slot: 5 kazanç çizgisi, bedava çevirme bonusu, otomatik çevirme",
  "Blackjack: double, split, sigorta, 3:2 ödeme",
@@ -55,7 +55,7 @@ L["tr-TR"] = [
 L["de-DE"] = [
  None,
  "Gratis Slots, Blackjack, Roulette & Poker. Virtuelle Chips, kein echtes Geld.",
- "Luxury Casino ist eine kostenlose Casino-App mit 777-Slots, Blackjack, Europäischem Roulette, Texas Hold'em Poker und Vegas-Solitaire. Du spielst nur zum Spaß mit virtuellen Chips: kein echtes Geld, kein Glücksspiel, keine Geldpreise.",
+ "Vegas Slots & Blackjack ist eine kostenlose Casino-App mit 777-Slots, Blackjack, Europäischem Roulette, Texas Hold'em Poker und Vegas-Solitaire. Du spielst nur zum Spaß mit virtuellen Chips: kein echtes Geld, kein Glücksspiel, keine Geldpreise.",
  "SPIELE",
  "777 Slots: 5 Gewinnlinien, Freispiel-Bonus, Autospin",
  "Blackjack: Verdoppeln, Splitten, Versicherung, 3:2-Auszahlung",
@@ -78,7 +78,7 @@ L["de-DE"] = [
 L["fr-FR"] = [
  None,
  "Machines à sous, blackjack, roulette, poker gratuits. Jetons 100 % virtuels.",
- "Luxury Casino est une application gratuite de jeux de casino : machines à sous 777, blackjack, roulette européenne, poker Texas Hold'em et solitaire Vegas. Jouez pour le plaisir avec des jetons virtuels : pas d'argent réel, pas de vrais paris, pas de gains en espèces.",
+ "Vegas Slots & Blackjack est une application gratuite de jeux de casino : machines à sous 777, blackjack, roulette européenne, poker Texas Hold'em et solitaire Vegas. Jouez pour le plaisir avec des jetons virtuels : pas d'argent réel, pas de vrais paris, pas de gains en espèces.",
  "JEUX",
  "Machines à sous 777 : 5 lignes, tours gratuits, rotation automatique",
  "Blackjack : doubler, partager, assurance, paiement 3:2",
@@ -101,7 +101,7 @@ L["fr-FR"] = [
 L["es-ES"] = [
  "Vegas Slots y Blackjack",
  "Tragaperras, blackjack, ruleta y póker gratis. Fichas virtuales, sin dinero.",
- "Luxury Casino es una app gratuita de juegos de casino con tragaperras 777, blackjack, ruleta europea, póker Texas Hold'em y solitario Vegas. Juega por diversión con fichas virtuales: sin dinero real, sin apuestas reales y sin premios en efectivo.",
+ "Vegas Slots & Blackjack es una app gratuita de juegos de casino con tragaperras 777, blackjack, ruleta europea, póker Texas Hold'em y solitario Vegas. Juega por diversión con fichas virtuales: sin dinero real, sin apuestas reales y sin premios en efectivo.",
  "JUEGOS",
  "Tragaperras 777: 5 líneas, giros gratis, giro automático",
  "Blackjack: doblar, dividir, seguro, pago 3:2",
@@ -124,7 +124,7 @@ L["es-ES"] = [
 L["it-IT"] = [
  "Vegas Slots e Blackjack",
  "Slot, blackjack, roulette e poker gratis. Fiches virtuali, niente soldi veri.",
- "Luxury Casino è un'app gratuita di giochi da casinò con slot 777, blackjack, roulette europea, poker Texas Hold'em e solitario Vegas. Gioca per divertirti con fiches virtuali: nessun denaro reale, nessun vero gioco d'azzardo, nessun premio in denaro.",
+ "Vegas Slots & Blackjack è un'app gratuita di giochi da casinò con slot 777, blackjack, roulette europea, poker Texas Hold'em e solitario Vegas. Gioca per divertirti con fiches virtuali: nessun denaro reale, nessun vero gioco d'azzardo, nessun premio in denaro.",
  "GIOCHI",
  "Slot 777: 5 linee di pagamento, giri gratis, giro automatico",
  "Blackjack: raddoppia, dividi, assicurazione, pagamento 3:2",
@@ -147,7 +147,7 @@ L["it-IT"] = [
 L["pt-BR"] = [
  "Vegas Slots e Blackjack",
  "Caça-níqueis, blackjack, roleta e pôquer grátis. Fichas virtuais, sem dinheiro.",
- "Luxury Casino é um app gratuito de jogos de cassino com caça-níqueis 777, blackjack, roleta europeia, pôquer Texas Hold'em e paciência Vegas. Jogue por diversão com fichas virtuais: sem dinheiro real, sem apostas de verdade e sem prêmios em dinheiro.",
+ "Vegas Slots & Blackjack é um app gratuito de jogos de cassino com caça-níqueis 777, blackjack, roleta europeia, pôquer Texas Hold'em e paciência Vegas. Jogue por diversão com fichas virtuais: sem dinheiro real, sem apostas de verdade e sem prêmios em dinheiro.",
  "JOGOS",
  "Caça-níqueis 777: 5 linhas, rodadas grátis, giro automático",
  "Blackjack: dobrar, dividir, seguro, pagamento 3:2",
@@ -170,7 +170,7 @@ L["pt-BR"] = [
 L["nl-NL"] = [
  None,
  "Gratis gokkasten, blackjack, roulette en poker. Virtuele fiches, geen echt geld.",
- "Luxury Casino is een gratis casinospel-app met 777-gokkasten, blackjack, Europese roulette, Texas Hold'em poker en Vegas-patience. Speel voor je plezier met virtuele fiches: geen echt geld, geen echt gokken, geen geldprijzen.",
+ "Vegas Slots & Blackjack is een gratis casinospel-app met 777-gokkasten, blackjack, Europese roulette, Texas Hold'em poker en Vegas-patience. Speel voor je plezier met virtuele fiches: geen echt geld, geen echt gokken, geen geldprijzen.",
  "SPELLEN",
  "777-gokkasten: 5 winlijnen, gratis spins, automatisch draaien",
  "Blackjack: verdubbelen, splitsen, verzekering, 3:2-uitbetaling",
@@ -193,7 +193,7 @@ L["nl-NL"] = [
 L["pl-PL"] = [
  "Vegas Sloty i Blackjack",
  "Darmowe sloty, blackjack, ruletka, poker. Tylko wirtualne żetony, bez pieniędzy.",
- "Luxury Casino to darmowa aplikacja z grami kasynowymi: slotami 777, blackjackiem, ruletką europejską, pokerem Texas Hold'em i pasjansem Vegas. Graj dla zabawy wirtualnymi żetonami: bez prawdziwych pieniędzy, bez hazardu i bez nagród pieniężnych.",
+ "Vegas Slots & Blackjack to darmowa aplikacja z grami kasynowymi: slotami 777, blackjackiem, ruletką europejską, pokerem Texas Hold'em i pasjansem Vegas. Graj dla zabawy wirtualnymi żetonami: bez prawdziwych pieniędzy, bez hazardu i bez nagród pieniężnych.",
  "GRY",
  "Sloty 777: 5 linii wygrywających, darmowe spiny, automatyczne spiny",
  "Blackjack: podwojenie, split, ubezpieczenie, wypłata 3:2",
@@ -216,7 +216,7 @@ L["pl-PL"] = [
 L["ru-RU"] = [
  "Слоты и Блэкджек Вегас",
  "Бесплатные слоты, блэкджек, рулетка, покер. Виртуальные фишки, без денег.",
- "Luxury Casino — бесплатное приложение с играми казино: слоты 777, блэкджек, европейская рулетка, техасский холдем и пасьянс Вегас. Играйте ради удовольствия на виртуальные фишки: без реальных денег, без настоящих азартных игр и денежных призов.",
+ "Vegas Slots & Blackjack — бесплатное приложение с играми казино: слоты 777, блэкджек, европейская рулетка, техасский холдем и пасьянс Вегас. Играйте ради удовольствия на виртуальные фишки: без реальных денег, без настоящих азартных игр и денежных призов.",
  "ИГРЫ",
  "Слоты 777: 5 линий выплат, бонусные фриспины, автоспин",
  "Блэкджек: удвоение, сплит, страховка, выплата 3:2",
@@ -239,7 +239,7 @@ L["ru-RU"] = [
 L["uk"] = [
  "Слоти та Блекджек Вегас",
  "Безкоштовні слоти, блекджек, рулетка, покер. Віртуальні фішки, без грошей.",
- "Luxury Casino — безкоштовний застосунок з іграми казино: слоти 777, блекджек, європейська рулетка, техаський холдем та пасьянс Вегас. Грайте для розваги на віртуальні фішки: без реальних грошей, без справжніх азартних ігор і грошових призів.",
+ "Vegas Slots & Blackjack — безкоштовний застосунок з іграми казино: слоти 777, блекджек, європейська рулетка, техаський холдем та пасьянс Вегас. Грайте для розваги на віртуальні фішки: без реальних грошей, без справжніх азартних ігор і грошових призів.",
  "ІГРИ",
  "Слоти 777: 5 ліній виплат, бонусні фріспіни, автоспін",
  "Блекджек: подвоєння, спліт, страхування, виплата 3:2",
@@ -262,7 +262,7 @@ L["uk"] = [
 L["ar"] = [
  "سلوتس وبلاك جاك فيغاس",
  "سلوتس وبلاك جاك وروليت وبوكر مجانًا. فيشات افتراضية بلا نقود حقيقية.",
- "Luxury Casino تطبيق مجاني لألعاب الكازينو يضم سلوتس 777 وبلاك جاك وروليت أوروبية وبوكر تكساس هولدم وسوليتير فيغاس. العب للمتعة بفيشات افتراضية: لا نقود حقيقية ولا قمار حقيقي ولا جوائز نقدية.",
+ "Vegas Slots & Blackjack تطبيق مجاني لألعاب الكازينو يضم سلوتس 777 وبلاك جاك وروليت أوروبية وبوكر تكساس هولدم وسوليتير فيغاس. العب للمتعة بفيشات افتراضية: لا نقود حقيقية ولا قمار حقيقي ولا جوائز نقدية.",
  "الألعاب",
  "سلوتس 777: 5 خطوط دفع ولفات مجانية ولف تلقائي",
  "بلاك جاك: مضاعفة وتقسيم وتأمين ودفع 3:2",
@@ -285,7 +285,7 @@ L["ar"] = [
 L["fa"] = [
  "اسلات و بلک‌جک وگاس",
  "اسلات، بلک‌جک، رولت و پوکر رایگان. ژتون مجازی، بدون پول واقعی.",
- "Luxury Casino یک برنامهٔ رایگان بازی‌های کازینو با اسلات ۷۷۷، بلک‌جک، رولت اروپایی، پوکر تگزاس هولدم و سالیتر وگاس است. برای سرگرمی با ژتون مجازی بازی کنید: بدون پول واقعی، بدون قمار واقعی و بدون جایزهٔ نقدی.",
+ "Vegas Slots & Blackjack یک برنامهٔ رایگان بازی‌های کازینو با اسلات ۷۷۷، بلک‌جک، رولت اروپایی، پوکر تگزاس هولدم و سالیتر وگاس است. برای سرگرمی با ژتون مجازی بازی کنید: بدون پول واقعی، بدون قمار واقعی و بدون جایزهٔ نقدی.",
  "بازی‌ها",
  "اسلات ۷۷۷: ۵ خط برد، چرخش رایگان، چرخش خودکار",
  "بلک‌جک: دابل، اسپلیت، بیمه، پرداخت ۳ به ۲",
@@ -308,7 +308,7 @@ L["fa"] = [
 L["hi-IN"] = [
  "वेगास स्लॉट्स और ब्लैकजैक",
  "मुफ़्त स्लॉट, ब्लैकजैक, रूलेट और पोकर। वर्चुअल चिप्स, असली पैसा नहीं।",
- "Luxury Casino एक मुफ़्त कैसीनो गेम ऐप है जिसमें 777 स्लॉट, ब्लैकजैक, यूरोपियन रूलेट, टेक्सास होल्डम पोकर और वेगास सॉलिटेयर हैं। वर्चुअल चिप्स से मनोरंजन के लिए खेलें: असली पैसा नहीं, असली जुआ नहीं, नकद इनाम नहीं।",
+ "Vegas Slots & Blackjack एक मुफ़्त कैसीनो गेम ऐप है जिसमें 777 स्लॉट, ब्लैकजैक, यूरोपियन रूलेट, टेक्सास होल्डम पोकर और वेगास सॉलिटेयर हैं। वर्चुअल चिप्स से मनोरंजन के लिए खेलें: असली पैसा नहीं, असली जुआ नहीं, नकद इनाम नहीं।",
  "गेम",
  "777 स्लॉट: 5 पेलाइन, फ्री स्पिन बोनस, ऑटो-स्पिन",
  "ब्लैकजैक: डबल, स्प्लिट, इंश्योरेंस, 3:2 भुगतान",
@@ -331,7 +331,7 @@ L["hi-IN"] = [
 L["id"] = [
  "Slot Vegas & Blackjack",
  "Slot, blackjack, roulette & poker gratis. Chip virtual, tanpa uang asli.",
- "Luxury Casino adalah aplikasi game kasino gratis dengan slot 777, blackjack, roulette Eropa, poker Texas Hold'em, dan solitaire Vegas. Mainkan untuk hiburan dengan chip virtual: tanpa uang asli, tanpa judi sungguhan, tanpa hadiah uang tunai.",
+ "Vegas Slots & Blackjack adalah aplikasi game kasino gratis dengan slot 777, blackjack, roulette Eropa, poker Texas Hold'em, dan solitaire Vegas. Mainkan untuk hiburan dengan chip virtual: tanpa uang asli, tanpa judi sungguhan, tanpa hadiah uang tunai.",
  "GAME",
  "Slot 777: 5 garis bayar, bonus putaran gratis, putar otomatis",
  "Blackjack: double down, split, asuransi, bayaran 3:2",
@@ -354,7 +354,7 @@ L["id"] = [
 L["ms"] = [
  "Slot Vegas & Blackjack",
  "Slot, blackjack, rolet & poker percuma. Cip maya, tanpa wang sebenar.",
- "Luxury Casino ialah aplikasi permainan kasino percuma dengan slot 777, blackjack, rolet Eropah, poker Texas Hold'em dan solitaire Vegas. Main untuk hiburan dengan cip maya: tiada wang sebenar, tiada judi sebenar, tiada hadiah tunai.",
+ "Vegas Slots & Blackjack ialah aplikasi permainan kasino percuma dengan slot 777, blackjack, rolet Eropah, poker Texas Hold'em dan solitaire Vegas. Main untuk hiburan dengan cip maya: tiada wang sebenar, tiada judi sebenar, tiada hadiah tunai.",
  "PERMAINAN",
  "Slot 777: 5 garis bayaran, bonus pusingan percuma, pusingan auto",
  "Blackjack: double down, split, insurans, bayaran 3:2",
@@ -377,7 +377,7 @@ L["ms"] = [
 L["vi"] = [
  "Slot Vegas & Blackjack",
  "Slot, blackjack, roulette, poker miễn phí. Chip ảo, không dùng tiền thật.",
- "Luxury Casino là ứng dụng game casino miễn phí với slot 777, blackjack, roulette châu Âu, poker Texas Hold'em và solitaire Vegas. Chơi giải trí bằng chip ảo: không tiền thật, không cờ bạc thật, không giải thưởng tiền mặt.",
+ "Vegas Slots & Blackjack là ứng dụng game casino miễn phí với slot 777, blackjack, roulette châu Âu, poker Texas Hold'em và solitaire Vegas. Chơi giải trí bằng chip ảo: không tiền thật, không cờ bạc thật, không giải thưởng tiền mặt.",
  "TRÒ CHƠI",
  "Slot 777: 5 dòng thưởng, vòng quay miễn phí, quay tự động",
  "Blackjack: gấp đôi, tách bài, bảo hiểm, trả thưởng 3:2",
@@ -400,7 +400,7 @@ L["vi"] = [
 L["th"] = [
  "สล็อตเวกัสและแบล็คแจ็ค",
  "สล็อต แบล็คแจ็ค รูเล็ต โป๊กเกอร์ฟรี ชิปเสมือน ไม่ใช้เงินจริง",
- "Luxury Casino เป็นแอปเกมคาสิโนฟรี มีสล็อต 777 แบล็คแจ็ค รูเล็ตยุโรป เท็กซัสโฮลเอ็มโป๊กเกอร์ และโซลิแทร์เวกัส เล่นเพื่อความสนุกด้วยชิปเสมือน ไม่ใช้เงินจริง ไม่ใช่การพนันจริง และไม่มีรางวัลเป็นเงินสด",
+ "Vegas Slots & Blackjack เป็นแอปเกมคาสิโนฟรี มีสล็อต 777 แบล็คแจ็ค รูเล็ตยุโรป เท็กซัสโฮลเอ็มโป๊กเกอร์ และโซลิแทร์เวกัส เล่นเพื่อความสนุกด้วยชิปเสมือน ไม่ใช้เงินจริง ไม่ใช่การพนันจริง และไม่มีรางวัลเป็นเงินสด",
  "เกม",
  "สล็อต 777: 5 เพย์ไลน์ โบนัสฟรีสปิน หมุนอัตโนมัติ",
  "แบล็คแจ็ค: ดับเบิล แยกไพ่ ประกัน จ่าย 3:2",
@@ -423,7 +423,7 @@ L["th"] = [
 L["ja-JP"] = [
  "ベガス スロット＆ブラックジャック",
  "無料のスロット、ブラックジャック、ルーレット、ポーカー。仮想チップで本物のお金は使いません。",
- "Luxury Casinoは、777スロット、ブラックジャック、ヨーロピアンルーレット、テキサスホールデムポーカー、ベガスソリティアを収録した無料のカジノゲームアプリです。仮想チップで楽しむゲームで、本物のお金も、実際のギャンブルも、現金の賞品もありません。",
+ "Vegas Slots & Blackjackは、777スロット、ブラックジャック、ヨーロピアンルーレット、テキサスホールデムポーカー、ベガスソリティアを収録した無料のカジノゲームアプリです。仮想チップで楽しむゲームで、本物のお金も、実際のギャンブルも、現金の賞品もありません。",
  "ゲーム",
  "777スロット：5ペイライン、フリースピンボーナス、オートスピン",
  "ブラックジャック：ダブルダウン、スプリット、インシュランス、3:2配当",
@@ -446,7 +446,7 @@ L["ja-JP"] = [
 L["ko-KR"] = [
  "베가스 슬롯 & 블랙잭",
  "무료 슬롯, 블랙잭, 룰렛, 포커. 가상 칩만 사용하며 실제 돈은 없습니다.",
- "Luxury Casino는 777 슬롯, 블랙잭, 유러피안 룰렛, 텍사스 홀덤 포커, 베가스 솔리테어가 담긴 무료 카지노 게임 앱입니다. 가상 칩으로 즐기는 게임이며 실제 돈, 실제 도박, 현금 상품은 없습니다.",
+ "Vegas Slots & Blackjack는 777 슬롯, 블랙잭, 유러피안 룰렛, 텍사스 홀덤 포커, 베가스 솔리테어가 담긴 무료 카지노 게임 앱입니다. 가상 칩으로 즐기는 게임이며 실제 돈, 실제 도박, 현금 상품은 없습니다.",
  "게임",
  "777 슬롯: 5개 페이라인, 프리 스핀 보너스, 자동 스핀",
  "블랙잭: 더블다운, 스플릿, 인슈어런스, 3:2 배당",
@@ -469,7 +469,7 @@ L["ko-KR"] = [
 L["zh-CN"] = [
  "拉斯维加斯老虎机与21点",
  "免费老虎机、21点、轮盘和扑克。使用虚拟筹码，不涉及真钱。",
- "Luxury Casino 是一款免费的赌场游戏应用，包含777老虎机、21点、欧式轮盘、德州扑克和拉斯维加斯纸牌接龙。使用虚拟筹码娱乐游玩：没有真钱、没有真实赌博、没有现金奖励。",
+ "Vegas Slots & Blackjack 是一款免费的赌场游戏应用，包含777老虎机、21点、欧式轮盘、德州扑克和拉斯维加斯纸牌接龙。使用虚拟筹码娱乐游玩：没有真钱、没有真实赌博、没有现金奖励。",
  "游戏",
  "777老虎机：5条支付线、免费旋转奖励、自动旋转",
  "21点：加倍、分牌、保险、3:2赔付",
@@ -492,7 +492,7 @@ L["zh-CN"] = [
 L["zh-TW"] = [
  "拉斯維加斯老虎機與21點",
  "免費老虎機、21點、輪盤和撲克。使用虛擬籌碼，不涉及真錢。",
- "Luxury Casino 是一款免費的賭場遊戲應用程式，包含777老虎機、21點、歐式輪盤、德州撲克和拉斯維加斯接龍。使用虛擬籌碼娛樂遊玩：沒有真錢、沒有真實賭博、沒有現金獎勵。",
+ "Vegas Slots & Blackjack 是一款免費的賭場遊戲應用程式，包含777老虎機、21點、歐式輪盤、德州撲克和拉斯維加斯接龍。使用虛擬籌碼娛樂遊玩：沒有真錢、沒有真實賭博、沒有現金獎勵。",
  "遊戲",
  "777老虎機：5條支付線、免費旋轉獎勵、自動旋轉",
  "21點：加倍、分牌、保險、3:2賠付",
@@ -515,7 +515,7 @@ L["zh-TW"] = [
 L["sv-SE"] = [
  None,
  "Gratis slots, blackjack, roulette, poker. Virtuella marker, inga riktiga pengar.",
- "Luxury Casino är en gratis casinospelsapp med 777-slots, blackjack, europeisk roulette, Texas Hold'em-poker och Vegas-patiens. Spela för nöjes skull med virtuella marker: inga riktiga pengar, inget riktigt spelande och inga kontantvinster.",
+ "Vegas Slots & Blackjack är en gratis casinospelsapp med 777-slots, blackjack, europeisk roulette, Texas Hold'em-poker och Vegas-patiens. Spela för nöjes skull med virtuella marker: inga riktiga pengar, inget riktigt spelande och inga kontantvinster.",
  "SPEL",
  "777-slots: 5 vinstlinjer, gratissnurrar, autosnurr",
  "Blackjack: dubblera, dela, försäkring, 3:2-utbetalning",
@@ -538,7 +538,7 @@ L["sv-SE"] = [
 L["da-DK"] = [
  None,
  "Gratis slots, blackjack, roulette, poker. Kun virtuelle jetoner, ingen penge.",
- "Luxury Casino er en gratis casinospil-app med 777-spillemaskiner, blackjack, europæisk roulette, Texas Hold'em-poker og Vegas-kabale. Spil for sjov med virtuelle jetoner: ingen rigtige penge, ingen rigtig gambling og ingen kontantpræmier.",
+ "Vegas Slots & Blackjack er en gratis casinospil-app med 777-spillemaskiner, blackjack, europæisk roulette, Texas Hold'em-poker og Vegas-kabale. Spil for sjov med virtuelle jetoner: ingen rigtige penge, ingen rigtig gambling og ingen kontantpræmier.",
  "SPIL",
  "777-spillemaskiner: 5 gevinstlinjer, gratis spins, autospin",
  "Blackjack: fordobl, split, forsikring, 3:2-udbetaling",
@@ -561,7 +561,7 @@ L["da-DK"] = [
 L["no-NO"] = [
  None,
  "Gratis spilleautomater, blackjack, rulett og poker. Kun virtuelle sjetonger.",
- "Luxury Casino er en gratis casinospill-app med 777-spilleautomater, blackjack, europeisk rulett, Texas Hold'em-poker og Vegas-kabal. Spill for moro skyld med virtuelle sjetonger: ingen ekte penger, ingen ekte gambling og ingen kontantpremier.",
+ "Vegas Slots & Blackjack er en gratis casinospill-app med 777-spilleautomater, blackjack, europeisk rulett, Texas Hold'em-poker og Vegas-kabal. Spill for moro skyld med virtuelle sjetonger: ingen ekte penger, ingen ekte gambling og ingen kontantpremier.",
  "SPILL",
  "777-spilleautomater: 5 gevinstlinjer, gratisspinn, autospinn",
  "Blackjack: doble, splitte, forsikring, 3:2-utbetaling",
@@ -584,7 +584,7 @@ L["no-NO"] = [
 L["fi-FI"] = [
  None,
  "Ilmaiset kolikkopelit, blackjack, ruletti ja pokeri. Virtuaaliset pelimerkit.",
- "Luxury Casino on ilmainen kasinopelisovellus, jossa on 777-kolikkopelit, blackjack, eurooppalainen ruletti, Texas Hold'em -pokeri ja Vegas-pasianssi. Pelaa huvin vuoksi virtuaalisilla pelimerkeillä: ei oikeaa rahaa, ei oikeaa uhkapeliä eikä rahapalkintoja.",
+ "Vegas Slots & Blackjack on ilmainen kasinopelisovellus, jossa on 777-kolikkopelit, blackjack, eurooppalainen ruletti, Texas Hold'em -pokeri ja Vegas-pasianssi. Pelaa huvin vuoksi virtuaalisilla pelimerkeillä: ei oikeaa rahaa, ei oikeaa uhkapeliä eikä rahapalkintoja.",
  "PELIT",
  "777-kolikkopeli: 5 voittolinjaa, ilmaiskierrokset, automaattikierros",
  "Blackjack: tuplaus, jako, vakuutus, 3:2-voitto",
@@ -607,7 +607,7 @@ L["fi-FI"] = [
 L["cs-CZ"] = [
  "Vegas Sloty a Blackjack",
  "Automaty, blackjack, ruleta, poker zdarma. Virtuální žetony, žádné peníze.",
- "Luxury Casino je bezplatná aplikace s hrami kasina: automaty 777, blackjack, evropská ruleta, Texas Hold'em poker a vegasský solitér. Hrajte pro zábavu s virtuálními žetony: žádné skutečné peníze, žádný skutečný hazard, žádné peněžní výhry.",
+ "Vegas Slots & Blackjack je bezplatná aplikace s hrami kasina: automaty 777, blackjack, evropská ruleta, Texas Hold'em poker a vegasský solitér. Hrajte pro zábavu s virtuálními žetony: žádné skutečné peníze, žádný skutečný hazard, žádné peněžní výhry.",
  "HRY",
  "Automaty 777: 5 výherních linií, bonus zdarma točení, automatické točení",
  "Blackjack: zdvojení, split, pojištění, výplata 3:2",
@@ -630,7 +630,7 @@ L["cs-CZ"] = [
 L["hu-HU"] = [
  "Vegas Nyerőgép és Blackjack",
  "Ingyenes nyerőgép, blackjack, rulett, póker. Virtuális zsetonok, pénz nélkül.",
- "A Luxury Casino ingyenes kaszinójáték-alkalmazás 777 nyerőgéppel, blackjackkel, európai rulettel, Texas Hold'em pókerrel és Vegas pasziánsszal. Játssz szórakozásból virtuális zsetonokkal: nincs valódi pénz, nincs valódi szerencsejáték és nincsenek készpénznyeremények.",
+ "A Vegas Slots & Blackjack ingyenes kaszinójáték-alkalmazás 777 nyerőgéppel, blackjackkel, európai rulettel, Texas Hold'em pókerrel és Vegas pasziánsszal. Játssz szórakozásból virtuális zsetonokkal: nincs valódi pénz, nincs valódi szerencsejáték és nincsenek készpénznyeremények.",
  "JÁTÉKOK",
  "777 nyerőgép: 5 nyerővonal, ingyenes pörgetés bónusz, automata pörgetés",
  "Blackjack: duplázás, osztás, biztosítás, 3:2 kifizetés",
@@ -653,7 +653,7 @@ L["hu-HU"] = [
 L["ro"] = [
  "Sloturi Vegas și Blackjack",
  "Sloturi, blackjack, ruletă și poker gratuite. Jetoane virtuale, fără bani reali.",
- "Luxury Casino este o aplicație gratuită cu jocuri de cazino: sloturi 777, blackjack, ruletă europeană, poker Texas Hold'em și solitaire Vegas. Joacă pentru distracție cu jetoane virtuale: fără bani reali, fără jocuri de noroc reale, fără premii în numerar.",
+ "Vegas Slots & Blackjack este o aplicație gratuită cu jocuri de cazino: sloturi 777, blackjack, ruletă europeană, poker Texas Hold'em și solitaire Vegas. Joacă pentru distracție cu jetoane virtuale: fără bani reali, fără jocuri de noroc reale, fără premii în numerar.",
  "JOCURI",
  "Sloturi 777: 5 linii de câștig, rotiri gratuite bonus, rotire automată",
  "Blackjack: dublare, split, asigurare, plată 3:2",
@@ -676,7 +676,7 @@ L["ro"] = [
 L["el-GR"] = [
  None,
  "Δωρεάν slots, blackjack, ρουλέτα, πόκερ. Εικονικές μάρκες, χωρίς χρήματα.",
- "Το Luxury Casino είναι δωρεάν εφαρμογή παιχνιδιών καζίνο με slots 777, blackjack, ευρωπαϊκή ρουλέτα, πόκερ Texas Hold'em και σόλιταιρ Vegas. Παίξε για διασκέδαση με εικονικές μάρκες: χωρίς πραγματικά χρήματα, χωρίς πραγματικό τζόγο, χωρίς χρηματικά έπαθλα.",
+ "Το Vegas Slots & Blackjack είναι δωρεάν εφαρμογή παιχνιδιών καζίνο με slots 777, blackjack, ευρωπαϊκή ρουλέτα, πόκερ Texas Hold'em και σόλιταιρ Vegas. Παίξε για διασκέδαση με εικονικές μάρκες: χωρίς πραγματικά χρήματα, χωρίς πραγματικό τζόγο, χωρίς χρηματικά έπαθλα.",
  "ΠΑΙΧΝΙΔΙΑ",
  "Slots 777: 5 γραμμές πληρωμής, δωρεάν περιστροφές, αυτόματη περιστροφή",
  "Blackjack: διπλασιασμός, split, ασφάλεια, πληρωμή 3:2",
@@ -699,7 +699,7 @@ L["el-GR"] = [
 L["bg"] = [
  "Слотове и Блекджек Вегас",
  "Безплатни слотове, блекджек, рулетка и покер. Виртуални чипове, без реални пари.",
- "Luxury Casino е безплатно приложение с казино игри: слотове 777, блекджек, европейска рулетка, тексаски холдем покер и пасианс Вегас. Играйте за забавление с виртуални чипове: без реални пари, без истински хазарт и без парични награди.",
+ "Vegas Slots & Blackjack е безплатно приложение с казино игри: слотове 777, блекджек, европейска рулетка, тексаски холдем покер и пасианс Вегас. Играйте за забавление с виртуални чипове: без реални пари, без истински хазарт и без парични награди.",
  "ИГРИ",
  "Слотове 777: 5 печеливши линии, безплатни завъртания, автоматично завъртане",
  "Блекджек: удвояване, сплит, застраховка, изплащане 3:2",
@@ -722,7 +722,7 @@ L["bg"] = [
 L["iw-IL"] = [
  "סלוטס וגאס ובלאק ג'ק",
  "סלוטים, בלאק ג'ק, רולטה ופוקר בחינם. צ'יפים וירטואליים, בלי כסף אמיתי.",
- "Luxury Casino היא אפליקציית משחקי קזינו חינמית עם סלוטים 777, בלאק ג'ק, רולטה אירופית, פוקר טקסס הולדם וסוליטר וגאס. משחקים בשביל הכיף עם צ'יפים וירטואליים: בלי כסף אמיתי, בלי הימורים אמיתיים ובלי פרסים במזומן.",
+ "Vegas Slots & Blackjack היא אפליקציית משחקי קזינו חינמית עם סלוטים 777, בלאק ג'ק, רולטה אירופית, פוקר טקסס הולדם וסוליטר וגאס. משחקים בשביל הכיף עם צ'יפים וירטואליים: בלי כסף אמיתי, בלי הימורים אמיתיים ובלי פרסים במזומן.",
  "משחקים",
  "סלוטים 777: 5 קווי רווח, בונוס סיבובים חינם, סיבוב אוטומטי",
  "בלאק ג'ק: הכפלה, פיצול, ביטוח, תשלום 3:2",
@@ -745,7 +745,7 @@ L["iw-IL"] = [
 L["fil"] = [
  None,
  "Libreng slots, blackjack, roulette at poker. Virtual chips, walang totoong pera.",
- "Ang Luxury Casino ay libreng casino games app na may 777 slots, blackjack, European roulette, Texas Hold'em poker at Vegas solitaire. Maglaro para sa kasiyahan gamit ang virtual chips: walang totoong pera, walang totoong sugal, walang cash prize.",
+ "Ang Vegas Slots & Blackjack ay libreng casino games app na may 777 slots, blackjack, European roulette, Texas Hold'em poker at Vegas solitaire. Maglaro para sa kasiyahan gamit ang virtual chips: walang totoong pera, walang totoong sugal, walang cash prize.",
  "MGA LARO",
  "777 Slots: 5 paylines, free spins bonus, auto-spin",
  "Blackjack: double down, split, insurance, 3:2 payout",
@@ -768,7 +768,7 @@ L["fil"] = [
 L["bn-BD"] = [
  "ভেগাস স্লট ও ব্ল্যাকজ্যাক",
  "বিনামূল্যে স্লট, ব্ল্যাকজ্যাক, রুলেট ও পোকার। ভার্চুয়াল চিপ, আসল টাকা নয়।",
- "Luxury Casino একটি বিনামূল্যের ক্যাসিনো গেম অ্যাপ, যেখানে আছে ৭৭৭ স্লট, ব্ল্যাকজ্যাক, ইউরোপিয়ান রুলেট, টেক্সাস হোল্ডেম পোকার ও ভেগাস সলিটেয়ার। ভার্চুয়াল চিপ দিয়ে বিনোদনের জন্য খেলুন: আসল টাকা নেই, আসল জুয়া নেই, নগদ পুরস্কার নেই।",
+ "Vegas Slots & Blackjack একটি বিনামূল্যের ক্যাসিনো গেম অ্যাপ, যেখানে আছে ৭৭৭ স্লট, ব্ল্যাকজ্যাক, ইউরোপিয়ান রুলেট, টেক্সাস হোল্ডেম পোকার ও ভেগাস সলিটেয়ার। ভার্চুয়াল চিপ দিয়ে বিনোদনের জন্য খেলুন: আসল টাকা নেই, আসল জুয়া নেই, নগদ পুরস্কার নেই।",
  "গেম",
  "৭৭৭ স্লট: ৫টি পেলাইন, ফ্রি স্পিন বোনাস, অটো-স্পিন",
  "ব্ল্যাকজ্যাক: ডাবল, স্প্লিট, ইনস্যুরেন্স, ৩:২ পেআউট",
@@ -791,7 +791,7 @@ L["bn-BD"] = [
 L["ur"] = [
  "ویگاس سلاٹس اور بلیک جیک",
  "مفت سلاٹس، بلیک جیک، رولیٹ اور پوکر۔ ورچوئل چپس، اصل رقم نہیں۔",
- "Luxury Casino ایک مفت کیسینو گیمز ایپ ہے جس میں 777 سلاٹس، بلیک جیک، یورپی رولیٹ، ٹیکساس ہولڈم پوکر اور ویگاس سالیٹیئر شامل ہیں۔ تفریح کے لیے ورچوئل چپس کے ساتھ کھیلیں: اصل رقم نہیں، اصل جوا نہیں، نقد انعام نہیں۔",
+ "Vegas Slots & Blackjack ایک مفت کیسینو گیمز ایپ ہے جس میں 777 سلاٹس، بلیک جیک، یورپی رولیٹ، ٹیکساس ہولڈم پوکر اور ویگاس سالیٹیئر شامل ہیں۔ تفریح کے لیے ورچوئل چپس کے ساتھ کھیلیں: اصل رقم نہیں، اصل جوا نہیں، نقد انعام نہیں۔",
  "گیمز",
  "777 سلاٹس: 5 پے لائنز، فری اسپن بونس، آٹو اسپن",
  "بلیک جیک: ڈبل، اسپلٹ، انشورنس، 3:2 ادائیگی",
@@ -814,7 +814,7 @@ L["ur"] = [
 L["sw"] = [
  None,
  "Slots, blackjack, roulette na poker bila malipo. Chipsi pepe, bila pesa halisi.",
- "Luxury Casino ni programu ya michezo ya kasino bila malipo yenye slots 777, blackjack, roulette ya Ulaya, poker ya Texas Hold'em na solitaire ya Vegas. Cheza kwa burudani kwa chipsi pepe: hakuna pesa halisi, hakuna kamari halisi, hakuna zawadi za pesa taslimu.",
+ "Vegas Slots & Blackjack ni programu ya michezo ya kasino bila malipo yenye slots 777, blackjack, roulette ya Ulaya, poker ya Texas Hold'em na solitaire ya Vegas. Cheza kwa burudani kwa chipsi pepe: hakuna pesa halisi, hakuna kamari halisi, hakuna zawadi za pesa taslimu.",
  "MICHEZO",
  "Slots 777: mistari 5 ya malipo, bonasi ya mizunguko ya bure, mzunguko wa kiotomatiki",
  "Blackjack: kuongeza mara mbili, kugawanya, bima, malipo ya 3:2",
@@ -837,7 +837,7 @@ L["sw"] = [
 L["hr"] = [
  "Vegas Slotovi i Blackjack",
  "Besplatni slotovi, blackjack, rulet i poker. Virtualni žetoni, bez pravog novca.",
- "Luxury Casino besplatna je aplikacija s casino igrama: slotovima 777, blackjackom, europskim ruletom, Texas Hold'em pokerom i Vegas pasijansom. Igraj za zabavu s virtualnim žetonima: bez pravog novca, bez pravog kockanja i bez novčanih nagrada.",
+ "Vegas Slots & Blackjack besplatna je aplikacija s casino igrama: slotovima 777, blackjackom, europskim ruletom, Texas Hold'em pokerom i Vegas pasijansom. Igraj za zabavu s virtualnim žetonima: bez pravog novca, bez pravog kockanja i bez novčanih nagrada.",
  "IGRE",
  "Slotovi 777: 5 linija dobitka, besplatni okretaji, automatsko okretanje",
  "Blackjack: udvostručenje, split, osiguranje, isplata 3:2",
@@ -860,7 +860,7 @@ L["hr"] = [
 L["sr"] = [
  "Вегас слотови и блекџек",
  "Бесплатни слотови, блекџек, рулет и покер. Виртуелни жетони, без правог новца.",
- "Luxury Casino је бесплатна апликација са казино играма: слотови 777, блекџек, европски рулет, Texas Hold'em покер и Вегас пасијанс. Играј за забаву са виртуелним жетонима: без правог новца, без правог коцкања и без новчаних награда.",
+ "Vegas Slots & Blackjack је бесплатна апликација са казино играма: слотови 777, блекџек, европски рулет, Texas Hold'em покер и Вегас пасијанс. Играј за забаву са виртуелним жетонима: без правог новца, без правог коцкања и без новчаних награда.",
  "ИГРЕ",
  "Слотови 777: 5 линија добитка, бесплатна окретања, аутоматско окретање",
  "Блекџек: удвостручење, сплит, осигурање, исплата 3:2",

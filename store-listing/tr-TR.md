@@ -6,11 +6,11 @@
 
 ## 1. Uygulama Adı (App Title — Maks. 30 Karakter)
 ```text
-Luxury Casino: Poker & Slot
+Vegas Slots & Blackjack
 ```
 *(27/30 karakter — Özgün uygulama adı + doğal kategori tanımlayıcısı. Virgüllü ham anahtar kelime yığını, "Ücretsiz/En İyi" gibi promosyon ifadeleri ve ünlem içermez.)*
 
-**Cihaz Ana Ekran Adı (`app_name`):** `Luxury Casino`
+**Cihaz Ana Ekran Adı (`app_name`):** `Vegas Slots`
 
 ---
 
@@ -24,7 +24,7 @@ Blackjack, Avrupa Ruleti, Texas Hold'em Poker, 777 Slot ve Solitaire masaları
 
 ## 3. Uzun Açıklama (Full Description — Politika Uyumlu ASO + AEO + SEO + GEO)
 ```text
-Luxury Casino, beş klasik masa ve kart oyununu — Blackjack, Avrupa Ruleti, Texas Hold'em Poker, 777 Slot ve Vegas Solitaire — yalnızca sanal jetonlarla oynanan tek bir Android uygulamasında bir araya getirir.
+Vegas Slots & Blackjack, beş klasik masa ve kart oyununu — Blackjack, Avrupa Ruleti, Texas Hold'em Poker, 777 Slot ve Vegas Solitaire — yalnızca sanal jetonlarla oynanan tek bir Android uygulamasında bir araya getirir.
 
 Akıcı arayüzü, gerçekçi çip animasyonları ve cihaz içi kalıcı ilerleme sistemiyle klasik masa oyunlarını keyifli bir ortamda deneyimleyin.
 
@@ -47,7 +47,7 @@ Akıcı arayüzü, gerçekçi çip animasyonları ve cihaz içi kalıcı ilerlem
 SIK SORULAN SORULAR
 
 Bu uygulamada hangi oyunlar yer alır?
-Luxury Casino; Blackjack (21), Avrupa Ruleti, Texas Hold'em Poker, 777 Slot ve Vegas Solitaire olmak üzere 5 klasik oyunu tek uygulamada sunar.
+Vegas Slots & Blackjack; Blackjack (21), Avrupa Ruleti, Texas Hold'em Poker, 777 Slot ve Vegas Solitaire olmak üzere 5 klasik oyunu tek uygulamada sunar.
 
 Gerçek para ile oynanır mı veya nakit ödül verilir mi?
 Hayır. Uygulama yalnızca eğlence amaçlı sanal jetonlarla oynanır; gerçek para yatırılmaz, gerçek para veya fiziksel ödül kazanılmaz.
