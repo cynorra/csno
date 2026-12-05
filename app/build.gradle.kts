@@ -14,7 +14,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        buildConfigField("String", "PRIVACY_POLICY_URL", "\"\"")
+        buildConfigField("String", "PRIVACY_POLICY_URL", "\"https://cynorra.github.io/vegas-slots/privacy-policy.html\"")
         applicationId = "com.cynorra.luxurycasino"
         minSdk = 24
         targetSdk = 36
