@@ -61,7 +61,7 @@ android {
             buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-4674211063760769/1165505210\"")
             buildConfigField("String", "ADMOB_BANNER2_ID", "\"ca-app-pub-4674211063760769/3707908079\"")
             // Geçiş (interstitial) birimi henüz oluşturulmadı: boş = devre dışı
-            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-4674211063760769/7636378945\"")
             buildConfigField("String", "ADMOB_REWARDED_ID", "\"ca-app-pub-4674211063760769/2534427200\"")
             buildConfigField("String", "ADMOB_NATIVE_ID", "\"ca-app-pub-4674211063760769/1774658117\"")
         }
