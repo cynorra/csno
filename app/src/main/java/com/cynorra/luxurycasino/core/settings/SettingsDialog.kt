@@ -19,6 +19,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -301,7 +302,63 @@ fun SettingsDialog(
                     )
                 }
 
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Hatırlatma bildirimleri
+                val settingsRepo = remember { SettingsRepository(context.applicationContext) }
+                val notifOn by settingsRepo.notificationsEnabledFlow.collectAsState(initial = true)
+                val notifScope = androidx.compose.runtime.rememberCoroutineScope()
+                val permLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+                    androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+                ) { }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.settings_notifications_title), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        Text(stringResource(R.string.settings_notifications_sub), color = CasinoMuted, fontSize = 10.sp)
+                    }
+                    Switch(
+                        checked = notifOn,
+                        onCheckedChange = { on ->
+                            notifScope.launch { settingsRepo.setNotificationsEnabled(on) }
+                            if (on) {
+                                com.cynorra.luxurycasino.core.notify.ReminderWorker.schedule(context.applicationContext)
+                                if (android.os.Build.VERSION.SDK_INT >= 33) permLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                            } else {
+                                com.cynorra.luxurycasino.core.notify.ReminderWorker.cancel(context.applicationContext)
+                            }
+                        },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = Color.Black,
+                            checkedTrackColor = CasinoGold,
+                            uncheckedThumbColor = Color.Gray,
+                            uncheckedTrackColor = Color.DarkGray
+                        )
+                    )
+                }
+
                 Spacer(modifier = Modifier.height(16.dp))
+
+                if (com.cynorra.luxurycasino.BuildConfig.PRIVACY_POLICY_URL.isNotBlank()) {
+                    TextButton(
+                        onClick = {
+                            runCatching {
+                                context.startActivity(
+                                    android.content.Intent(
+                                        android.content.Intent.ACTION_VIEW,
+                                        android.net.Uri.parse(com.cynorra.luxurycasino.BuildConfig.PRIVACY_POLICY_URL)
+                                    )
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.settings_privacy_policy), color = CasinoGold, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
 
                 TextButton(
                     onClick = { showResponsibleDialog = true },

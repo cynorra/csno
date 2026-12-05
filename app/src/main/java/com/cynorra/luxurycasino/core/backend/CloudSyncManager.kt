@@ -122,7 +122,9 @@ class CloudSyncManager private constructor(context: Context) {
             .debounce(3_000)
             .collect {
                 runCatching {
-                    doc.set(localSnapshot().toMap(BuildConfig.VERSION_NAME), SetOptions.merge()).await()
+                    val snap = localSnapshot()
+                    doc.set(snap.toMap(BuildConfig.VERSION_NAME), SetOptions.merge()).await()
+                    _userId.value?.let { com.cynorra.luxurycasino.core.leaderboard.LeaderboardRepository.publish(it, snap.balance, snap.xp) }
                     _status.value = SyncStatus.SYNCED
                 }.onFailure {
                     android.util.Log.w("CloudSync", "push failed: " + it.javaClass.simpleName + ": " + it.message)

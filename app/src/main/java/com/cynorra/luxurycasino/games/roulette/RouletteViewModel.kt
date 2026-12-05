@@ -108,6 +108,7 @@ class RouletteViewModel(
 
             walletRepository.updateBalance(newBalance)
             vipRepository.incrementRoundsPlayed()
+            if (wonAmount > 0) com.cynorra.luxurycasino.core.missions.MissionRepository.get(getApplication<android.app.Application>()).report(com.cynorra.luxurycasino.core.missions.MissionType.WIN_ROUNDS)
             vipRepository.unlockAchievement(AchievementId.FIRST_HAND)
 
             // Tek Sayı (Straight) bahsi tuttu mu kontrol et

@@ -61,3 +61,6 @@ val StoreCatalog = listOf(
         icon = CasinoIcon.CROWN
     )
 )
+
+/** Play Billing bağlanana kadar gerçek para paketleri gizli kalır (kod hazır, bayrak açılınca görünür). */
+const val STORE_PURCHASES_ENABLED = false

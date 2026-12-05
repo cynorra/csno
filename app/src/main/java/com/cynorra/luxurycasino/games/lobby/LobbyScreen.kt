@@ -23,7 +23,8 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CardGiftcard
 import androidx.compose.material.icons.rounded.Casino
 import androidx.compose.material.icons.rounded.ReceiptLong
-import androidx.compose.material.icons.rounded.ShoppingBag
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Leaderboard
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Icon
@@ -113,6 +114,9 @@ fun LobbyScreen(
     var showHistoryDialog by remember { mutableStateOf(false) }
     var showStreakDialog by remember { mutableStateOf(false) }
     var showStoreDialog by remember { mutableStateOf(false) }
+    var showMissionsDialog by remember { mutableStateOf(false) }
+    var showLeaderboardDialog by remember { mutableStateOf(false) }
+    val missions by viewModel.missions.collectAsState()
 
     LaunchedEffect(balance) {
         viewModel.checkBalanceAchievements(balance)
@@ -157,6 +161,18 @@ fun LobbyScreen(
             transactions = transactions,
             onDismiss = { showHistoryDialog = false }
         )
+    }
+
+    if (showMissionsDialog) {
+        com.cynorra.luxurycasino.core.missions.MissionsDialog(
+            missions = missions,
+            onClaim = { viewModel.claimMission(it) },
+            onDismiss = { showMissionsDialog = false }
+        )
+    }
+
+    if (showLeaderboardDialog) {
+        com.cynorra.luxurycasino.core.leaderboard.LeaderboardDialog(onDismiss = { showLeaderboardDialog = false })
     }
 
     if (showStreakDialog) {
@@ -231,19 +247,20 @@ fun LobbyScreen(
             onClick = { showWheelDialog = true }
         ),
         DockActionItem(
-            icon = Icons.Rounded.ReceiptLong,
-            label = stringResource(R.string.dock_history),
-            onClick = { showHistoryDialog = true }
+            icon = Icons.Rounded.Checklist,
+            label = stringResource(R.string.dock_missions),
+            badgeDot = missions.any { it.claimable },
+            onClick = { showMissionsDialog = true }
+        ),
+        DockActionItem(
+            icon = Icons.Rounded.Leaderboard,
+            label = stringResource(R.string.dock_ranking),
+            onClick = { showLeaderboardDialog = true }
         ),
         DockActionItem(
             icon = Icons.Rounded.WorkspacePremium,
             label = stringResource(R.string.dock_vip),
             onClick = { showVipDialog = true }
-        ),
-        DockActionItem(
-            icon = Icons.Rounded.ShoppingBag,
-            label = stringResource(R.string.dock_store),
-            onClick = { showStoreDialog = true }
         )
     )
 
@@ -318,6 +335,24 @@ fun LobbyScreen(
                                     modifier = Modifier.size(15.dp)
                                 )
                             }
+                        }
+
+                        // Ledger (işlem geçmişi) kısayolu
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .bouncyClickable { showHistoryDialog = true }
+                                .clip(CircleShape)
+                                .background(CasinoGlassSurface)
+                                .border(1.dp, CasinoGold.copy(alpha = 0.35f), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ReceiptLong,
+                                contentDescription = stringResource(R.string.dock_history),
+                                tint = CasinoGoldLight,
+                                modifier = Modifier.size(19.dp)
+                            )
                         }
 
                         // Crisp Vector Settings Button
@@ -466,6 +501,15 @@ fun LobbyScreen(
                     // Sponsorlu native-advanced reklam kartı (yüklenmezse yer kaplamaz)
                     Spacer(modifier = Modifier.height(metrics.cardSpacing))
                     com.cynorra.luxurycasino.core.ads.NativeAdCard()
+
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = stringResource(R.string.lobby_footer_disclaimer),
+                        color = CasinoMuted.copy(alpha = 0.8f),
+                        fontSize = 10.sp,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
 
                     Spacer(modifier = Modifier.height(14.dp))
                 }

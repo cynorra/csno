@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.flow.first
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -100,8 +103,24 @@ fun CasinoApp() {
         navigateBackToLobby()
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.fillMaxSize()) {
+    // Bildirim izni (Android 13+) bir kez istenir; hatırlatıcı zamanlayıcı başlatılır
+    val appCtx = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val notifPermLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { }
+    LaunchedEffect(Unit) {
+        val repo = com.cynorra.luxurycasino.core.settings.SettingsRepository(appCtx)
+        if (repo.notificationsEnabledFlow.first()) {
+            com.cynorra.luxurycasino.core.notify.ReminderWorker.schedule(appCtx)
+            if (android.os.Build.VERSION.SDK_INT >= 33 && !repo.notificationsAskedFlow.first() && repo.onboardingCompletedFlow.first()) {
+                repo.setNotificationsAsked()
+                notifPermLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
+        Column(modifier = Modifier.widthIn(max = 640.dp).fillMaxSize()) {
             Box(modifier = Modifier.weight(1f)) {
                 AnimatedContent(
                     targetState = currentScreen,

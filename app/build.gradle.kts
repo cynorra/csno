@@ -14,6 +14,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
+        buildConfigField("String", "PRIVACY_POLICY_URL", "\"\"")
         applicationId = "com.cynorra.luxurycasino"
         minSdk = 24
         targetSdk = 36
@@ -129,6 +130,7 @@ dependencies {
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-config")
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
 
     testImplementation("junit:junit:4.13.2")

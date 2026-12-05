@@ -55,10 +55,11 @@ class SlotViewModel(
 
     fun spin() {
         val current = _uiState.value
-        if (current.phase == SlotPhase.SPINNING || current.balance < current.betAmount) return
+        val isFree = current.freeSpinsLeft > 0
+        if (current.phase == SlotPhase.SPINNING || (!isFree && current.balance < current.betAmount)) return
 
         soundManager.playSpinTick()
-        val cost = current.betAmount
+        val cost = if (isFree) 0 else current.betAmount
         val tempBalance = current.balance - cost
 
         // Sonuç baştan belirlenir; ekran makaraları sırayla durdurarak gösterir
@@ -67,6 +68,7 @@ class SlotViewModel(
             it.copy(
                 balance = tempBalance,
                 grid = newGrid,
+                freeSpinsLeft = if (isFree) it.freeSpinsLeft - 1 else it.freeSpinsLeft,
                 phase = SlotPhase.SPINNING,
                 winningLines = emptyList(),
                 totalWonAmount = 0,
@@ -85,12 +87,15 @@ class SlotViewModel(
             }
             delay(SlotTiming.TOTAL_MS)
 
-            val betPerLine = (cost / 5).coerceAtLeast(1)
+            val betPerLine = (current.betAmount / 5).coerceAtLeast(1)
             val (wins, totalWon) = engine.evaluateLines(newGrid, betPerLine)
 
             val finalBalance = tempBalance + totalWon
             walletRepository.updateBalance(finalBalance)
             vipRepository.incrementRoundsPlayed()
+            val missions = com.cynorra.luxurycasino.core.missions.MissionRepository.get(getApplication<Application>())
+            missions.report(com.cynorra.luxurycasino.core.missions.MissionType.SLOT_SPINS)
+            if (totalWon > 0) missions.report(com.cynorra.luxurycasino.core.missions.MissionType.WIN_ROUNDS)
             vipRepository.unlockAchievement(AchievementId.FIRST_HAND)
 
             val isJackpot = wins.any { it.symbol == SlotSymbol.DIAMOND || it.symbol == SlotSymbol.SEVEN }
@@ -106,7 +111,11 @@ class SlotViewModel(
                 vipRepository.addXp(40)
             }
 
+            val bonusTriggered = newGrid.flatten().count { it == SlotSymbol.BELL } >= SlotTiming.BONUS_SCATTER_COUNT
+            if (bonusTriggered) soundManager.playWin()
+
             val resultMsg = when {
+                bonusTriggered -> L10n.str(R.string.sl_msg_bonus_free_spins, SlotTiming.BONUS_FREE_SPINS)
                 isJackpot -> L10n.str(R.string.sl_msg_jackpot_big_win_coins, totalWon)
                 totalWon > 0 -> L10n.str(R.string.sl_msg_congrats_you_won_coins, totalWon)
                 else -> L10n.str(R.string.sl_msg_try_again)
@@ -119,10 +128,29 @@ class SlotViewModel(
                     phase = SlotPhase.FINISHED,
                     winningLines = wins,
                     totalWonAmount = totalWon,
+                    freeSpinsLeft = it.freeSpinsLeft + if (bonusTriggered) SlotTiming.BONUS_FREE_SPINS else 0,
                     message = resultMsg
                 )
             }
+
+            // Bonus turu / otomatik çevirme: kısa bir bekleyişten sonra kendiliğinden devam
+            val after = _uiState.value
+            val canContinue = after.freeSpinsLeft > 0 || (after.autoSpin && after.balance >= after.betAmount)
+            if (canContinue) {
+                delay(SlotTiming.NEXT_SPIN_DELAY_MS)
+                if (_uiState.value.phase == SlotPhase.FINISHED && (_uiState.value.freeSpinsLeft > 0 || _uiState.value.autoSpin)) spin()
+            } else if (after.autoSpin) {
+                _uiState.update { it.copy(autoSpin = false) }
+            }
         }
+    }
+
+    fun toggleAuto() {
+        val s = _uiState.value
+        soundManager.playChipClick()
+        _uiState.update { it.copy(autoSpin = !it.autoSpin) }
+        // Idle/finished durumdayken açılırsa hemen başlat
+        if (!s.autoSpin && s.phase != SlotPhase.SPINNING) spin()
     }
 
     fun resetRound() {

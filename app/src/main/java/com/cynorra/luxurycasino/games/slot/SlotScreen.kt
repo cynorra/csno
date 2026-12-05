@@ -158,6 +158,23 @@ fun SlotScreen(
                             letterSpacing = 2.sp
                         )
 
+                        if (state.freeSpinsLeft > 0) {
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = stringResource(R.string.slot_free_spins_left, state.freeSpinsLeft),
+                                color = Color.Black,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Black,
+                                letterSpacing = 1.sp,
+                                modifier = Modifier
+                                    .background(
+                                        Brush.horizontalGradient(listOf(CasinoGoldLight, CasinoGold, CasinoGoldLight)),
+                                        RoundedCornerShape(50)
+                                    )
+                                    .padding(horizontal = 14.dp, vertical = 4.dp)
+                            )
+                        }
+
                         Spacer(modifier = Modifier.height(12.dp))
 
                         // 3x3 Makaralar
@@ -192,7 +209,7 @@ fun SlotScreen(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 // Çip Seçimi
-                if (!isSpinning) {
+                if (!isSpinning && !state.autoSpin && state.freeSpinsLeft == 0) {
                     Text(stringResource(R.string.bj_select_chip), color = CasinoMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(8.dp))
 
@@ -213,27 +230,57 @@ fun SlotScreen(
                     Spacer(modifier = Modifier.height(14.dp))
                 }
 
-                // Çevirme Butonu
-                Button(
-                    onClick = { viewModel.spin() },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                    enabled = !isSpinning && state.balance >= state.betAmount,
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = CasinoGold,
-                        contentColor = Color.Black,
-                        disabledContainerColor = Color(0xFF29302B),
-                        disabledContentColor = Color.Gray
-                    )
+                // Çevirme + Otomatik
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Text(
-                        text = if (isSpinning) stringResource(R.string.slot_spinning) else stringResource(R.string.slot_spin),
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 14.sp,
-                        letterSpacing = 1.sp
-                    )
+                    Button(
+                        onClick = { viewModel.spin() },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(52.dp),
+                        enabled = !isSpinning && !state.autoSpin && (state.freeSpinsLeft > 0 || state.balance >= state.betAmount),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = CasinoGold,
+                            contentColor = Color.Black,
+                            disabledContainerColor = Color(0xFF29302B),
+                            disabledContentColor = Color.Gray
+                        )
+                    ) {
+                        Text(
+                            text = when {
+                                isSpinning -> stringResource(R.string.slot_spinning)
+                                state.freeSpinsLeft > 0 -> stringResource(R.string.slot_free_spin)
+                                else -> stringResource(R.string.slot_spin)
+                            },
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 14.sp,
+                            letterSpacing = 1.sp
+                        )
+                    }
+                    Button(
+                        onClick = { viewModel.toggleAuto() },
+                        modifier = Modifier
+                            .width(96.dp)
+                            .height(52.dp),
+                        enabled = state.freeSpinsLeft == 0 && (state.autoSpin || (!isSpinning && state.balance >= state.betAmount)),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (state.autoSpin) CasinoGoldLight else CasinoSurface,
+                            contentColor = if (state.autoSpin) Color.Black else CasinoGold,
+                            disabledContainerColor = Color(0xFF29302B),
+                            disabledContentColor = Color.Gray
+                        )
+                    ) {
+                        Text(
+                            text = stringResource(if (state.autoSpin) R.string.slot_auto_stop else R.string.slot_auto),
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 13.sp,
+                            letterSpacing = 1.sp
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(18.dp))
@@ -275,7 +322,7 @@ fun SlotScreen(
                 active = hasWon,
                 amount = state.totalWonAmount,
                 jackpot = state.winningLines.any { it.symbol == SlotSymbol.DIAMOND || it.symbol == SlotSymbol.SEVEN },
-                modifier = Modifier.align(androidx.compose.ui.BiasAlignment(0f, 0.3f))
+                modifier = Modifier.align(androidx.compose.ui.BiasAlignment(0f, 0.55f))
             )
         }
     }

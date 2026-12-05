@@ -16,6 +16,8 @@ class SettingsRepository(private val context: Context) {
     companion object {
         private val SOUND_KEY = booleanPreferencesKey("sound_effects_enabled")
         private val HAPTICS_KEY = booleanPreferencesKey("haptics_enabled")
+        private val NOTIFICATIONS_KEY = booleanPreferencesKey("notifications_enabled")
+        private val NOTIF_ASKED_KEY = booleanPreferencesKey("notifications_asked")
         private val ONBOARDING_COMPLETED_KEY = booleanPreferencesKey("onboarding_completed")
     }
 
@@ -25,6 +27,18 @@ class SettingsRepository(private val context: Context) {
 
     val hapticsEnabledFlow: Flow<Boolean> = context.settingsDataStore.data.map { preferences ->
         preferences[HAPTICS_KEY] ?: true
+    }
+
+    val notificationsEnabledFlow: Flow<Boolean> = context.settingsDataStore.data.map { it[NOTIFICATIONS_KEY] ?: true }
+
+    val notificationsAskedFlow: Flow<Boolean> = context.settingsDataStore.data.map { it[NOTIF_ASKED_KEY] ?: false }
+
+    suspend fun setNotificationsEnabled(enabled: Boolean) {
+        context.settingsDataStore.edit { it[NOTIFICATIONS_KEY] = enabled }
+    }
+
+    suspend fun setNotificationsAsked() {
+        context.settingsDataStore.edit { it[NOTIF_ASKED_KEY] = true }
     }
 
     val onboardingCompletedFlow: Flow<Boolean> = context.settingsDataStore.data.map { preferences ->

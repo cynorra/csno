@@ -37,11 +37,16 @@ data class SlotState(
     val phase: SlotPhase = SlotPhase.IDLE,
     val winningLines: List<WinningLine> = emptyList(),
     val totalWonAmount: Int = 0,
+    val freeSpinsLeft: Int = 0,
+    val autoSpin: Boolean = false,
     val message: String = L10n.str(R.string.sl_msg_select_bet_spin)
 )
 
 /** Makara dönüş zamanlaması: makaralar soldan sağa sırayla durur. */
 object SlotTiming {
+    const val BONUS_FREE_SPINS = 5
+    const val BONUS_SCATTER_COUNT = 3 // ekranda toplam 3+ ZİL → bonus
+    const val NEXT_SPIN_DELAY_MS = 2300L
     const val REEL_STOP_BASE_MS = 1300L
     const val REEL_STOP_STEP_MS = 550L
     const val TOTAL_MS = 2750L

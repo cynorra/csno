@@ -161,6 +161,29 @@ class LobbyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    val missions: StateFlow<List<com.cynorra.luxurycasino.core.missions.MissionState>> =
+        com.cynorra.luxurycasino.core.missions.MissionRepository.get(application.applicationContext).missionsFlow
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    fun claimMission(type: com.cynorra.luxurycasino.core.missions.MissionType) {
+        viewModelScope.launch {
+            val reward = com.cynorra.luxurycasino.core.missions.MissionRepository
+                .get(getApplication<android.app.Application>()).claim(type)
+            if (reward > 0) {
+                soundManager.playWin()
+                walletRepository.addCoins(reward)
+                vipRepository.addXp(100)
+                transactionRepository.recordTransaction(
+                    category = GameCategory.SYSTEM,
+                    type = TransactionType.BONUS,
+                    amount = reward,
+                    resultingBalance = balance.value + reward,
+                    description = L10n.ref(R.string.tx_desc_mission)
+                )
+            }
+        }
+    }
+
     fun applyWheelReward(sector: WheelSector, wasFree: Boolean) {
         viewModelScope.launch {
             soundManager.playWin()
@@ -172,6 +195,8 @@ class LobbyViewModel(application: Application) : AndroidViewModel(application) {
 
             walletRepository.addCoins(sector.rewardCoins)
             vipRepository.addXp(sector.rewardXp)
+            com.cynorra.luxurycasino.core.missions.MissionRepository.get(getApplication<android.app.Application>())
+                .report(com.cynorra.luxurycasino.core.missions.MissionType.SPIN_WHEEL)
 
             val newBal = balance.value + sector.rewardCoins
             transactionRepository.recordTransaction(

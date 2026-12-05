@@ -70,7 +70,7 @@ fun CoinStoreDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
             Text(
-                text = stringResource(R.string.store_title),
+                text = stringResource(if (STORE_PURCHASES_ENABLED) R.string.store_title else R.string.store_title_free),
                 color = CasinoGold,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -78,7 +78,7 @@ fun CoinStoreDialog(
             )
 
             Text(
-                text = stringResource(R.string.store_subtitle),
+                text = stringResource(if (STORE_PURCHASES_ENABLED) R.string.store_subtitle else R.string.store_subtitle_free),
                 color = CasinoMuted,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold
@@ -148,6 +148,7 @@ fun CoinStoreDialog(
 
             Spacer(modifier = Modifier.height(14.dp))
 
+            if (STORE_PURCHASES_ENABLED) {
             Text(
                 text = stringResource(R.string.store_packages_header),
                 color = Color.White,
@@ -225,6 +226,8 @@ fun CoinStoreDialog(
                         }
                     }
                 }
+            }
+
             }
 
             Spacer(modifier = Modifier.height(12.dp))

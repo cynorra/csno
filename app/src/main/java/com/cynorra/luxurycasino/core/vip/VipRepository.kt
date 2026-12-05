@@ -63,6 +63,8 @@ class VipRepository(private val context: Context) {
             val current = prefs[ROUNDS_COUNT_KEY] ?: 0
             prefs[ROUNDS_COUNT_KEY] = current + 1
         }
+        com.cynorra.luxurycasino.core.missions.MissionRepository.get(context)
+            .report(com.cynorra.luxurycasino.core.missions.MissionType.PLAY_ROUNDS)
     }
 
     suspend fun unlockAchievement(id: AchievementId): Boolean {

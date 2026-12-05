@@ -117,6 +117,7 @@ class BlackjackViewModel(
         viewModelScope.launch {
             walletRepository.updateBalance(state.balance)
             vipRepository.incrementRoundsPlayed()
+            if (state.results.any { it == HandResult.BLACKJACK || it == HandResult.WIN }) com.cynorra.luxurycasino.core.missions.MissionRepository.get(getApplication<android.app.Application>()).report(com.cynorra.luxurycasino.core.missions.MissionType.WIN_ROUNDS)
             vipRepository.unlockAchievement(AchievementId.FIRST_HAND)
 
             // Doğal Blackjack kontrolü
