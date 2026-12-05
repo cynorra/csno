@@ -223,13 +223,10 @@ fun SolitaireScreen(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 // Bilgilendirme Mesajı
-                Text(
+                com.cynorra.luxurycasino.core.ui.LiveMessage(
                     text = state.message,
-                    color = CasinoGold,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    highlight = state.totalWonInRound > 0,
+                    fontSize = 12.sp
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -266,6 +263,12 @@ fun SolitaireScreen(
 
             // Büyük kazanç veya oyunu bitirme konfetisi
             ConfettiCelebration(isActive = isJackpotWin)
+            com.cynorra.luxurycasino.core.ui.WinPopup(
+                active = isJackpotWin,
+                amount = state.totalWonInRound,
+                jackpot = false,
+                modifier = Modifier.align(androidx.compose.ui.BiasAlignment(0f, 0.25f))
+            )
         }
     }
 }

@@ -28,6 +28,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -60,16 +65,21 @@ fun SlotScreen(
     val isSpinning = state.phase == SlotPhase.SPINNING
     val hasWon = state.phase == SlotPhase.FINISHED && state.totalWonAmount > 0
 
-    val transition = rememberInfiniteTransition(label = "ReelSpinTransition")
-    val spinOffset by transition.animateFloat(
-        initialValue = -30f,
-        targetValue = 30f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(120, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "ReelJitter"
-    )
+    // Her makara ayrı ayrı durur (soldan sağa)
+    val reelSpinning = remember { mutableStateListOf(false, false, false) }
+    LaunchedEffect(isSpinning) {
+        if (isSpinning) {
+            for (i in 0..2) reelSpinning[i] = true
+            for (i in 0..2) {
+                launch {
+                    delay(SlotTiming.stopAt(i))
+                    reelSpinning[i] = false
+                }
+            }
+        } else {
+            for (i in 0..2) reelSpinning[i] = false
+        }
+    }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -100,7 +110,7 @@ fun SlotScreen(
                         letterSpacing = 2.sp
                     )
 
-                    Text("🎰", fontSize = 22.sp)
+                    com.cynorra.luxurycasino.core.ui.GoldGlyph(com.cynorra.luxurycasino.core.ui.CasinoIcon.DICE, size = 24.dp)
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -160,39 +170,21 @@ fun SlotScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             for (col in 0..2) {
-                                Column(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .background(CasinoSurface, RoundedCornerShape(10.dp))
-                                        .padding(vertical = 8.dp)
-                                        .offset(y = if (isSpinning) (spinOffset * ((col % 2) * 2 - 1)).dp else 0.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    for (row in 0..2) {
-                                        val symbol = state.grid[col][row]
-                                        Box(
-                                            modifier = Modifier
-                                                .size(56.dp)
-                                                .background(Color(0xFF1B231F), RoundedCornerShape(8.dp))
-                                                .border(1.dp, CasinoGold.copy(alpha = 0.25f), RoundedCornerShape(8.dp)),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            com.cynorra.luxurycasino.core.ui.SlotSymbolArt(symbol = symbol, size = 34.dp)
-                                        }
-                                    }
-                                }
+                                SlotReel(
+                                    symbols = state.grid[col],
+                                    spinning = reelSpinning[col],
+                                    winningRows = winningRowsFor(col, state.winningLines),
+                                    modifier = Modifier.weight(1f)
+                                )
                             }
                         }
 
                         Spacer(modifier = Modifier.height(12.dp))
 
-                        Text(
+                        com.cynorra.luxurycasino.core.ui.LiveMessage(
                             text = state.message,
-                            color = if (state.totalWonAmount > 0) CasinoGold else Color.White,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            textAlign = TextAlign.Center
+                            highlight = state.totalWonAmount > 0,
+                            fontSize = 14.sp
                         )
                     }
                 }
@@ -279,6 +271,12 @@ fun SlotScreen(
 
             // Kazanç Konfetisi
             ConfettiCelebration(isActive = hasWon)
+            com.cynorra.luxurycasino.core.ui.WinPopup(
+                active = hasWon,
+                amount = state.totalWonAmount,
+                jackpot = state.winningLines.any { it.symbol == SlotSymbol.DIAMOND || it.symbol == SlotSymbol.SEVEN },
+                modifier = Modifier.align(androidx.compose.ui.BiasAlignment(0f, 0.3f))
+            )
         }
     }
 }
@@ -294,3 +292,13 @@ private fun slotSymbolName(symbol: SlotSymbol): Int = when (symbol) {
     SlotSymbol.SEVEN -> R.string.slot_sym_seven
     SlotSymbol.DIAMOND -> R.string.slot_sym_diamond
 }
+
+/** Bu makaradaki kazanan satırlar: 0-2 yatay, 3 "\\" çapraz, 4 "/" çapraz. */
+private fun winningRowsFor(col: Int, lines: List<WinningLine>): Set<Int> = lines.mapNotNull {
+    when (it.lineIndex) {
+        0, 1, 2 -> it.lineIndex
+        3 -> col
+        4 -> 2 - col
+        else -> null
+    }
+}.toSet()

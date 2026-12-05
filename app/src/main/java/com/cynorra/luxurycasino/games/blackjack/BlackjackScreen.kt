@@ -279,12 +279,10 @@ fun BlackjackScreen(
                     if (isFinished) {
                         ResultPanel(results = game.results, message = game.message)
                     } else {
-                        Text(
+                        com.cynorra.luxurycasino.core.ui.LiveMessage(
                             text = game.message.uppercase(),
-                            color = CasinoGold,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            textAlign = TextAlign.Center
+                            highlight = false,
+                            fontSize = 14.sp
                         )
                     }
                 }
@@ -386,6 +384,19 @@ fun BlackjackScreen(
 
             // Büyük kazanç konfetisi
             ConfettiCelebration(isActive = hasBigWin)
+            val bjProfit = game.playerHands.zip(game.results).sumOf { (h, r) ->
+                when (r) {
+                    HandResult.BLACKJACK -> h.bet * 3 / 2
+                    HandResult.WIN -> h.bet
+                    else -> 0
+                }
+            }
+            com.cynorra.luxurycasino.core.ui.WinPopup(
+                active = hasBigWin,
+                amount = bjProfit,
+                jackpot = game.results.any { it == HandResult.BLACKJACK },
+                modifier = Modifier.align(androidx.compose.ui.BiasAlignment(0f, 0.25f))
+            )
         }
     }
 }

@@ -39,3 +39,11 @@ data class SlotState(
     val totalWonAmount: Int = 0,
     val message: String = L10n.str(R.string.sl_msg_select_bet_spin)
 )
+
+/** Makara dönüş zamanlaması: makaralar soldan sağa sırayla durur. */
+object SlotTiming {
+    const val REEL_STOP_BASE_MS = 1300L
+    const val REEL_STOP_STEP_MS = 550L
+    const val TOTAL_MS = 2750L
+    fun stopAt(reel: Int): Long = REEL_STOP_BASE_MS + reel * REEL_STOP_STEP_MS
+}

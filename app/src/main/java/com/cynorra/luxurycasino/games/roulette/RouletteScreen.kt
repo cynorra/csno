@@ -183,13 +183,10 @@ fun RouletteScreen(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                Text(
+                com.cynorra.luxurycasino.core.ui.LiveMessage(
                     text = state.message,
-                    color = if (state.totalWonAmount > 0) CasinoGold else Color.White,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center
+                    highlight = state.totalWonAmount > 0,
+                    fontSize = 13.sp
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -302,6 +299,12 @@ fun RouletteScreen(
             }
 
             ConfettiCelebration(isActive = hasWon)
+            com.cynorra.luxurycasino.core.ui.WinPopup(
+                active = hasWon,
+                amount = state.totalWonAmount,
+                jackpot = false,
+                modifier = Modifier.align(androidx.compose.ui.BiasAlignment(0f, 0.25f))
+            )
         }
     }
 }

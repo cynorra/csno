@@ -301,4 +301,6 @@
     <string name="slot_sym_diamond">Elmas</string>
 
     <string name="store_coming_soon">YAKINDA</string>
+    <string name="popup_win_title">KAZANDIN!</string>
+    <string name="popup_jackpot_title">BÜYÜK İKRAMİYE!</string>
 </resources>

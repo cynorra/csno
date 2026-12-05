@@ -301,4 +301,6 @@
     <string name="slot_sym_diamond">Diamond</string>
 
     <string name="store_coming_soon">SOON</string>
+    <string name="popup_win_title">YOU WON!</string>
+    <string name="popup_jackpot_title">JACKPOT!</string>
 </resources>

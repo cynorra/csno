@@ -61,9 +61,12 @@ class SlotViewModel(
         val cost = current.betAmount
         val tempBalance = current.balance - cost
 
+        // Sonuç baştan belirlenir; ekran makaraları sırayla durdurarak gösterir
+        val newGrid = engine.spinReels()
         _uiState.update {
             it.copy(
                 balance = tempBalance,
+                grid = newGrid,
                 phase = SlotPhase.SPINNING,
                 winningLines = emptyList(),
                 totalWonAmount = 0,
@@ -73,9 +76,15 @@ class SlotViewModel(
 
         viewModelScope.launch {
             walletRepository.updateBalance(tempBalance)
-            delay(1200)
+            // Her makara durduğunda tık sesi
+            for (reel in 0..2) {
+                launch {
+                    delay(SlotTiming.stopAt(reel))
+                    soundManager.playSpinTick()
+                }
+            }
+            delay(SlotTiming.TOTAL_MS)
 
-            val newGrid = engine.spinReels()
             val betPerLine = (cost / 5).coerceAtLeast(1)
             val (wins, totalWon) = engine.evaluateLines(newGrid, betPerLine)
 

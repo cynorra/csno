@@ -240,25 +240,11 @@ fun PokerScreen(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 // Mesaj Alanı
-                if (isShowdown) {
-                    Text(
-                        text = state.winnerMessage,
-                        color = CasinoGold,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                } else {
-                    Text(
-                        text = state.message,
-                        color = Color.White,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
+                com.cynorra.luxurycasino.core.ui.LiveMessage(
+                    text = if (isShowdown) state.winnerMessage else state.message,
+                    highlight = userWon,
+                    fontSize = 14.sp
+                )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
@@ -369,6 +355,12 @@ fun PokerScreen(
 
             // Oyuncu kazandıysa konfeti patlaması
             ConfettiCelebration(isActive = userWon)
+            com.cynorra.luxurycasino.core.ui.WinPopup(
+                active = userWon,
+                amount = state.pot,
+                jackpot = false,
+                modifier = Modifier.align(androidx.compose.ui.BiasAlignment(0f, 0.25f))
+            )
         }
     }
 }
