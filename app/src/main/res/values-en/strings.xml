@@ -1,7 +1,7 @@
 <resources>
     <!-- App & Lobby -->
     <string name="app_name">Vegas Slots</string>
-    <string name="lobby_title">LUXURY CASINO</string>
+    <string name="lobby_title">VEGAS SLOTS</string>
     <string name="lobby_subtitle">VIP GAMING LOUNGE</string>
     <string name="balance_label">TOTAL BALANCE</string>
     <string name="balance_short">BALANCE</string>
