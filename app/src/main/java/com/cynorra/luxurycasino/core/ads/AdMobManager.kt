@@ -17,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -49,6 +50,7 @@ class AdMobManager(context: Context) {
 
     init {
         scope.launch {
+            ConsentManager.canRequestAds.first { it }
             MobileAds.initialize(appContext) {}
             withContext(Dispatchers.Main) {
                 loadInterstitialAd()

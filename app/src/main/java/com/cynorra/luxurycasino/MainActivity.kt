@@ -34,6 +34,8 @@ class MainActivity : ComponentActivity() {
         // Status bar ve Navigation bar renklerini arka planla bütünleştir
         WindowCompat.setDecorFitsSystemWindows(window, true)
 
+        com.cynorra.luxurycasino.core.ads.ConsentManager.gather(this)
+
         setContent {
             LuxuryCasinoTheme {
                 CasinoApp()

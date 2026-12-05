@@ -328,6 +328,7 @@
     <string name="settings_notifications_title">Reminder notifications</string>
     <string name="settings_notifications_sub">Tell me when the wheel and daily reward are ready</string>
     <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_ad_privacy">Ad Privacy Choices</string>
     <string name="lobby_footer_disclaimer">18+ · Played with virtual chips only. No real-money value and no cash-out.</string>
     <string name="store_title_free">FREE COINS</string>
     <string name="store_subtitle_free">WATCH A SHORT VIDEO TO TOP UP</string>

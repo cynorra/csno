@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +29,8 @@ fun CasinoBannerAd(
     modifier: Modifier = Modifier,
     unitId: String = AdIds.banner
 ) {
+    val canRequest by ConsentManager.canRequestAds.collectAsState()
+    if (!canRequest) return
     val context = LocalContext.current
     val widthDp = LocalConfiguration.current.screenWidthDp.coerceAtMost(728)
     val adSize = remember(widthDp) {

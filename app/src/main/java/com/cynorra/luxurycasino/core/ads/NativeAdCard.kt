@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -41,8 +42,10 @@ fun NativeAdCard(
 ) {
     val context = LocalContext.current
     var nativeAd by remember { mutableStateOf<NativeAd?>(null) }
+    val canRequest by ConsentManager.canRequestAds.collectAsState()
 
-    DisposableEffect(unitId) {
+    DisposableEffect(unitId, canRequest) {
+        if (!canRequest) return@DisposableEffect onDispose { }
         val loader = AdLoader.Builder(context, unitId)
             .forNativeAd { ad -> nativeAd?.destroy(); nativeAd = ad }
             .withAdListener(object : AdListener() {

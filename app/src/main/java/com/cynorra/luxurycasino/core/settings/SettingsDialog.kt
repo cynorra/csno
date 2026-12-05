@@ -360,6 +360,20 @@ fun SettingsDialog(
                     }
                 }
 
+                val privacyOptionsRequired by com.cynorra.luxurycasino.core.ads.ConsentManager.privacyOptionsRequired.collectAsState()
+                if (privacyOptionsRequired) {
+                    TextButton(
+                        onClick = {
+                            (context as? android.app.Activity)?.let {
+                                com.cynorra.luxurycasino.core.ads.ConsentManager.showPrivacyOptions(it)
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.settings_ad_privacy), color = CasinoGold, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+
                 TextButton(
                     onClick = { showResponsibleDialog = true },
                     modifier = Modifier.fillMaxWidth()

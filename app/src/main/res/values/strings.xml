@@ -328,6 +328,7 @@
     <string name="settings_notifications_title">Hatırlatma bildirimleri</string>
     <string name="settings_notifications_sub">Çark ve günlük ödül hazır olunca haber ver</string>
     <string name="settings_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_ad_privacy">Reklam Tercihleri</string>
     <string name="lobby_footer_disclaimer">18+ · Sanal jetonlarla oynanır, gerçek para değeri yoktur ve nakde çevrilemez.</string>
     <string name="store_title_free">BEDAVA JETON</string>
     <string name="store_subtitle_free">KISA BİR VİDEO İZLE, KASAYI BÜYÜT</string>
