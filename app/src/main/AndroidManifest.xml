@@ -19,7 +19,7 @@
         <!-- Google AdMob Resmi Test Uygulama Kimliği (Sample App ID) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="${admobAppId}" />
 
         <!-- AdMob + Firebase Analytics AD_SERVICES_CONFIG manifest çakışma çözümü -->
         <property

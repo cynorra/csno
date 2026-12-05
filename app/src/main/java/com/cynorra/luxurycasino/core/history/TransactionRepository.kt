@@ -55,6 +55,12 @@ class TransactionRepository(private val context: Context) {
         }
     }
 
+    suspend fun replaceAll(list: List<CasinoTransaction>) {
+        context.historyDataStore.edit { prefs ->
+            prefs[HISTORY_KEY] = serializeTransactions(list.sortedByDescending { it.timestamp }.take(MAX_TRANSACTIONS))
+        }
+    }
+
     private fun parseTransactions(jsonStr: String): List<CasinoTransaction> {
         val result = mutableListOf<CasinoTransaction>()
         try {

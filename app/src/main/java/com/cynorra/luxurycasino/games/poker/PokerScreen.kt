@@ -1,5 +1,8 @@
 package com.cynorra.luxurycasino.games.poker
 
+import com.cynorra.luxurycasino.core.ui.CardFaceContent
+import com.cynorra.luxurycasino.core.ui.CasinoIcon
+import com.cynorra.luxurycasino.core.ui.GoldGlyph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -50,6 +53,9 @@ import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
 import androidx.compose.ui.res.stringResource
 import com.cynorra.luxurycasino.R
+import com.cynorra.luxurycasino.ui.theme.CasinoGoldDark
+import com.cynorra.luxurycasino.ui.theme.CasinoGoldLight
+import androidx.compose.foundation.layout.heightIn
 
 @Composable
 fun PokerScreen(
@@ -95,7 +101,7 @@ fun PokerScreen(
                         letterSpacing = 2.sp
                     )
 
-                    Text("♦", color = CasinoGold, fontSize = 22.sp)
+                    GoldGlyph(CasinoIcon.DIAMOND_SUIT, size = 22.dp)
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -125,10 +131,19 @@ fun PokerScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(CasinoGreen, RoundedCornerShape(22.dp))
-                        .border(2.dp, CasinoGold.copy(alpha = 0.45f), RoundedCornerShape(22.dp))
-                        .padding(12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                        .heightIn(min = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.40f).dp)
+                        .background(
+                            androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color(0xFF15855A), Color(0xFF0A3B26))),
+                            RoundedCornerShape(22.dp)
+                        )
+                        .border(
+                            2.dp,
+                            androidx.compose.ui.graphics.Brush.linearGradient(listOf(CasinoGoldLight, CasinoGold, CasinoGoldDark)),
+                            RoundedCornerShape(22.dp)
+                        )
+                        .padding(14.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceEvenly
                 ) {
                     // AI / Rakip Eli
                     Text(
@@ -368,7 +383,7 @@ private fun PokerCardView(card: PlayingCard, hidden: Boolean = false) {
         contentAlignment = Alignment.Center
     ) {
         if (hidden) {
-            Text("♠", color = CasinoGold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            GoldGlyph(CasinoIcon.SPADE, size = 22.dp)
         } else {
             val isRed = card.suit == Suit.HEARTS || card.suit == Suit.DIAMONDS
             Text(

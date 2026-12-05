@@ -1,15 +1,16 @@
 package com.cynorra.luxurycasino.games.slot
 import com.cynorra.luxurycasino.core.i18n.L10n
+import com.cynorra.luxurycasino.R
 
-enum class SlotSymbol(val label: String, val icon: String, val multiplier3x: Int) {
-    CHERRY("Kiraz", "🍒", 3),
-    LEMON("Limon", "🍋", 5),
-    ORANGE("Portakal", "🍊", 8),
-    PLUM("Erik", "🍇", 12),
-    BELL("Çan", "🔔", 20),
-    BAR("BAR", "🍫", 40),
-    SEVEN("777", "7️⃣", 100),
-    DIAMOND("Elmas", "💎", 250)
+enum class SlotSymbol(val multiplier3x: Int) {
+    CHERRY(3),
+    LEMON(5),
+    ORANGE(8),
+    PLUM(12),
+    BELL(20),
+    BAR(40),
+    SEVEN(100),
+    DIAMOND(250)
 }
 
 enum class SlotPhase {
@@ -36,5 +37,5 @@ data class SlotState(
     val phase: SlotPhase = SlotPhase.IDLE,
     val winningLines: List<WinningLine> = emptyList(),
     val totalWonAmount: Int = 0,
-    val message: String = L10n.trEn("BAHİS SEÇİP ÇEVİRİN", "SELECT BET & SPIN")
+    val message: String = L10n.str(R.string.sl_msg_select_bet_spin)
 )

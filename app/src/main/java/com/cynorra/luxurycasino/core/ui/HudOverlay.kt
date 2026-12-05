@@ -43,7 +43,7 @@ import kotlinx.coroutines.delay
 data class ToastNotification(
     val title: String,
     val description: String,
-    val icon: String = "🏆"
+    val icon: CasinoIcon = CasinoIcon.TROPHY
 )
 
 @Composable
@@ -107,7 +107,7 @@ fun HudToastNotification(
                             .border(1.dp, CasinoGold.copy(alpha = 0.5f), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(notification.icon, fontSize = 20.sp)
+                        IconMedallion(icon = notification.icon, size = 34.dp)
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {

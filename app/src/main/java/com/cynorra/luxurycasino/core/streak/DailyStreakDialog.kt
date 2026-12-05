@@ -1,5 +1,7 @@
 package com.cynorra.luxurycasino.core.streak
 
+import com.cynorra.luxurycasino.core.ui.IconMedallion
+import com.cynorra.luxurycasino.core.ui.GoldGlyph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -32,6 +34,7 @@ import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
 import androidx.compose.ui.res.stringResource
 import com.cynorra.luxurycasino.R
+import com.cynorra.luxurycasino.core.i18n.L10n
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
 
 @Composable
@@ -170,8 +173,8 @@ private fun StreakDayCard(
         verticalArrangement = Arrangement.Center
     ) {
         Text(stringResource(R.string.streak_day_format, reward.day), color = if (isCurrent) CasinoGold else Color.Gray, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-        Text(reward.icon, fontSize = 16.sp)
-        Text("${reward.coins}", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
+        GoldGlyph(icon = reward.icon, size = 18.dp)
+        Text(L10n.number(reward.coins), color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
     }
 }
 
@@ -200,7 +203,7 @@ private fun StreakBigDayCard(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(reward.icon, fontSize = 22.sp)
+            IconMedallion(icon = reward.icon, size = 36.dp)
             Spacer(modifier = Modifier.size(10.dp))
             Column {
                 Text(stringResource(R.string.streak_day7_jackpot), color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
@@ -208,7 +211,7 @@ private fun StreakBigDayCard(
             }
         }
         Text(
-            "+${reward.coins}",
+            "+" + L10n.number(reward.coins),
             color = Color.Green,
             fontSize = 14.sp,
             fontWeight = FontWeight.ExtraBold

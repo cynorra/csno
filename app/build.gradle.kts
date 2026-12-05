@@ -18,7 +18,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
-        versionName = "2.1.0"
+        versionName = "2.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -55,9 +55,24 @@ android {
             if (hasReleaseKeystore) {
                 signingConfig = signingConfigs.getByName("release")
             }
+            // Release: CASINO canlı AdMob birimleri
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-4674211063760769~1966229804"
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-4674211063760769/1165505210\"")
+            buildConfigField("String", "ADMOB_BANNER2_ID", "\"ca-app-pub-4674211063760769/3707908079\"")
+            // Geçiş (interstitial) birimi henüz oluşturulmadı: boş = devre dışı
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"\"")
+            buildConfigField("String", "ADMOB_REWARDED_ID", "\"ca-app-pub-4674211063760769/2534427200\"")
+            buildConfigField("String", "ADMOB_NATIVE_ID", "\"ca-app-pub-4674211063760769/1774658117\"")
         }
         debug {
             isDebuggable = true
+            // Debug: Google resmi test birimleri (kendi canlı reklamlarına asla tıklama - AdMob politikası)
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
+            buildConfigField("String", "ADMOB_BANNER2_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
+            buildConfigField("String", "ADMOB_REWARDED_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
+            buildConfigField("String", "ADMOB_NATIVE_ID", "\"ca-app-pub-3940256099942544/2247696110\"")
         }
     }
 
@@ -111,6 +126,10 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.10.0"))
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-crashlytics")
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.firebase:firebase-config")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
 
     testImplementation("junit:junit:4.13.2")
 }

@@ -1,5 +1,6 @@
 package com.cynorra.luxurycasino.core.history
 
+import com.cynorra.luxurycasino.core.ui.GoldGlyph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.cynorra.luxurycasino.R
+import com.cynorra.luxurycasino.core.i18n.L10n
 import com.cynorra.luxurycasino.core.ui.BankrollSparklineChart
 import com.cynorra.luxurycasino.core.ui.LuxuryMetallicButton
 import com.cynorra.luxurycasino.core.ui.LuxuryModalSurface
@@ -130,20 +132,20 @@ fun TransactionHistoryDialog(
                                         .background(Color.Black.copy(alpha = 0.35f)),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(tx.category.icon, fontSize = 18.sp)
+                                    GoldGlyph(icon = tx.category.icon, size = 20.dp)
                                 }
 
                                 Spacer(modifier = Modifier.size(10.dp))
 
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = tx.description,
+                                        text = remember(tx.description) { L10n.resolve(tx.description) },
                                         color = Color.White,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 11.sp
                                     )
                                     Text(
-                                        text = "${tx.category.title} • ${dateFormat.format(Date(tx.timestamp))}",
+                                        text = stringResource(R.string.tx_category_date_format, tx.category.title, dateFormat.format(Date(tx.timestamp))),
                                         color = CasinoMuted,
                                         fontSize = 9.sp
                                     )
@@ -156,7 +158,7 @@ fun TransactionHistoryDialog(
 
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text(
-                                        text = "$prefix${tx.amount}",
+                                        text = prefix + L10n.number(tx.amount),
                                         color = amountColor,
                                         fontWeight = FontWeight.ExtraBold,
                                         fontSize = 12.sp
@@ -172,7 +174,14 @@ fun TransactionHistoryDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // İkinci banner birimi: kapat butonundan ayrık, yanlışlıkla tıklamayı önleyen boşlukla
+                com.cynorra.luxurycasino.core.ads.CasinoBannerAd(
+                    unitId = com.cynorra.luxurycasino.core.ads.AdIds.banner2
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
 
                 LuxuryMetallicButton(
                     text = stringResource(R.string.btn_close),

@@ -10,19 +10,23 @@ data class WheelSector(
     val id: Int,
     val rewardCoins: Int,
     val rewardXp: Long,
-    val label: String,
     val color: Color
-)
+) {
+    /** Locale-aware compact label (e.g. 1.500 / 1,500 / 25K) so no number is hard-coded as text. */
+    val label: String
+        get() = if (rewardCoins >= 20_000) "${rewardCoins / 1000}K"
+        else java.text.NumberFormat.getIntegerInstance(java.util.Locale.getDefault()).format(rewardCoins)
+}
 
 val WheelSectors = listOf(
-    WheelSector(0, 1_000, 50, "1.000", CasinoSurfaceVariant),
-    WheelSector(1, 2_500, 100, "2.500", CasinoGreen),
-    WheelSector(2, 5_000, 200, "5.000", CasinoSurfaceVariant),
-    WheelSector(3, 10_000, 400, "10.000", CardRed),
-    WheelSector(4, 1_500, 75, "1.500", CasinoSurfaceVariant),
-    WheelSector(5, 7_500, 300, "7.500", CasinoGreen),
-    WheelSector(6, 25_000, 1_000, "★ 25K ★", CasinoGold),
-    WheelSector(7, 3_000, 150, "3.000", CasinoSurfaceVariant)
+    WheelSector(0, 1_000, 50, CasinoSurfaceVariant),
+    WheelSector(1, 2_500, 100, CasinoGreen),
+    WheelSector(2, 5_000, 200, CasinoSurfaceVariant),
+    WheelSector(3, 10_000, 400, CardRed),
+    WheelSector(4, 1_500, 75, CasinoSurfaceVariant),
+    WheelSector(5, 7_500, 300, CasinoGreen),
+    WheelSector(6, 25_000, 1_000, CasinoGold),
+    WheelSector(7, 3_000, 150, CasinoSurfaceVariant)
 )
 
 data class FortuneWheelState(

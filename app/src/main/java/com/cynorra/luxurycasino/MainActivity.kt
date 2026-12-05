@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import com.cynorra.luxurycasino.core.i18n.AppLocaleManager
+import com.cynorra.luxurycasino.core.i18n.L10n
 import com.cynorra.luxurycasino.ui.theme.LuxuryCasinoTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,6 +21,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
 
         super.onCreate(savedInstanceState)
+        L10n.init(applicationContext)
 
         // Telefonlarda dikey görünüm, tablet ve katlanabilir cihazlarda tam responsive yönelim
         val isCompactPhone = resources.configuration.smallestScreenWidthDp < 600

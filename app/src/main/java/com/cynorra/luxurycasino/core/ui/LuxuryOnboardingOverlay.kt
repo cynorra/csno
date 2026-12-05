@@ -56,7 +56,7 @@ import kotlinx.coroutines.launch
 
 private data class OnboardingPage(
     @StringRes val badgeRes: Int,
-    val emoji: String,
+    val icon: CasinoIcon,
     @StringRes val titleRes: Int,
     @StringRes val subtitleRes: Int,
     val accent: Color
@@ -65,21 +65,21 @@ private data class OnboardingPage(
 private val onboardingPages = listOf(
     OnboardingPage(
         badgeRes = R.string.onboarding_page1_badge,
-        emoji = "♠️",
+        icon = CasinoIcon.SPADE,
         titleRes = R.string.onboarding_page1_title,
         subtitleRes = R.string.onboarding_page1_sub,
         accent = CasinoEmeraldGlow
     ),
     OnboardingPage(
         badgeRes = R.string.onboarding_page2_badge,
-        emoji = "🎡",
+        icon = CasinoIcon.WHEEL,
         titleRes = R.string.onboarding_page2_title,
         subtitleRes = R.string.onboarding_page2_sub,
         accent = CasinoAmber
     ),
     OnboardingPage(
         badgeRes = R.string.onboarding_page3_badge,
-        emoji = "💎",
+        icon = CasinoIcon.GEM,
         titleRes = R.string.onboarding_page3_title,
         subtitleRes = R.string.onboarding_page3_sub,
         accent = CasinoCrimson
@@ -184,7 +184,7 @@ fun LuxuryOnboardingOverlay(
                                 ),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(text = page.emoji, fontSize = if (metrics.isSmallPhone) 44.sp else 54.sp)
+                            GoldGlyph(icon = page.icon, size = if (metrics.isSmallPhone) 48.dp else 60.dp)
                         }
 
                         Spacer(modifier = Modifier.height(24.dp))

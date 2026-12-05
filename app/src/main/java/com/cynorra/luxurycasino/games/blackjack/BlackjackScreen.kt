@@ -1,5 +1,8 @@
 package com.cynorra.luxurycasino.games.blackjack
 
+import com.cynorra.luxurycasino.core.ui.CardFaceContent
+import com.cynorra.luxurycasino.core.ui.CasinoIcon
+import com.cynorra.luxurycasino.core.ui.GoldGlyph
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
@@ -13,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -100,7 +104,7 @@ fun BlackjackScreen(
                         letterSpacing = 2.sp
                     )
 
-                    Text("♠", color = CasinoGold, fontSize = 22.sp)
+                    GoldGlyph(CasinoIcon.SPADE, size = 22.dp)
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -135,7 +139,7 @@ fun BlackjackScreen(
                                 suffix = stringResource(R.string.coins_suffix)
                             )
                         }
-                        Text("♠", color = CasinoGold, fontSize = 26.sp)
+                        GoldGlyph(CasinoIcon.SPADE, size = 26.dp)
                     }
                 }
 
@@ -146,8 +150,10 @@ fun BlackjackScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.40f).dp)
                         .padding(18.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceEvenly
                 ) {
                     Text(
                         stringResource(R.string.bj_dealer),
@@ -414,12 +420,7 @@ private fun PlayingCardView(
             contentAlignment = Alignment.Center
         ) {
             if (hidden) {
-                Text(
-                    "♠",
-                    color = CasinoGold,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                GoldGlyph(CasinoIcon.SPADE, size = 26.dp)
             } else {
                 val isRed = card.suit == Suit.HEARTS || card.suit == Suit.DIAMONDS
                 Text(

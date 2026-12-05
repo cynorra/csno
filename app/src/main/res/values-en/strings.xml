@@ -8,12 +8,12 @@
     <string name="total_balance">TOTAL BALANCE</string>
     <string name="coins_suffix">COINS</string>
     <string name="coins_unit">Coins</string>
-    <string name="coins_amount_format">%1$d COINS</string>
-    <string name="coins_unit_format">%1$d Coins</string>
+    <string name="coins_amount_format">%1$,d COINS</string>
+    <string name="coins_unit_format">%1$,d Coins</string>
     <string name="claim_bonus">+5K CLAIM</string>
     <string name="claim_bonus_dynamic">+%1$dK CLAIM</string>
     <string name="vip_tier_label">%1$s %2$s</string>
-    <string name="xp_arrow_format">%1$d XP  ›</string>
+    <string name="xp_arrow_format">%1$,d XP  ›</string>
     <string name="tables_header">TABLE GAMES &amp; SLOTS</string>
     <string name="tables_active_count">5 TABLES LIVE</string>
     <string name="featured_badge">FEATURED TABLE</string>
@@ -70,22 +70,22 @@
     <string name="wheel_free_badge">FREE DAILY SPIN AVAILABLE</string>
     <string name="wheel_cooldown_format">COOLDOWN: %1$s</string>
     <string name="wheel_vip_center">VIP</string>
-    <string name="wheel_won_format">CONGRATS! +%1$d COINS &amp; +%2$d XP</string>
+    <string name="wheel_won_format">CONGRATS! +%1$,d COINS &amp; +%2$,d XP</string>
     <string name="wheel_spinning">SPINNING...</string>
     <string name="wheel_grand_prize">GRAND PRIZE: 25,000 COINS</string>
     <string name="wheel_wait_luck">GOOD LUCK...</string>
     <string name="wheel_spin_free">SPIN FOR FREE</string>
-    <string name="wheel_spin_paid">SPIN (%1$d COINS)</string>
+    <string name="wheel_spin_paid">SPIN (%1$,d COINS)</string>
 
     <!-- Daily Streak -->
     <string name="streak_title">7-DAY LOGIN STREAK</string>
     <string name="streak_ready">TODAY\'S REWARD IS READY!</string>
     <string name="streak_come_tomorrow">COME BACK TOMORROW</string>
-    <string name="streak_claim_format">CLAIM %1$d COINS (DAY %2$d)</string>
+    <string name="streak_claim_format">CLAIM %1$,d COINS (DAY %2$d)</string>
     <string name="streak_claimed_today">CLAIMED TODAY</string>
     <string name="streak_day_format">DAY %1$d</string>
     <string name="streak_day7_jackpot">DAY 7 - GRAND JACKPOT</string>
-    <string name="streak_xp_reward">+%1$d VIP XP BONUS</string>
+    <string name="streak_xp_reward">+%1$,d VIP XP BONUS</string>
 
     <!-- Coin Store -->
     <string name="store_title">VIP COIN STORE</string>
@@ -94,14 +94,14 @@
     <string name="store_watch_video">Watch a short sponsored video</string>
     <string name="store_packages_header">COIN PACKAGES</string>
     <string name="store_best_badge">BEST</string>
-    <string name="store_bonus_format">%1$d + %2$d BONUS</string>
+    <string name="store_bonus_format">%1$,d + %2$,d BONUS</string>
 
     <!-- VIP Profile -->
-    <string name="vip_total_xp_format">%1$d TOTAL EXPERIENCE (XP)</string>
+    <string name="vip_total_xp_format">%1$,d TOTAL EXPERIENCE (XP)</string>
     <string name="vip_level_progress">Tier Progress</string>
-    <string name="vip_achievements_header">UNLOCKED ACHIEVEMENTS</string>
+    <string name="vip_achievements_header">ACHIEVEMENTS</string>
     <string name="vip_unlocked">UNLOCKED</string>
-    <string name="vip_xp_reward">+%1$d XP</string>
+    <string name="vip_xp_reward">+%1$,d XP</string>
 
     <!-- Settings & Responsible Gaming -->
     <string name="settings_title">GAME SETTINGS</string>
@@ -133,7 +133,7 @@
     <string name="bj_hand_format">HAND %1$d</string>
     <string name="bj_score_format">SCORE: %1$d</string>
     <string name="bj_select_chip">SELECT BET CHIP</string>
-    <string name="bj_deal_format">DEAL CARDS (%1$d COINS)</string>
+    <string name="bj_deal_format">DEAL CARDS (%1$,d COINS)</string>
     <string name="bj_hit">HIT</string>
     <string name="bj_stand">STAND</string>
     <string name="bj_double">DOUBLE</string>
@@ -144,14 +144,14 @@
     <!-- Poker -->
     <string name="poker_table_pot">TABLE POT</string>
     <string name="poker_ai_opponent">VIP AI / OPPONENT</string>
-    <string name="poker_pot_format">POT: %1$d</string>
+    <string name="poker_pot_format">POT: %1$,d</string>
     <string name="poker_community_cards">COMMUNITY CARDS</string>
     <string name="poker_your_hand">YOUR HAND</string>
-    <string name="poker_sit_table">JOIN TABLE (BLIND: %1$d)</string>
+    <string name="poker_sit_table">JOIN TABLE (BLIND: %1$,d)</string>
     <string name="poker_fold">FOLD</string>
-    <string name="poker_call_format">CALL (%1$d)</string>
+    <string name="poker_call_format">CALL (%1$,d)</string>
     <string name="poker_check">CHECK</string>
-    <string name="poker_raise_format">RAISE (+%1$d)</string>
+    <string name="poker_raise_format">RAISE (+%1$,d)</string>
     <string name="poker_new_hand">START NEW HAND</string>
 
     <!-- Roulette -->
@@ -164,7 +164,7 @@
     <string name="roulette_even">EVEN</string>
     <string name="roulette_odd">ODD</string>
     <string name="roulette_clear">CLEAR</string>
-    <string name="roulette_spin_format">SPIN (%1$d COINS)</string>
+    <string name="roulette_spin_format">SPIN (%1$,d COINS)</string>
     <string name="roulette_new_bet">PLACE NEW BET</string>
 
     <!-- Slot -->
@@ -173,13 +173,132 @@
     <string name="slot_spinning">SPINNING...</string>
     <string name="slot_spin">SPIN</string>
     <string name="slot_payout_header">PAYOUT MULTIPLIERS (3-OF-A-KIND)</string>
-    <string name="slot_payout_col1">💎 Diamond: 250x\n7️⃣ 777: 100x\n🍫 BAR: 40x\n🔔 Bell: 20x</string>
-    <string name="slot_payout_col2">🍇 Plum: 12x\n🍊 Orange: 8x\n🍋 Lemon: 5x\n🍒 Cherry: 3x</string>
 
     <!-- Solitaire -->
     <string name="solitaire_foundation">FOUNDATION CARDS</string>
     <string name="solitaire_round_win">ROUND WIN</string>
-    <string name="solitaire_round_win_format">+%1$d COINS</string>
-    <string name="solitaire_buy_deck">BUY DECK (%1$d COINS)</string>
+    <string name="solitaire_round_win_format">+%1$,d COINS</string>
+    <string name="solitaire_buy_deck">BUY DECK (%1$,d COINS)</string>
     <string name="solitaire_end_round">END ROUND / FOLD</string>
+
+    <!-- Game messages (engine/ViewModel) -->
+    <string name="bj_msg_place_your_bet">PLACE YOUR BET</string>
+    <string name="bj_msg_your_turn">YOUR TURN</string>
+    <string name="bj_msg_choose_your_move">CHOOSE YOUR MOVE</string>
+    <string name="bj_msg_playing_hand_1">PLAYING HAND 1</string>
+    <string name="bj_msg_playing_hand">PLAYING HAND %1$s</string>
+    <string name="bj_msg_dealer_wins">DEALER WINS</string>
+    <string name="bj_msg_push_tie">PUSH (TIE)</string>
+    <string name="bj_msg_round_over">ROUND OVER</string>
+    <string name="rl_msg_place_your_bets">PLACE YOUR BETS</string>
+    <string name="rl_msg_coins_placed">+%1$s COINS PLACED</string>
+    <string name="rl_msg_bets_cleared">BETS CLEARED</string>
+    <string name="rl_msg_wheel_spinning">WHEEL SPINNING...</string>
+    <string name="rl_msg_congrats_you_won_coins">CONGRATS! YOU WON +%1$s COINS!</string>
+    <string name="rl_msg_try_your_luck_again">TRY YOUR LUCK AGAIN</string>
+    <string name="rl_msg_new_round_place_your_bets">NEW ROUND: PLACE YOUR BETS</string>
+    <string name="pk_msg_you">You</string>
+    <string name="pk_msg_dealer_vip_ai">Dealer / VIP AI</string>
+    <string name="pk_msg_join_the_table">JOIN THE TABLE</string>
+    <string name="pk_msg_not_enough_cards">Not Enough Cards</string>
+    <string name="pk_msg_royal_flush">Royal Flush</string>
+    <string name="pk_msg_straight_flush_high">Straight Flush (%1$s High)</string>
+    <string name="pk_msg_four_of_a_kind">Four of a Kind (%1$s)</string>
+    <string name="pk_msg_full_house_s_over_s">Full House (%1$ss over %2$ss)</string>
+    <string name="pk_msg_flush">Flush</string>
+    <string name="pk_msg_straight_high">Straight (%1$s High)</string>
+    <string name="pk_msg_three_of_a_kind">Three of a Kind (%1$s)</string>
+    <string name="pk_msg_two_pair">Two Pair</string>
+    <string name="pk_msg_one_pair">One Pair (%1$s)</string>
+    <string name="pk_msg_high_card">High Card</string>
+    <string name="pk_msg_your_turn_call_or_raise">YOUR TURN: CALL OR RAISE</string>
+    <string name="pk_msg_flop_dealt">FLOP DEALT: %1$s</string>
+    <string name="pk_msg_turn_dealt">TURN DEALT: %1$s</string>
+    <string name="pk_msg_river_dealt">RIVER DEALT: %1$s</string>
+    <string name="pk_msg_you_won">YOU WON! (%1$s > %2$s)</string>
+    <string name="pk_msg_dealer_wins">DEALER WINS! (%1$s > %2$s)</string>
+    <string name="pk_msg_split_pot">SPLIT POT! (%1$s)</string>
+    <string name="pk_msg_round_complete">ROUND COMPLETE</string>
+    <string name="pk_msg_you_folded_dealer_takes_the">YOU FOLDED. DEALER TAKES THE POT.</string>
+    <string name="pk_msg_hand_over">HAND OVER</string>
+    <string name="pk_msg_opponent_folded_you_won_coins">OPPONENT FOLDED! YOU WON +%1$s COINS</string>
+    <string name="sl_msg_select_bet_spin">SELECT BET &amp; SPIN</string>
+    <string name="sl_msg_reels_spinning">REELS SPINNING...</string>
+    <string name="sl_msg_jackpot_big_win_coins">JACKPOT! BIG WIN: +%1$s COINS!</string>
+    <string name="sl_msg_congrats_you_won_coins">CONGRATS! YOU WON +%1$s COINS!</string>
+    <string name="sl_msg_try_again">TRY AGAIN</string>
+    <string name="so_msg_join_the_table_vegas_solitaire">JOIN THE TABLE (VEGAS SOLITAIRE)</string>
+    <string name="so_msg_move_cards_to_foundations">MOVE CARDS TO FOUNDATIONS</string>
+    <string name="so_msg_coins_won">+%1$s COINS WON</string>
+    <string name="so_msg_round_over_won_coins">ROUND OVER (WON: %1$s COINS)</string>
+    <string name="tx_desc_rewarded_video_ad">Rewarded Video Ad (+%1$s)</string>
+    <string name="tx_desc_coin_package">Coin Package (%1$s)</string>
+    <string name="tx_desc_daily_streak_reward_day">Daily Streak Reward (Day %1$s)</string>
+    <string name="tx_desc_fortune_wheel_reward">Fortune Wheel Reward (%1$s)</string>
+    <string name="tx_desc_daily_vip_vault_bonus">Daily VIP Vault Bonus</string>
+    <string name="tx_desc_vault_balance_reset">Vault Balance Reset</string>
+
+    <!-- Catalog / VIP / Category -->
+    <string name="vip_tier_bronze">Bronze VIP</string>
+    <string name="vip_tier_silver">Silver VIP</string>
+    <string name="vip_tier_gold">Gold VIP</string>
+    <string name="vip_tier_platinum">Platinum VIP</string>
+    <string name="vip_tier_diamond">Diamond VIP</string>
+    <string name="vip_tier_black">Black Card Elite</string>
+    <string name="ach_first_hand_title">First Hand</string>
+    <string name="ach_first_hand_desc">Play your first card or table game</string>
+    <string name="ach_blackjack_natural_title">Natural 21</string>
+    <string name="ach_blackjack_natural_desc">Hit a natural Blackjack hand</string>
+    <string name="ach_roulette_straight_title">Wheel of Fortune</string>
+    <string name="ach_roulette_straight_desc">Win a straight-up single number bet in Roulette</string>
+    <string name="ach_poker_full_house_title">Royal Table</string>
+    <string name="ach_poker_full_house_desc">Make a Full House or higher in Poker</string>
+    <string name="ach_slot_jackpot_title">Grand Jackpot</string>
+    <string name="ach_slot_jackpot_desc">Hit triple Diamonds or triple 7s in Slots</string>
+    <string name="ach_high_roller_title">High Roller</string>
+    <string name="ach_high_roller_desc">Reach 100,000 coins in total balance</string>
+    <string name="cat_blackjack">Blackjack</string>
+    <string name="cat_roulette">European Roulette</string>
+    <string name="cat_poker">Texas Hold\'em</string>
+    <string name="cat_slot">VIP 777 Slots</string>
+    <string name="cat_solitaire">Vegas Solitaire</string>
+    <string name="cat_wheel">Fortune Wheel</string>
+    <string name="cat_bonus">Vault Bonus</string>
+    <string name="cat_system">System</string>
+    <string name="pack_starter">STARTER PACK</string>
+    <string name="pack_pro">VIP BOOST PACK</string>
+    <string name="pack_high_roller">HIGH ROLLER VAULT</string>
+    <string name="pack_billionaire">ELITE BILLIONAIRE VAULT</string>
+    <string name="price_starter">$0.99</string>
+    <string name="price_pro">$2.99</string>
+    <string name="price_high_roller">$6.99</string>
+    <string name="price_billionaire">$14.99</string>
+
+    <!-- Reklam / ortak biçimler -->
+    <string name="ad_badge_sponsored">SPONSORED</string>
+    <string name="ad_not_ready">Ad is not ready yet, please try again shortly.</string>
+    <string name="profile_tier_xp_format">%1$s • %2$,d XP</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="solitaire_foundation_progress">%1$d / 52</string>
+    <string name="tx_category_date_format">%1$s • %2$s</string>
+
+    <!-- Bulut / Backend -->
+    <string name="settings_cloud_title">Cloud Backup</string>
+    <string name="cloud_status_synced">Synced</string>
+    <string name="cloud_status_connecting">Connecting…</string>
+    <string name="cloud_status_offline">Offline</string>
+    <string name="cloud_status_disabled">Off</string>
+
+    <!-- Slot ödeme tablosu -->
+    <string name="slot_paytable_row">%1$s: %2$dx</string>
+    <string name="slot_sym_cherry">Cherry</string>
+    <string name="slot_sym_lemon">Lemon</string>
+    <string name="slot_sym_orange">Orange</string>
+    <string name="slot_sym_plum">Plum</string>
+    <string name="slot_sym_bell">Bell</string>
+    <string name="slot_sym_bar">BAR</string>
+    <string name="slot_sym_seven">777</string>
+    <string name="slot_sym_diamond">Diamond</string>
+
+    <string name="store_coming_soon">SOON</string>
 </resources>

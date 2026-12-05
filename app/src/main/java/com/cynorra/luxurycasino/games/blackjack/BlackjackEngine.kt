@@ -2,6 +2,7 @@ package com.cynorra.luxurycasino.games.blackjack
 
 import java.security.SecureRandom
 import com.cynorra.luxurycasino.core.i18n.L10n
+import com.cynorra.luxurycasino.R
 
 class BlackjackEngine {
 
@@ -42,7 +43,7 @@ class BlackjackEngine {
             deck = deck,
             status = RoundStatus.PLAYER_TURN,
             results = emptyList(),
-            message = L10n.trEn("SIRA SİZDE", "YOUR TURN")
+            message = L10n.str(R.string.bj_msg_your_turn)
         )
 
         if (playerHand.isBlackjack) {
@@ -69,7 +70,7 @@ class BlackjackEngine {
         return if (hands[state.activeHandIndex].isBust || hands[state.activeHandIndex].score == 21) {
             completeActiveHand(updated)
         } else {
-            updated.copy(message = L10n.trEn("HAMLENİZİ SEÇİN", "CHOOSE YOUR MOVE"))
+            updated.copy(message = L10n.str(R.string.bj_msg_choose_your_move))
         }
     }
 
@@ -130,7 +131,7 @@ class BlackjackEngine {
             playerHands = listOf(firstHand, secondHand),
             activeHandIndex = 0,
             deck = state.deck.drop(2),
-            message = L10n.trEn("1. EL OYNANIYOR", "PLAYING HAND 1")
+            message = L10n.str(R.string.bj_msg_playing_hand_1)
         )
     }
 
@@ -144,7 +145,7 @@ class BlackjackEngine {
         if (nextIndex != null) {
             return state.copy(
                 activeHandIndex = nextIndex,
-                message = L10n.trEn("${nextIndex + 1}. EL OYNANIYOR", "PLAYING HAND ${nextIndex + 1}")
+                message = L10n.str(R.string.bj_msg_playing_hand, nextIndex + 1)
             )
         }
 
@@ -193,11 +194,11 @@ class BlackjackEngine {
         }
 
         val message = when {
-            results.all { it == HandResult.LOSS } -> L10n.trEn("KASA KAZANDI", "DEALER WINS")
-            results.all { it == HandResult.PUSH } -> L10n.trEn("BERABERE (PUSH)", "PUSH (TIE)")
+            results.all { it == HandResult.LOSS } -> L10n.str(R.string.bj_msg_dealer_wins)
+            results.all { it == HandResult.PUSH } -> L10n.str(R.string.bj_msg_push_tie)
             results.any { it == HandResult.BLACKJACK } -> "BLACKJACK!"
             results.any { it == HandResult.WIN } -> "KAZANDINIZ!"
-            else -> L10n.trEn("TUR BİTTİ", "ROUND OVER")
+            else -> L10n.str(R.string.bj_msg_round_over)
         }
 
         return state.copy(

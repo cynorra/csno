@@ -2,6 +2,7 @@ package com.cynorra.luxurycasino.games.poker
 
 import com.cynorra.luxurycasino.games.blackjack.PlayingCard
 import com.cynorra.luxurycasino.core.i18n.L10n
+import com.cynorra.luxurycasino.R
 
 enum class HandRank(val score: Int, val label: String) {
     HIGH_CARD(1, "Yüksek Kart"),
@@ -51,8 +52,8 @@ data class PokerPlayer(
 
 data class PokerState(
     val balance: Int = 25_000,
-    val user: PokerPlayer = PokerPlayer(name = L10n.trEn("Siz", "You")),
-    val ai: PokerPlayer = PokerPlayer(name = L10n.trEn("Kurpiyer / VIP AI", "Dealer / VIP AI")),
+    val user: PokerPlayer = PokerPlayer(name = L10n.str(R.string.pk_msg_you)),
+    val ai: PokerPlayer = PokerPlayer(name = L10n.str(R.string.pk_msg_dealer_vip_ai)),
     val communityCards: List<PlayingCard> = emptyList(),
     val deck: List<PlayingCard> = emptyList(),
     val pot: Int = 0,
@@ -60,7 +61,7 @@ data class PokerState(
     val smallBlind: Int = 250,
     val bigBlind: Int = 500,
     val phase: PokerPhase = PokerPhase.ANTE,
-    val message: String = L10n.trEn("MASAYA OTURUN", "JOIN THE TABLE"),
+    val message: String = L10n.str(R.string.pk_msg_join_the_table),
     val winnerMessage: String = "",
     val userEvaluation: HandEvaluation? = null,
     val aiEvaluation: HandEvaluation? = null

@@ -63,6 +63,15 @@ fun CasinoApp() {
     val activity = context as? Activity
     val adMobManager = remember { AdMobManager(context.applicationContext) }
     val settingsRepository = remember { SettingsRepository(context.applicationContext) }
+    val cloudSync = remember { com.cynorra.luxurycasino.core.backend.CloudSyncManager.get(context.applicationContext) }
+
+    // Backend: anonim giriş + Firestore senkronu + Remote Config (arka planda, UI'yı bloklamaz)
+    LaunchedEffect(Unit) {
+        cloudSync.start()
+        val remote = com.cynorra.luxurycasino.core.backend.RemoteSettings.fetch(context.applicationContext)
+        adMobManager.rewardCoins = remote.rewardCoins
+        adMobManager.interstitialMinIntervalMs = remote.interstitialIntervalSec * 1_000L
+    }
     val onboardingCompleted by settingsRepository.onboardingCompletedFlow.collectAsState(initial = true)
     val scope = rememberCoroutineScope()
 
@@ -84,6 +93,11 @@ fun CasinoApp() {
         } else {
             currentScreen = CasinoScreen.LOBBY
         }
+    }
+
+    // Sistem Geri tuşu / hareketi oyun ekranlarından lobiye döner (uygulamadan çıkmaz)
+    androidx.activity.compose.BackHandler(enabled = currentScreen != CasinoScreen.LOBBY) {
+        navigateBackToLobby()
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

@@ -49,6 +49,7 @@ import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
 import androidx.compose.ui.res.stringResource
 import com.cynorra.luxurycasino.R
+import androidx.compose.foundation.layout.width
 
 @Composable
 fun SlotScreen(
@@ -177,7 +178,7 @@ fun SlotScreen(
                                                 .border(1.dp, CasinoGold.copy(alpha = 0.25f), RoundedCornerShape(8.dp)),
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            Text(symbol.icon, fontSize = 28.sp)
+                                            com.cynorra.luxurycasino.core.ui.SlotSymbolArt(symbol = symbol, size = 34.dp)
                                         }
                                     }
                                 }
@@ -254,12 +255,24 @@ fun SlotScreen(
                 ) {
                     Text(stringResource(R.string.slot_payout_header), color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(stringResource(R.string.slot_payout_col1), color = Color.White, fontSize = 11.sp, lineHeight = 16.sp)
-                        Text(stringResource(R.string.slot_payout_col2), color = Color.White, fontSize = 11.sp, lineHeight = 16.sp)
+                    val rows = SlotSymbol.entries.sortedByDescending { it.multiplier3x }.chunked(2)
+                    rows.forEach { pair ->
+                        Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                            pair.forEach { sym ->
+                                Row(
+                                    modifier = Modifier.weight(1f),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    com.cynorra.luxurycasino.core.ui.SlotSymbolArt(symbol = sym, size = 24.dp)
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = stringResource(R.string.slot_paytable_row, stringResource(slotSymbolName(sym)), sym.multiplier3x),
+                                        color = Color.White,
+                                        fontSize = 12.sp
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -268,4 +281,16 @@ fun SlotScreen(
             ConfettiCelebration(isActive = hasWon)
         }
     }
+}
+
+@androidx.annotation.StringRes
+private fun slotSymbolName(symbol: SlotSymbol): Int = when (symbol) {
+    SlotSymbol.CHERRY -> R.string.slot_sym_cherry
+    SlotSymbol.LEMON -> R.string.slot_sym_lemon
+    SlotSymbol.ORANGE -> R.string.slot_sym_orange
+    SlotSymbol.PLUM -> R.string.slot_sym_plum
+    SlotSymbol.BELL -> R.string.slot_sym_bell
+    SlotSymbol.BAR -> R.string.slot_sym_bar
+    SlotSymbol.SEVEN -> R.string.slot_sym_seven
+    SlotSymbol.DIAMOND -> R.string.slot_sym_diamond
 }

@@ -1,5 +1,7 @@
 package com.cynorra.luxurycasino.core.store
 
+import com.cynorra.luxurycasino.core.ui.CasinoIcon
+import com.cynorra.luxurycasino.core.ui.IconMedallion
 import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,6 +42,7 @@ import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
 import androidx.compose.ui.res.stringResource
 import com.cynorra.luxurycasino.R
+import com.cynorra.luxurycasino.core.i18n.L10n
 
 @Composable
 fun CoinStoreDialog(
@@ -93,13 +96,14 @@ fun CoinStoreDialog(
                         if (activity != null) {
                             adMobManager.showRewardedAd(
                                 activity = activity,
-                                onUserEarnedReward = { coins ->
-                                    onWatchAdReward(coins)
-                                },
-                                onAdClosed = {}
+                                onUserEarnedReward = { coins -> onWatchAdReward(coins) },
+                                onAdClosed = {},
+                                onNotReady = {
+                                    android.widget.Toast
+                                        .makeText(context, context.getString(R.string.ad_not_ready), android.widget.Toast.LENGTH_SHORT)
+                                        .show()
+                                }
                             )
-                        } else {
-                            onWatchAdReward(10_000)
                         }
                     }
                     .padding(12.dp)
@@ -110,7 +114,7 @@ fun CoinStoreDialog(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("📺", fontSize = 24.sp)
+                        IconMedallion(icon = CasinoIcon.VIDEO, size = 42.dp, accent = CasinoGreen)
                         Spacer(modifier = Modifier.size(10.dp))
                         Column {
                             Text(
@@ -133,7 +137,7 @@ fun CoinStoreDialog(
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Text(
-                            "+10.000",
+                            "+" + L10n.number(adMobManager.rewardCoins),
                             color = Color.White,
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 11.sp
@@ -167,16 +171,15 @@ fun CoinStoreDialog(
                             .background(CasinoSurfaceVariant, RoundedCornerShape(12.dp))
                             .border(
                                 width = if (pack.isBestValue || pack.isPopular) 1.5.dp else 1.dp,
-                                color = if (pack.isBestValue) CasinoGold else if (pack.isPopular) CardRed else Color.White.copy(alpha = 0.1f),
+                                color = if (pack.isBestValue) CasinoGold else if (pack.isPopular) CasinoGreen else Color.White.copy(alpha = 0.1f),
                                 shape = RoundedCornerShape(12.dp)
                             )
-                            .clickable { onPurchasePackage(pack) }
                             .padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(pack.icon, fontSize = 24.sp)
+                            IconMedallion(icon = pack.icon, size = 42.dp)
                             Spacer(modifier = Modifier.size(10.dp))
                             Column {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -207,16 +210,18 @@ fun CoinStoreDialog(
                             }
                         }
 
+                        // Play Billing bağlanana kadar gerçek para satışı yok: ödeme almadan coin verilmez.
                         Button(
-                            onClick = { onPurchasePackage(pack) },
+                            onClick = {},
+                            enabled = false,
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = CasinoGold,
-                                contentColor = Color.Black
+                                disabledContainerColor = Color.White.copy(alpha = 0.08f),
+                                disabledContentColor = CasinoMuted
                             ),
                             modifier = Modifier.height(34.dp)
                         ) {
-                            Text(pack.formattedPrice, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
+                            Text(stringResource(R.string.store_coming_soon), fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
                         }
                     }
                 }

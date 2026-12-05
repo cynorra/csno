@@ -109,13 +109,13 @@ fun GameCardArtwork(
                         )
                     }
                 }
-                Text(
-                    text = "A♠",
-                    color = CardBlack,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Black,
-                    modifier = Modifier.padding(start = 12.dp, top = 2.dp)
-                )
+                Column(
+                    modifier = Modifier.padding(start = 12.dp, top = 2.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(text = "A", color = CardBlack, fontSize = 14.sp, fontWeight = FontWeight.Black, lineHeight = 16.sp)
+                    TintedGlyph(icon = CasinoIcon.SPADE, tint = CardBlack, size = 17.dp)
+                }
             }
         }
 
@@ -206,13 +206,13 @@ fun GameCardArtwork(
                         )
                     }
                 }
-                Text(
-                    text = "K♦",
-                    color = CardRed,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Black,
-                    modifier = Modifier.padding(start = 14.dp, top = 2.dp)
-                )
+                Column(
+                    modifier = Modifier.padding(start = 14.dp, top = 2.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(text = "K", color = CardRed, fontSize = 14.sp, fontWeight = FontWeight.Black, lineHeight = 16.sp)
+                    TintedGlyph(icon = CasinoIcon.DIAMOND_SUIT, tint = CardRed, size = 17.dp)
+                }
             }
         }
 
@@ -234,10 +234,10 @@ fun GameCardArtwork(
             ) {
                 Text(
                     text = "777",
-                    color = CasinoGoldLight,
                     fontSize = 21.sp,
                     fontWeight = FontWeight.Black,
-                    letterSpacing = 1.sp
+                    letterSpacing = 1.sp,
+                    style = androidx.compose.ui.text.TextStyle(brush = GoldBrush)
                 )
             }
         }
@@ -268,13 +268,13 @@ fun GameCardArtwork(
                         )
                     }
                 }
-                Text(
-                    text = "Q♥",
-                    color = CardRed,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Black,
-                    modifier = Modifier.padding(start = 16.dp, top = 12.dp)
-                )
+                Column(
+                    modifier = Modifier.padding(start = 16.dp, top = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(text = "Q", color = CardRed, fontSize = 12.sp, fontWeight = FontWeight.Black, lineHeight = 14.sp)
+                    TintedGlyph(icon = CasinoIcon.HEART, tint = CardRed, size = 15.dp)
+                }
             }
         }
     }

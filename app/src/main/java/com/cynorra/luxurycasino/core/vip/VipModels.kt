@@ -1,23 +1,27 @@
 package com.cynorra.luxurycasino.core.vip
 
+import com.cynorra.luxurycasino.core.ui.CasinoIcon
+import androidx.annotation.StringRes
+import androidx.compose.ui.graphics.Color
+import com.cynorra.luxurycasino.R
 import com.cynorra.luxurycasino.core.i18n.L10n
 
 enum class VipTier(
-    private val trTitle: String,
-    private val enTitle: String,
+    @StringRes private val titleRes: Int,
     val minXp: Long,
-    val badgeSymbol: String,
+    val badgeIcon: CasinoIcon,
+    val badgeColor: Color,
     val dailyBonusMultiplier: Double
 ) {
-    BRONZE("Bronz VIP", "Bronze VIP", 0L, "🥉", 1.0),
-    SILVER("Gümüş VIP", "Silver VIP", 5_000L, "🥈", 1.25),
-    GOLD("Altın VIP", "Gold VIP", 20_000L, "🥇", 1.5),
-    PLATINUM("Platin VIP", "Platinum VIP", 60_000L, "🏆", 2.0),
-    DIAMOND("Elmas VIP", "Diamond VIP", 150_000L, "💎", 3.0),
-    BLACK("Black Card Elit", "Black Card Elite", 400_000L, "👑", 5.0);
+    BRONZE(R.string.vip_tier_bronze, 0L, CasinoIcon.MEDAL, Color(0xFFCD7F32), 1.0),
+    SILVER(R.string.vip_tier_silver, 5_000L, CasinoIcon.MEDAL, Color(0xFFC9D1D9), 1.25),
+    GOLD(R.string.vip_tier_gold, 20_000L, CasinoIcon.MEDAL, Color(0xFFFFD36B), 1.5),
+    PLATINUM(R.string.vip_tier_platinum, 60_000L, CasinoIcon.TROPHY, Color(0xFFE5E4E2), 2.0),
+    DIAMOND(R.string.vip_tier_diamond, 150_000L, CasinoIcon.GEM, Color(0xFF7FE7FF), 3.0),
+    BLACK(R.string.vip_tier_black, 400_000L, CasinoIcon.CROWN, Color(0xFFF5D98B), 5.0);
 
     val title: String
-        get() = L10n.trEn(trTitle, enTitle)
+        get() = L10n.str(titleRes)
 
     companion object {
         fun fromXp(xp: Long): VipTier {
@@ -27,67 +31,53 @@ enum class VipTier(
 }
 
 enum class AchievementId(
-    private val trTitle: String,
-    private val enTitle: String,
-    private val trDescription: String,
-    private val enDescription: String,
+    @StringRes private val titleRes: Int,
+    @StringRes private val descriptionRes: Int,
     val xpReward: Long,
-    val icon: String
+    val icon: CasinoIcon
 ) {
     FIRST_HAND(
-        "İlk Heyecan",
-        "First Hand",
-        "İlk kart veya masa oyununu oyna",
-        "Play your first card or table game",
+        R.string.ach_first_hand_title,
+        R.string.ach_first_hand_desc,
         500L,
-        "🃏"
+        CasinoIcon.CARDS
     ),
     BLACKJACK_NATURAL(
-        "Kusursuz 21",
-        "Natural 21",
-        "Doğal bir Blackjack eli yakala",
-        "Hit a natural Blackjack hand",
+        R.string.ach_blackjack_natural_title,
+        R.string.ach_blackjack_natural_desc,
         1_500L,
-        "♠"
+        CasinoIcon.SPADE
     ),
     ROULETTE_STRAIGHT(
-        "Kaderin Çarkı",
-        "Wheel of Fortune",
-        "Rulette tek sayı (Straight) bahsi tuttur",
-        "Win a straight-up single number bet in Roulette",
+        R.string.ach_roulette_straight_title,
+        R.string.ach_roulette_straight_desc,
         3_000L,
-        "🎡"
+        CasinoIcon.WHEEL
     ),
     POKER_FULL_HOUSE(
-        "Kraliyet Masası",
-        "Royal Table",
-        "Pokerde Ful veya daha yüksek bir el oluştur",
-        "Make a Full House or higher in Poker",
+        R.string.ach_poker_full_house_title,
+        R.string.ach_poker_full_house_desc,
         4_000L,
-        "♦"
+        CasinoIcon.DIAMOND_SUIT
     ),
     SLOT_JACKPOT(
-        "Büyük Jackpot",
-        "Grand Jackpot",
-        "Slot makinesinde 3 Elmas veya 3 Yedi yakala",
-        "Hit triple Diamonds or triple 7s in Slots",
+        R.string.ach_slot_jackpot_title,
+        R.string.ach_slot_jackpot_desc,
         5_000L,
-        "🎰"
+        CasinoIcon.DICE
     ),
     HIGH_ROLLER(
-        "High Roller",
-        "High Roller",
-        "Toplam bakiyede 100.000 jetona ulaş",
-        "Reach 100,000 coins in total balance",
+        R.string.ach_high_roller_title,
+        R.string.ach_high_roller_desc,
         10_000L,
-        "💰"
+        CasinoIcon.COINS
     );
 
     val title: String
-        get() = L10n.trEn(trTitle, enTitle)
+        get() = L10n.str(titleRes)
 
     val description: String
-        get() = L10n.trEn(trDescription, enDescription)
+        get() = L10n.str(descriptionRes)
 }
 
 data class UserProfileState(

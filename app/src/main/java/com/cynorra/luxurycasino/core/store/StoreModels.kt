@@ -1,24 +1,25 @@
 package com.cynorra.luxurycasino.core.store
 
+import com.cynorra.luxurycasino.core.ui.CasinoIcon
+import androidx.annotation.StringRes
+import com.cynorra.luxurycasino.R
 import com.cynorra.luxurycasino.core.i18n.L10n
 
 data class CoinPackage(
     val id: String,
-    private val trTitle: String,
-    private val enTitle: String,
+    @StringRes val titleRes: Int,
     val coins: Int,
     val bonusCoins: Int = 0,
-    private val trPrice: String,
-    private val enPrice: String,
+    @StringRes private val priceRes: Int,
     val isBestValue: Boolean = false,
     val isPopular: Boolean = false,
-    val icon: String = "💰"
+    val icon: CasinoIcon = CasinoIcon.COINS
 ) {
     val title: String
-        get() = L10n.trEn(trTitle, enTitle)
+        get() = L10n.str(titleRes)
 
     val formattedPrice: String
-        get() = L10n.trEn(trPrice, enPrice)
+        get() = L10n.str(priceRes)
 
     val totalCoins: Int
         get() = coins + bonusCoins
@@ -27,44 +28,36 @@ data class CoinPackage(
 val StoreCatalog = listOf(
     CoinPackage(
         id = "coins_pack_starter",
-        trTitle = "BAŞLANGIÇ PAKETİ",
-        enTitle = "STARTER PACK",
+        titleRes = R.string.pack_starter,
         coins = 50_000,
         bonusCoins = 0,
-        trPrice = "₺29,99",
-        enPrice = "$0.99",
-        icon = "🪙"
+        priceRes = R.string.price_starter,
+        icon = CasinoIcon.COIN
     ),
     CoinPackage(
         id = "coins_pack_pro",
-        trTitle = "VIP DESTEK PAKETİ",
-        enTitle = "VIP BOOST PACK",
+        titleRes = R.string.pack_pro,
         coins = 150_000,
         bonusCoins = 25_000,
-        trPrice = "₺79,99",
-        enPrice = "$2.99",
+        priceRes = R.string.price_pro,
         isPopular = true,
-        icon = "💰"
+        icon = CasinoIcon.COINS
     ),
     CoinPackage(
         id = "coins_pack_high_roller",
-        trTitle = "HIGH ROLLER KASASI",
-        enTitle = "HIGH ROLLER VAULT",
+        titleRes = R.string.pack_high_roller,
         coins = 500_000,
         bonusCoins = 150_000,
-        trPrice = "₺199,99",
-        enPrice = "$6.99",
-        icon = "💎"
+        priceRes = R.string.price_high_roller,
+        icon = CasinoIcon.GEM
     ),
     CoinPackage(
         id = "coins_pack_billionaire",
-        trTitle = "ELİT MİLYARDER KASASI",
-        enTitle = "ELITE BILLIONAIRE VAULT",
+        titleRes = R.string.pack_billionaire,
         coins = 2_000_000,
         bonusCoins = 1_000_000,
-        trPrice = "₺499,99",
-        enPrice = "$14.99",
+        priceRes = R.string.price_billionaire,
         isBestValue = true,
-        icon = "👑"
+        icon = CasinoIcon.CROWN
     )
 )

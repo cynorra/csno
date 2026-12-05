@@ -269,7 +269,7 @@ fun LobbyScreen(
                             letterSpacing = 0.5.sp
                         )
                         Text(
-                            text = "${profile.tier.title} • ${profile.xp} XP",
+                            text = stringResource(R.string.profile_tier_xp_format, profile.tier.title, profile.xp),
                             color = CasinoMuted,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium
@@ -463,6 +463,10 @@ fun LobbyScreen(
                         }
                     }
 
+                    // Sponsorlu native-advanced reklam kartı (yüklenmezse yer kaplamaz)
+                    Spacer(modifier = Modifier.height(metrics.cardSpacing))
+                    com.cynorra.luxurycasino.core.ads.NativeAdCard()
+
                     Spacer(modifier = Modifier.height(14.dp))
                 }
 
@@ -499,7 +503,7 @@ private fun ShowcaseTileCard(
             ) {
                 GameCardArtwork(
                     type = item.artType,
-                    modifier = Modifier.size(58.dp)
+                    modifier = Modifier.size((tileHeight.value * 0.42f).dp)
                 )
                 Box(
                     modifier = Modifier

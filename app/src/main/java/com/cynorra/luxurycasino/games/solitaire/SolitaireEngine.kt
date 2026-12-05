@@ -5,6 +5,7 @@ import com.cynorra.luxurycasino.games.blackjack.Rank
 import com.cynorra.luxurycasino.games.blackjack.Suit
 import java.security.SecureRandom
 import com.cynorra.luxurycasino.core.i18n.L10n
+import com.cynorra.luxurycasino.R
 
 class SolitaireEngine {
 
@@ -38,7 +39,7 @@ class SolitaireEngine {
             tableau = tableau,
             isGameActive = true,
             totalWonInRound = 0,
-            message = L10n.trEn("KARTLARI TEMELLERE TAŞIYIN", "MOVE CARDS TO FOUNDATIONS")
+            message = L10n.str(R.string.so_msg_move_cards_to_foundations)
         )
     }
 
@@ -79,7 +80,7 @@ class SolitaireEngine {
                     waste = waste,
                     foundations = foundations,
                     totalWonInRound = newWon,
-                    message = L10n.trEn("+${state.rewardPerFoundationCard} JETON KAZANILDI", "+${state.rewardPerFoundationCard} COINS WON")
+                    message = L10n.str(R.string.so_msg_coins_won, state.rewardPerFoundationCard)
                 )
                 return Pair(updated, true)
             }
@@ -118,7 +119,7 @@ class SolitaireEngine {
                     tableau = newTableau,
                     foundations = foundations,
                     totalWonInRound = newWon,
-                    message = L10n.trEn("+${state.rewardPerFoundationCard} JETON KAZANILDI", "+${state.rewardPerFoundationCard} COINS WON")
+                    message = L10n.str(R.string.so_msg_coins_won, state.rewardPerFoundationCard)
                 )
                 return Pair(updated, true)
             }

@@ -51,6 +51,18 @@ class DailyStreakRepository(private val context: Context) {
         }
     }
 
+    /** (currentDay, lastClaimTimestamp) ham değerleri: bulut senkronu için. */
+    val rawFlow: Flow<Pair<Int, Long>> = context.streakDataStore.data.map { prefs ->
+        (prefs[CURRENT_DAY_KEY] ?: 1) to (prefs[LAST_CLAIM_TIME_KEY] ?: 0L)
+    }
+
+    suspend fun restore(day: Int, lastClaim: Long) {
+        context.streakDataStore.edit { prefs ->
+            prefs[CURRENT_DAY_KEY] = day.coerceIn(1, 7)
+            prefs[LAST_CLAIM_TIME_KEY] = lastClaim
+        }
+    }
+
     private fun isSameCalendarDay(t1: Long, t2: Long): Boolean {
         val cal1 = Calendar.getInstance().apply { timeInMillis = t1 }
         val cal2 = Calendar.getInstance().apply { timeInMillis = t2 }

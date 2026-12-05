@@ -1,23 +1,25 @@
 package com.cynorra.luxurycasino.core.history
 
+import com.cynorra.luxurycasino.core.ui.CasinoIcon
+import androidx.annotation.StringRes
+import com.cynorra.luxurycasino.R
 import com.cynorra.luxurycasino.core.i18n.L10n
 
 enum class GameCategory(
-    private val trTitle: String,
-    private val enTitle: String,
-    val icon: String
+    @StringRes private val titleRes: Int,
+    val icon: CasinoIcon
 ) {
-    BLACKJACK("Blackjack", "Blackjack", "♠"),
-    ROULETTE("Avrupa Ruleti", "European Roulette", "🎡"),
-    POKER("Texas Hold'em", "Texas Hold'em", "♦"),
-    SLOT("VIP 777 Slots", "VIP 777 Slots", "🎰"),
-    SOLITAIRE("Vegas Solitaire", "Vegas Solitaire", "🃏"),
-    WHEEL("Şans Çarkı", "Fortune Wheel", "🎡"),
-    BONUS("Kasa Bonusu", "Vault Bonus", "💰"),
-    SYSTEM("Sistem", "System", "🏛");
+    BLACKJACK(R.string.cat_blackjack, CasinoIcon.SPADE),
+    ROULETTE(R.string.cat_roulette, CasinoIcon.WHEEL),
+    POKER(R.string.cat_poker, CasinoIcon.DIAMOND_SUIT),
+    SLOT(R.string.cat_slot, CasinoIcon.DICE),
+    SOLITAIRE(R.string.cat_solitaire, CasinoIcon.CARDS),
+    WHEEL(R.string.cat_wheel, CasinoIcon.WHEEL),
+    BONUS(R.string.cat_bonus, CasinoIcon.COINS),
+    SYSTEM(R.string.cat_system, CasinoIcon.BANK);
 
     val title: String
-        get() = L10n.trEn(trTitle, enTitle)
+        get() = L10n.str(titleRes)
 }
 
 enum class TransactionType {

@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.cynorra.luxurycasino.core.i18n.L10n
+import com.cynorra.luxurycasino.R
 
 class SlotViewModel(
     application: Application
@@ -66,7 +67,7 @@ class SlotViewModel(
                 phase = SlotPhase.SPINNING,
                 winningLines = emptyList(),
                 totalWonAmount = 0,
-                message = L10n.trEn("MAKARALAR DÖNÜYOR...", "REELS SPINNING...")
+                message = L10n.str(R.string.sl_msg_reels_spinning)
             )
         }
 
@@ -97,9 +98,9 @@ class SlotViewModel(
             }
 
             val resultMsg = when {
-                isJackpot -> L10n.trEn("JACKPOT! BÜYÜK VURGUN: +$totalWon JETON!", "JACKPOT! BIG WIN: +$totalWon COINS!")
-                totalWon > 0 -> L10n.trEn("TEBRİKLER! +$totalWon JETON KAZANDINIZ!", "CONGRATS! YOU WON +$totalWon COINS!")
-                else -> L10n.trEn("TEKRAR DENEYİN", "TRY AGAIN")
+                isJackpot -> L10n.str(R.string.sl_msg_jackpot_big_win_coins, totalWon)
+                totalWon > 0 -> L10n.str(R.string.sl_msg_congrats_you_won_coins, totalWon)
+                else -> L10n.str(R.string.sl_msg_try_again)
             }
 
             _uiState.update {
@@ -122,7 +123,7 @@ class SlotViewModel(
                 phase = SlotPhase.IDLE,
                 winningLines = emptyList(),
                 totalWonAmount = 0,
-                message = L10n.trEn("BAHİS SEÇİP ÇEVİRİN", "SELECT BET & SPIN")
+                message = L10n.str(R.string.sl_msg_select_bet_spin)
             )
         }
     }

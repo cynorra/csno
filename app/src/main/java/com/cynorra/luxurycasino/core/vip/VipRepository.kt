@@ -78,4 +78,13 @@ class VipRepository(private val context: Context) {
         }
         return newlyUnlocked
     }
+
+    /** Bulut senkronu için ham durum (cloud restore). */
+    suspend fun restore(xp: Long, rounds: Int, achievements: Set<String>) {
+        context.vipDataStore.edit { prefs ->
+            prefs[XP_KEY] = xp.coerceAtLeast(0L)
+            prefs[ROUNDS_COUNT_KEY] = rounds.coerceAtLeast(0)
+            prefs[ACHIEVEMENTS_KEY] = achievements
+        }
+    }
 }

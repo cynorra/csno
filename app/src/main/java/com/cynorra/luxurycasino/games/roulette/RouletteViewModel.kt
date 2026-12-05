@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.cynorra.luxurycasino.core.i18n.L10n
+import com.cynorra.luxurycasino.R
 
 class RouletteViewModel(
     application: Application
@@ -60,7 +61,7 @@ class RouletteViewModel(
             it.copy(
                 balance = it.balance - chip,
                 activeBets = it.activeBets + newBet,
-                message = L10n.trEn("$chip JETON EKLENDİ", "+$chip COINS PLACED")
+                message = L10n.str(R.string.rl_msg_coins_placed, chip)
             )
         }
     }
@@ -74,7 +75,7 @@ class RouletteViewModel(
             it.copy(
                 balance = refundedBalance,
                 activeBets = emptyList(),
-                message = L10n.trEn("BAHİSLER SIFIRLANDI", "BETS CLEARED")
+                message = L10n.str(R.string.rl_msg_bets_cleared)
             )
         }
     }
@@ -89,7 +90,7 @@ class RouletteViewModel(
             it.copy(
                 phase = RoulettePhase.SPINNING,
                 winningPocket = winning,
-                message = L10n.trEn("TOP DÖNÜYOR...", "WHEEL SPINNING...")
+                message = L10n.str(R.string.rl_msg_wheel_spinning)
             )
         }
 
@@ -120,7 +121,7 @@ class RouletteViewModel(
                 vipRepository.addXp(50)
             }
 
-            val resultMsg = if (wonAmount > 0) L10n.trEn("TEBRİKLER! +$wonAmount JETON KAZANDINIZ!", "CONGRATS! YOU WON +$wonAmount COINS!") else L10n.trEn("ŞANSINI TEKRAR DENE", "TRY YOUR LUCK AGAIN")
+            val resultMsg = if (wonAmount > 0) L10n.str(R.string.rl_msg_congrats_you_won_coins, wonAmount) else L10n.str(R.string.rl_msg_try_your_luck_again)
 
             _uiState.update {
                 it.copy(
@@ -142,7 +143,7 @@ class RouletteViewModel(
                 phase = RoulettePhase.BETTING,
                 winningPocket = null,
                 totalWonAmount = 0,
-                message = L10n.trEn("YENİ TUR: BAHİSLERİNİZİ KOYUN", "NEW ROUND: PLACE YOUR BETS")
+                message = L10n.str(R.string.rl_msg_new_round_place_your_bets)
             )
         }
     }

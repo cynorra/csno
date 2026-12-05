@@ -157,20 +157,19 @@ fun FortuneWheelDialog(
                             size = Size(size.width, size.height)
                         )
 
-                        // Sektör Etiketleri (Native Canvas Text)
-                        val angleRad = (startAngle + sweepAngle / 2) * (PI / 180f)
-                        val textRadius = radius * 0.68f
-                        val x = (center.x + textRadius * cos(angleRad)).toFloat()
-                        val y = (center.y + textRadius * sin(angleRad)).toFloat()
-
+                        // Sektör etiketleri: dilime göre döndürülmüş, çarkla orantılı boyut (çakışma yok)
+                        val midAngle = startAngle + sweepAngle / 2f
                         drawContext.canvas.nativeCanvas.apply {
-                            val paint = android.graphics.Paint().apply {
+                            val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                                 color = android.graphics.Color.WHITE
                                 textAlign = android.graphics.Paint.Align.CENTER
-                                textSize = 26f
+                                textSize = radius * 0.17f
                                 isFakeBoldText = true
                             }
-                            drawText(sector.label, x, y + 8f, paint)
+                            save()
+                            rotate(midAngle, center.x, center.y)
+                            drawText(sector.label, center.x + radius * 0.66f, center.y + paint.textSize / 3f, paint)
+                            restore()
                         }
                     }
 

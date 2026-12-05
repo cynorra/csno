@@ -1,5 +1,6 @@
 package com.cynorra.luxurycasino.core.vip
 
+import com.cynorra.luxurycasino.core.ui.IconMedallion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +35,7 @@ import com.cynorra.luxurycasino.ui.theme.CasinoMuted
 import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.graphicsLayer
 import com.cynorra.luxurycasino.R
 
 @Composable
@@ -51,15 +53,14 @@ fun VipProfileDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
             // Seviye İkonu ve Başlık
-            Box(
-                modifier = Modifier
-                    .size(58.dp)
-                    .background(CasinoSurfaceVariant, CircleShape)
-                    .border(2.dp, CasinoGold, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(profile.tier.badgeSymbol, fontSize = 28.sp)
-            }
+            IconMedallion(
+                icon = profile.tier.badgeIcon,
+                size = 64.dp,
+                accent = profile.tier.badgeColor,
+                iconBrush = androidx.compose.ui.graphics.Brush.linearGradient(
+                    listOf(profile.tier.badgeColor, profile.tier.badgeColor.copy(alpha = 0.7f))
+                )
+            )
 
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -87,7 +88,7 @@ fun VipProfileDialog(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(stringResource(R.string.vip_level_progress), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("${(profile.nextTierProgress * 100).toInt()}%", color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.percent_format, (profile.nextTierProgress * 100).toInt()), color = CasinoGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
 
                 Spacer(modifier = Modifier.height(6.dp))
@@ -134,10 +135,13 @@ fun VipProfileDialog(
                             .padding(10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = achievement.icon,
-                            fontSize = 22.sp,
-                            modifier = Modifier.padding(end = 10.dp)
+                        IconMedallion(
+                            icon = achievement.icon,
+                            size = 38.dp,
+                            accent = if (isUnlocked) CasinoGold else Color.Gray,
+                            modifier = Modifier
+                                .padding(end = 10.dp)
+                                .graphicsLayer { alpha = if (isUnlocked) 1f else 0.45f }
                         )
 
                         Column(modifier = Modifier.weight(1f)) {

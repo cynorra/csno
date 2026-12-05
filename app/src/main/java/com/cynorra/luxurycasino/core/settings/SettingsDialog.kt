@@ -19,6 +19,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -119,6 +120,9 @@ fun SettingsDialog(
                                             selectedLanguage = lang
                                             AppLocaleManager.setLanguage(context, lang)
                                             onDismiss()
+                                            // ViewModel'ler dil değişiminde yeniden recreate'ten sağ çıkar; eski dildeki
+                                            // durum mesajları kalmasın diye store temizlenir (cüzdan DataStore'da kalıcıdır).
+                                            (context as? androidx.activity.ComponentActivity)?.viewModelStore?.clear()
                                             (context as? Activity)?.recreate()
                                         }
                                     }
@@ -140,6 +144,37 @@ fun SettingsDialog(
                             }
                         }
                     }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // Bulut (Firebase) senkron durumu
+                val cloudStatus by com.cynorra.luxurycasino.core.backend.CloudSyncManager.get(context.applicationContext)
+                    .status.collectAsState()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_cloud_title),
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp
+                    )
+                    Text(
+                        text = stringResource(
+                            when (cloudStatus) {
+                                com.cynorra.luxurycasino.core.backend.SyncStatus.SYNCED -> R.string.cloud_status_synced
+                                com.cynorra.luxurycasino.core.backend.SyncStatus.CONNECTING -> R.string.cloud_status_connecting
+                                com.cynorra.luxurycasino.core.backend.SyncStatus.OFFLINE -> R.string.cloud_status_offline
+                                com.cynorra.luxurycasino.core.backend.SyncStatus.DISABLED -> R.string.cloud_status_disabled
+                            }
+                        ),
+                        color = if (cloudStatus == com.cynorra.luxurycasino.core.backend.SyncStatus.SYNCED) CasinoGold else CasinoMuted,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))

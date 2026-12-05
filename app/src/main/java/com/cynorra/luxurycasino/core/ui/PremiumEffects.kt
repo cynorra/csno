@@ -535,7 +535,7 @@ fun AnimatedCoinCounter(
         label = "coin_counter"
     )
     val formatted = remember(animatedValue) {
-        String.format("%,d", animatedValue).replace(',', '.')
+        String.format(java.util.Locale.getDefault(), "%,d", animatedValue)
     }
 
     Text(
@@ -666,7 +666,7 @@ fun BankrollSparklineChart(
             Text(
                 text = stringResource(
                     R.string.chart_peak_format,
-                    String.format("%,d", maxVal).replace(',', '.')
+                    String.format(java.util.Locale.getDefault(), "%,d", maxVal)
                 ),
                 color = CasinoGoldLight,
                 fontSize = 10.sp,

@@ -1,5 +1,8 @@
 package com.cynorra.luxurycasino.games.solitaire
 
+import com.cynorra.luxurycasino.core.ui.CardFaceContent
+import com.cynorra.luxurycasino.core.ui.CasinoIcon
+import com.cynorra.luxurycasino.core.ui.GoldGlyph
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
@@ -106,7 +109,7 @@ fun SolitaireScreen(
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(stringResource(R.string.solitaire_foundation), color = CasinoMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                        Text("${state.foundationCardsCount} / 52", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                        Text(stringResource(R.string.solitaire_foundation_progress, state.foundationCardsCount), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Text(stringResource(R.string.solitaire_round_win), color = CasinoMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
@@ -141,9 +144,9 @@ fun SolitaireScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (state.stock.isNotEmpty()) {
-                                    Text("♠", color = CasinoGold, fontSize = 18.sp)
+                                    GoldGlyph(CasinoIcon.SPADE, size = 18.dp)
                                 } else {
-                                    Text("↺", color = Color.White.copy(alpha = 0.6f), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                                    GoldGlyph(CasinoIcon.REPLAY, size = 18.dp)
                                 }
                             }
 
@@ -281,7 +284,7 @@ private fun SolitaireCardBox(card: SolitaireCard) {
             contentAlignment = Alignment.Center
         ) {
             if (!card.isFaceUp) {
-                Text("♠", color = CasinoGold, fontSize = 16.sp)
+                GoldGlyph(CasinoIcon.SPADE, size = 16.dp)
             } else {
                 val color = if (card.isRed) CardRed else CardBlack
                 Text(

@@ -1,5 +1,8 @@
 package com.cynorra.luxurycasino.games.roulette
 
+import com.cynorra.luxurycasino.core.ui.CardFaceContent
+import com.cynorra.luxurycasino.core.ui.CasinoIcon
+import com.cynorra.luxurycasino.core.ui.GoldGlyph
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -49,6 +52,9 @@ import com.cynorra.luxurycasino.ui.theme.CasinoSurface
 import com.cynorra.luxurycasino.ui.theme.CasinoSurfaceVariant
 import androidx.compose.ui.res.stringResource
 import com.cynorra.luxurycasino.R
+import com.cynorra.luxurycasino.core.ui.rouletteStopAngle
+import com.cynorra.luxurycasino.core.ui.RouletteWheelFace
+import androidx.compose.foundation.Canvas
 
 @Composable
 fun RouletteScreen(
@@ -62,7 +68,7 @@ fun RouletteScreen(
 
     // Çark dönüş açısı
     val rotationAngle by animateFloatAsState(
-        targetValue = if (isSpinning || isFinished) 1800f + ((state.winningPocket?.number ?: 0) * 9.72f) else 0f,
+        targetValue = if (isSpinning || isFinished) 1800f + rouletteStopAngle(state.winningPocket?.number ?: 0) else 0f,
         animationSpec = tween(durationMillis = 3600, easing = FastOutSlowInEasing),
         label = "WheelRotation"
     )
@@ -96,7 +102,7 @@ fun RouletteScreen(
                         letterSpacing = 2.sp
                     )
 
-                    Text("⚙", color = CasinoGold, fontSize = 22.sp)
+                    GoldGlyph(CasinoIcon.SETTINGS, size = 22.dp)
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -126,25 +132,29 @@ fun RouletteScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(160.dp)
+                        .height(172.dp)
                         .background(CasinoSurface, RoundedCornerShape(20.dp))
                         .border(1.dp, CasinoGold.copy(alpha = 0.4f), RoundedCornerShape(20.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(126.dp)
+                            .size(136.dp)
                             .rotate(rotationAngle)
-                            .background(CasinoGreen, CircleShape)
-                            .border(3.dp, CasinoGold, CircleShape),
-                        contentAlignment = Alignment.Center
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(66.dp)
-                                .background(CasinoBackground, CircleShape)
-                                .border(2.dp, CasinoGold.copy(alpha = 0.5f), CircleShape)
-                        )
+                        RouletteWheelFace()
+                    }
+                    // Sabit ibre (üstte)
+                    Canvas(
+                        modifier = Modifier
+                            .size(14.dp)
+                            .align(Alignment.TopCenter)
+                            .padding(top = 2.dp)
+                    ) {
+                        val path = androidx.compose.ui.graphics.Path().apply {
+                            moveTo(0f, 0f); lineTo(size.width, 0f); lineTo(size.width / 2f, size.height); close()
+                        }
+                        drawPath(path, CasinoGold)
                     }
 
                     if (state.winningPocket != null && (isFinished || isSpinning)) {
