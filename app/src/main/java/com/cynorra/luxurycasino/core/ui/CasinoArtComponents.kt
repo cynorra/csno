@@ -410,7 +410,7 @@ fun LuxuryBottomDock(
                     Text(
                         text = item.label,
                         color = if (item.badgeDot) CasinoGoldLight else CasinoMuted,
-                        fontSize = 10.sp,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1
                     )
