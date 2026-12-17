@@ -476,8 +476,14 @@ private fun ResultPanel(
         Spacer(modifier = Modifier.height(6.dp))
 
         results.forEachIndexed { index, result ->
+            val resultLabel = when (result) {
+                HandResult.BLACKJACK -> stringResource(R.string.bj_result_blackjack)
+                HandResult.WIN -> stringResource(R.string.bj_result_win)
+                HandResult.LOSS -> stringResource(R.string.bj_result_loss)
+                HandResult.PUSH -> stringResource(R.string.bj_result_push)
+            }
             Text(
-                text = stringResource(R.string.bj_hand_result_format, index + 1, result.name),
+                text = stringResource(R.string.bj_hand_result_format, index + 1, resultLabel),
                 color = Color.White.copy(alpha = 0.85f),
                 fontSize = 11.sp
             )

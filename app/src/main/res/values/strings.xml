@@ -140,6 +140,10 @@
     <string name="bj_split">BÖL</string>
     <string name="bj_play_again">YENİDEN OYNA</string>
     <string name="bj_hand_result_format">EL %1$d: %2$s</string>
+    <string name="bj_result_blackjack">BLACKJACK</string>
+    <string name="bj_result_win">KAZANÇ</string>
+    <string name="bj_result_loss">KAYIP</string>
+    <string name="bj_result_push">BERABERE</string>
 
     <!-- Poker -->
     <string name="poker_table_pot">MASA POTU</string>
