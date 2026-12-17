@@ -60,17 +60,24 @@ jobs:
             echo "::warning::KEYSTORE_BASE64 secret is not configured. Release build will be unsigned."
           fi
 
-      - name: Build Signed Release APK & AAB
+      - name: Build Signed Release APK & AAB + Debug APK
         env:
           KEYSTORE_PATH: "release.keystore"
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle assembleRelease bundleRelease --stacktrace
+        run: gradle assembleDebug assembleRelease bundleRelease -Dorg.gradle.jvmargs="-Xmx4096m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" --stacktrace
 
       - name: Clean Up Sensitive Files
         if: always()
         run: rm -f app/release.keystore app/google-services.json
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: luxury-casino-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
 
       - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
